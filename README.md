@@ -17,6 +17,9 @@
 | **القرآن الكريم — Quran Karim** | قراءة متواصلة بدون إنترنت بخط حفص العثماني (مجمع الملك فهد) | `3.7 MB` | [تحميل APK v3.5](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk) | [مفتوح](https://github.com/abdulrhmanpromax/quran-karim-android) |
 | **القاعدة المدنية** | تعليم القراءة العربية التفاعلي مع تظليل الكلمات والصوتيات المدمجة | `116.7 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/alqaida-almadaniyah-v1.0.0/alqaida-almadaniyah-v1.0.0.apk) | خاص |
 | **يوميات القدوات** | عادات وروتين 105 شخصية مؤثرة مع متتبع يومي وإحصائيات | `3.8 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/yawmiyat-alqudwat-v1.0.0/yawmiyat-alqudwat-v1.0.0.apk) | [مفتوح](https://github.com/abdulrhmanpromax/yawmiyat-alqudwat) |
+| **Foon Store (تطبيق خفيف)** | متجر رقمي للاشتراكات وبطاقات eSIM بنفس واجهة الموقع | `17 KB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/foon-store-v1.0.0/foon-store-v1.0.0.apk) | [الموقع](https://foonstore.store) |
+| **رهيب TV (تطبيق خفيف)** | منصة بث ومشاهدة عصرية بنفس واجهة الموقع | `33 KB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/raheeb-tv-v1.0.0/raheeb-tv-v1.0.0.apk) | [الموقع](https://raheeb-tv.netlify.app/) |
+| **مؤسسة التنمية الأسرية (تطبيق خفيف)** | الموقع والمتجر الخيري للمؤسسة بنفس الواجهة الرسمية | `33 KB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/fdf-yemen-v1.0.0/fdf-yemen-v1.0.0.apk) | [الموقع](https://fdfyemen.org) |
 
 ---
 
