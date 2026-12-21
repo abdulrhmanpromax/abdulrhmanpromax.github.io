@@ -24,9 +24,7 @@
 
 - **[مصاريفك — Masareefak AI (Web / iOS)](https://github.com/abdulrhmanpromax/Masareefak)** — نسخة الويب والـ iOS الذكية المبنية بـ React 19 و TypeScript و Google GenAI.
 - **[رفيقك المرح — Rafiqak](https://github.com/abdulrhmanpromax/rafiqak)** — رفيق رقمي تفاعلي ذكي يتفاعل مع الحركات والمشاعر عبر الكاميرا (Google AI Studio).
-- **[AERO-STRIKE FPV VR — جرّبه مباشرة](https://abdulrhmanpromax.github.io/drone/)** — محاكي طائرة درون ثلاثي الأبعاد بتحكم الماك وتتبع اليد (MediaPipe) وعرض VR 360° على الجوال.
-- **[AERO-HAND — درون باليد (جرّبه مباشرة)](https://abdulrhmanpromax.github.io/hand-drone/)** — محاكي طيران درون ثلاثي الأبعاد بتحكم كامل عبر حركة اليد بكاميرا الويب (`MediaPipe` + `Three.js`).
-- **[SPACE-VR PS4 — درون الفضاء (جرّبه مباشرة)](https://abdulrhmanpromax.github.io/vr-space-ps4/)** — محاكي درون فضائي ثلاثي الأبعاد بيد تحكم PlayStation 4 (DualShock 4) ونظارة VR BOX.
+- **[AERO-STRIKE FPV VR — جرّبه مباشرة](https://abdulrhmanpromax.github.io/drone/)** — محاكي طائرة درون ثلاثي الأبعاد شامل وكامل بتحكم الماك وتتبع اليد (MediaPipe) وعرض VR 360° على الجوال.
 
 ---
 
