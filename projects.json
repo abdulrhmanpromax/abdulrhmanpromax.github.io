@@ -112,8 +112,8 @@
     "image": "images/quran-karim.jpg",
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk",
     "liveUrl": "",
-    "githubUrl": "",
-    "repoVisibility": "private"
+    "githubUrl": "https://github.com/abdulrhmanpromax/quran-karim-android",
+    "repoVisibility": "public"
   },
   {
     "id": "alqaida-almadaniyah",
