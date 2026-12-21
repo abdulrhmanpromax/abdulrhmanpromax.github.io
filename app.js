@@ -1,7 +1,7 @@
 (() => {
   const featuredSection = document.getElementById("featured-section");
   const featuredGrid = document.getElementById("featured-grid");
-  const platformsSection = document.getElementById("platforms-section");
+  const platformsSection = document.getElementById("platforms");
   const platformsList = document.getElementById("platforms-list");
   const appsList = document.getElementById("apps-list");
   const emptyState = document.getElementById("empty-state");
@@ -9,9 +9,11 @@
   const resultsCount = document.getElementById("results-count");
   const searchInput = document.getElementById("search-input");
   const resetBtn = document.getElementById("reset-filters");
-  const pills = Array.from(document.querySelectorAll(".pill"));
+  const pills = Array.from(document.querySelectorAll(".cat-pill"));
   const sheet = document.getElementById("app-sheet");
   const sheetBody = document.getElementById("sheet-body");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
   const toast = document.getElementById("toast");
   const themeToggle = document.getElementById("theme-toggle");
   const sunIcon = document.getElementById("theme-icon-sun");
@@ -20,9 +22,9 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Theme toggle (honors OS default, persists manual override)
+  // Adaptive Theme Toggle
   const root = document.documentElement;
-  function applyThemeIcons() {
+  function syncThemeIcons() {
     const manual = root.getAttribute("data-theme");
     const isDark = manual
       ? manual === "dark"
@@ -30,11 +32,11 @@
     sunIcon.hidden = !isDark;
     moonIcon.hidden = isDark;
   }
-  const savedTheme = localStorage.getItem("store-theme");
+  const savedTheme = localStorage.getItem("aldharhani-theme");
   if (savedTheme === "light" || savedTheme === "dark") {
     root.setAttribute("data-theme", savedTheme);
   }
-  applyThemeIcons();
+  syncThemeIcons();
   themeToggle.addEventListener("click", () => {
     const manual = root.getAttribute("data-theme");
     const isDark = manual
@@ -42,10 +44,10 @@
       : window.matchMedia("(prefers-color-scheme: dark)").matches;
     const next = isDark ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    localStorage.setItem("store-theme", next);
-    applyThemeIcons();
+    localStorage.setItem("aldharhani-theme", next);
+    syncThemeIcons();
   });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyThemeIcons);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeIcons);
 
   let projects = [];
   let activeFilter = "all";
@@ -54,10 +56,10 @@
 
   const FILTER_LABELS = {
     all: "جميع التطبيقات والمشاريع",
-    apk: "تطبيقات أندرويد (APK)",
-    web: "مواقع ومنصات مباشرة",
-    vr: "ألعاب درون و VR",
-    islamic: "إسلامية وتعليمية",
+    apk: "تطبيقات الأندرويد الجاهزة (APK)",
+    web: "المنصات والمواقع المباشرة",
+    islamic: "التطبيقات الإسلامية والتعليمية",
+    vr: "ألعاب الدرون والواقع الافتراضي",
   };
 
   function showToast(msg) {
@@ -74,8 +76,7 @@
   }
 
   function isVrProject(p) {
-    const hay = `${p.id} ${p.name} ${(p.tags || []).join(" ")}`.toLowerCase();
-    return hay.includes("vr") || hay.includes("drone") || hay.includes("درون");
+    return ["space-drone-mobile", "aero-strike-vr"].includes(p.id);
   }
 
   function isIslamicProject(p) {
@@ -89,7 +90,7 @@
     if (activeFilter === "islamic" && !isIslamicProject(p)) return false;
 
     if (searchQuery) {
-      const hay = [p.name, p.shortName, p.tagline, p.description, p.platform, ...(p.tags || [])]
+      const hay = [p.name, p.enName, p.shortName, p.tagline, p.description, p.platform, ...(p.tags || [])]
         .join(" ")
         .toLowerCase();
       return hay.includes(searchQuery);
@@ -98,30 +99,30 @@
   }
 
   function renderFeatured() {
-    const showFeatured = activeFilter === "all" && !searchQuery;
-    featuredSection.hidden = !showFeatured;
-    if (!showFeatured) return;
+    const show = activeFilter === "all" && !searchQuery;
+    featuredSection.hidden = !show;
+    if (!show) return;
 
-    const picks = ["quran-karim", "masareefak-ai"]
+    // 3 true native 16:9 visuals (zero black sidebars!)
+    const picks = ["foon-store", "raheeb-tv", "zhakkir"]
       .map((id) => projects.find((p) => p.id === id))
       .filter(Boolean);
 
     featuredGrid.innerHTML = picks.map((p) => {
-      const actionUrl = p.androidUrl || p.liveUrl;
-      const actionLabel = p.androidUrl ? "تحميل" : "فتح";
+      const url = p.androidUrl || p.liveUrl;
+      const label = p.androidUrl ? "تحميل" : "فتح";
       return `
-        <article class="feature-card" data-open="${esc(p.id)}" role="button" tabindex="0">
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="eager" />
-          <div class="feature-scrim">
-            <div class="feature-info">
-              <img src="${esc(p.icon || p.image)}" alt="" />
-              <div class="feature-text">
-                <span class="feature-kicker">مختارات اليوم</span>
+        <article class="spot-card" data-open="${esc(p.id)}" role="button" tabindex="0">
+          <img class="spot-thumb" src="${esc(p.image)}" alt="لقطة من ${esc(p.name)}" loading="eager" />
+          <div class="spot-footer">
+            <div class="spot-left">
+              <img src="${esc(p.icon)}" alt="" width="44" height="44" />
+              <div>
                 <h3>${esc(p.shortName || p.name)}</h3>
-                <p>${esc(p.tagline || "")}</p>
+                <p>${esc(p.tagline)}</p>
               </div>
             </div>
-            ${actionUrl ? `<a class="btn-get btn-get-white" href="${esc(actionUrl)}" ${p.androidUrl ? "download" : 'target="_blank" rel="noopener noreferrer"'} data-stop>${actionLabel}</a>` : ""}
+            ${url ? `<a class="btn-get btn-get-sm" href="${esc(url)}" ${p.androidUrl ? "download" : 'target="_blank" rel="noopener noreferrer"'} data-stop>${label}</a>` : ""}
           </div>
         </article>
       `;
@@ -133,44 +134,40 @@
     const hasWeb = Boolean(p.liveUrl);
     const sizeText = p.apkSize ? p.apkSize : (hasWeb ? "ويب" : "");
 
-    let buttonsHtml = "";
+    let actionHtml = "";
     if (hasApk && hasWeb) {
       if (preferWeb) {
-        buttonsHtml = `
-          <div class="app-action-row">
+        actionHtml = `
+          <div class="btn-stack">
             <a class="btn-get btn-get-sm btn-get-solid" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>فتح</a>
             <a class="btn-get btn-get-sm btn-get-ghost" href="${esc(p.androidUrl)}" download data-stop>APK</a>
           </div>`;
       } else {
-        buttonsHtml = `
-          <div class="app-action-row">
+        actionHtml = `
+          <div class="btn-stack">
             <a class="btn-get btn-get-sm" href="${esc(p.androidUrl)}" download data-stop>تحميل</a>
             <a class="btn-get btn-get-sm btn-get-ghost" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>الموقع</a>
           </div>`;
       }
     } else if (hasApk) {
-      buttonsHtml = `<a class="btn-get" href="${esc(p.androidUrl)}" download data-stop>تحميل</a>`;
+      actionHtml = `<a class="btn-get" href="${esc(p.androidUrl)}" download data-stop>تحميل</a>`;
     } else if (hasWeb) {
-      buttonsHtml = `<a class="btn-get" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>فتح</a>`;
-    } else if (p.githubUrl) {
-      buttonsHtml = `<a class="btn-get" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer" data-stop>عرض</a>`;
-    } else {
-      buttonsHtml = `<button type="button" class="btn-get" data-open="${esc(p.id)}">تفاصيل</button>`;
+      actionHtml = `<a class="btn-get" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>فتح</a>`;
     }
 
     return `
       <article class="app-row" ${preferWeb ? "" : `id="${esc(p.id)}"`} data-open="${esc(p.id)}" role="button" tabindex="0">
-        <img class="app-icon" src="${esc(p.icon || p.image)}" alt="أيقونة ${esc(p.shortName || p.name)}" loading="lazy" width="64" height="64" />
+        <img class="app-icon" src="${esc(p.icon)}" alt="أيقونة ${esc(p.name)}" loading="lazy" width="62" height="62" />
         <div class="app-info">
           <h3>${esc(p.shortName || p.name)}</h3>
-          <p class="app-sub">${esc(p.tagline || p.description)}</p>
-          <div class="app-meta">
-            <span class="meta-tag">${esc((p.tags && p.tags[0]) || p.platform)}</span>
-            ${p.repoVisibility === "public" ? `<span class="meta-tag">مفتوح المصدر</span>` : ""}
+          <p class="app-sub">${esc(p.tagline)}</p>
+          <div class="app-tags">
+            <span class="tag">${esc((p.tags && p.tags[0]) || p.platform)}</span>
+            ${p.repoVisibility === "public" ? `<span class="tag">مفتوح المصدر</span>` : ""}
           </div>
         </div>
-        <div class="app-action">
-          ${buttonsHtml}
+        <div class="app-actions">
+          ${actionHtml}
           ${sizeText ? `<span class="size-hint">${esc(sizeText)}</span>` : ""}
         </div>
       </article>
@@ -181,18 +178,16 @@
     const show = activeFilter === "all" && !searchQuery;
     platformsSection.hidden = !show;
     if (!show) return;
-    const order = ["raheeb-tv", "foon-store", "fdf-yemen", "masareefak-ai", "rafiqak", "aero-strike-vr", "space-drone-mobile"];
-    const webProjects = order
-      .map((id) => projects.find((p) => p.id === id))
-      .filter((p) => p && p.liveUrl);
-    platformsList.innerHTML = webProjects.map((p) => renderRow(p, true)).join("");
+    const order = ["raheeb-tv", "foon-store", "fdf-yemen", "masareefak-ai", "rafiqak", "space-drone-mobile", "aero-strike-vr"];
+    const items = order.map((id) => projects.find((p) => p.id === id)).filter((p) => p && p.liveUrl);
+    platformsList.innerHTML = items.map((p) => renderRow(p, true)).join("");
   }
 
   function render() {
     renderFeatured();
     const filtered = projects.filter(matchesFilter);
     listTitle.textContent = FILTER_LABELS[activeFilter] || "النتائج";
-    resultsCount.textContent = `${filtered.length} عنصر`;
+    resultsCount.textContent = `${filtered.length} مشروع`;
     appsList.innerHTML = filtered.map((p) => renderRow(p, activeFilter === "web")).join("");
     emptyState.hidden = filtered.length > 0;
     renderPlatforms();
@@ -202,33 +197,36 @@
     const p = projects.find((x) => x.id === id);
     if (!p) return;
 
-    const actions = [];
+    const btns = [];
     if (p.androidUrl) {
-      actions.push(`<a class="btn-get btn-get-solid" href="${esc(p.androidUrl)}" download>تحميل APK${p.apkSize ? ` (${esc(p.apkSize)})` : ""}</a>`);
+      btns.push(`<a class="btn-get btn-get-solid" href="${esc(p.androidUrl)}" download>تحميل APK${p.apkSize ? ` (${esc(p.apkSize)})` : ""}</a>`);
     }
     if (p.liveUrl) {
-      actions.push(`<a class="btn-get ${p.androidUrl ? "btn-get-ghost" : "btn-get-solid"}" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">فتح الموقع</a>`);
+      btns.push(`<a class="btn-get ${p.androidUrl ? "btn-get-ghost" : "btn-get-solid"}" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">فتح الموقع</a>`);
     }
     if (p.githubUrl && p.repoVisibility === "public") {
-      actions.push(`<a class="btn-get btn-get-ghost" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer">الكود على GitHub</a>`);
+      btns.push(`<a class="btn-get btn-get-ghost" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer">الكود على GitHub</a>`);
     }
-    const shareUrl = p.androidUrl || p.liveUrl || `${window.location.origin}${window.location.pathname}#${p.id}`;
-    actions.push(`<button type="button" class="btn-get btn-get-ghost" data-copy="${esc(shareUrl)}">نسخ الرابط</button>`);
+    const shareUrl = `${window.location.origin}${window.location.pathname}#${p.id}`;
+    btns.push(`<button type="button" class="btn-get btn-get-ghost" data-copy="${esc(shareUrl)}">مشاركة</button>`);
+
+    const shots = (p.screenshots && p.screenshots.length) ? p.screenshots : [{ src: p.image, type: "landscape", alt: p.name }];
 
     sheetBody.innerHTML = `
       <div class="sheet-head">
-        <img class="sheet-icon" src="${esc(p.icon || p.image)}" alt="أيقونة ${esc(p.name)}" />
+        <img class="sheet-icon" src="${esc(p.icon)}" alt="أيقونة ${esc(p.name)}" />
         <div class="sheet-head-info">
           <h2 id="sheet-title">${esc(p.name)}</h2>
-          <p>${esc(p.tagline || "")}</p>
-          <div class="sheet-btns">${actions.join("")}</div>
+          ${p.enName ? `<span class="sheet-en">${esc(p.enName)}</span>` : ""}
+          <p class="sheet-tagline">${esc(p.tagline)}</p>
+          <div class="sheet-btns">${btns.join("")}</div>
         </div>
       </div>
 
       <div class="sheet-specs">
         <div class="spec-cell">
           <span>الحجم</span>
-          <strong>${esc(p.apkSize || "Web")}</strong>
+          <strong>${esc(p.apkSize || "ويب")}</strong>
         </div>
         <div class="spec-cell">
           <span>الإصدار</span>
@@ -236,11 +234,20 @@
         </div>
         <div class="spec-cell">
           <span>المنصة</span>
-          <strong>${esc(p.androidUrl ? "Android" : "Web")}</strong>
+          <strong>${esc(p.platform)}</strong>
         </div>
       </div>
 
-      <img class="sheet-preview" src="${esc(p.image)}" alt="صورة توضيحية لمشروع ${esc(p.name)}" />
+      <div class="screenshots-block">
+        <h3>معاينة من داخل التطبيق</h3>
+        <div class="screenshots-strip">
+          ${shots.map((s) => `
+            <button type="button" class="shot-frame ${s.type === "landscape" ? "is-landscape" : ""}" data-zoom="${esc(s.src)}" data-zoom-alt="${esc(s.alt || p.name)}">
+              <img src="${esc(s.src)}" alt="${esc(s.alt || p.name)}" loading="lazy" />
+            </button>
+          `).join("")}
+        </div>
+      </div>
 
       <div class="sheet-section">
         <h3>عن التطبيق</h3>
@@ -252,14 +259,20 @@
         ` : ""}
       </div>
 
-      ${p.installNote ? `
-        <div class="sheet-install">
-          <strong>طريقة التثبيت</strong>
-          <p>${esc(p.installNote)}</p>
-        </div>
-      ` : ""}
-
-      ${p.sha256 ? `<p class="sheet-hash">SHA-256: ${esc(p.sha256)}…</p>` : ""}
+      <div class="sheet-info-grid">
+        ${p.installNote ? `
+          <div class="sheet-callout">
+            <strong>طريقة التحميل والتشغيل</strong>
+            <p>${esc(p.installNote)}</p>
+          </div>
+        ` : ""}
+        ${p.needsAccount ? `
+          <div class="sheet-callout">
+            <strong>الحساب والخصوصية</strong>
+            <p>${esc(p.needsAccount)}</p>
+          </div>
+        ` : ""}
+      </div>
     `;
 
     sheet.showModal();
@@ -297,11 +310,21 @@
 
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-stop]")) return;
+
     const copyBtn = e.target.closest("[data-copy]");
     if (copyBtn) {
-      navigator.clipboard?.writeText(copyBtn.dataset.copy).then(() => showToast("تم نسخ الرابط"));
+      navigator.clipboard?.writeText(copyBtn.dataset.copy).then(() => showToast("تم النسخ بنجاح"));
       return;
     }
+
+    const zoomBtn = e.target.closest("[data-zoom]");
+    if (zoomBtn) {
+      lightboxImg.src = zoomBtn.dataset.zoom;
+      lightboxImg.alt = zoomBtn.dataset.zoomAlt || "";
+      lightbox.showModal();
+      return;
+    }
+
     const openEl = e.target.closest("[data-open]");
     if (openEl) openSheet(openEl.dataset.open);
   });
@@ -313,9 +336,8 @@
     }
   });
 
-  sheet.addEventListener("click", (e) => {
-    if (e.target === sheet) sheet.close();
-  });
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
 
   fetch("projects.json")
     .then((r) => {
@@ -334,6 +356,6 @@
     })
     .catch((err) => {
       console.error(err);
-      appsList.innerHTML = `<p class="section-note">تعذّر تحميل قائمة التطبيقات.</p>`;
+      appsList.innerHTML = `<p class="section-sub">تعذّر تحميل قائمة التطبيقات.</p>`;
     });
 })();
