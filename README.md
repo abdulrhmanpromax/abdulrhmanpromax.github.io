@@ -20,11 +20,13 @@
 
 ---
 
-## 🤖 مشاريع الذكاء الاصطناعي والواقع الافتراضي (AI / 3D / VR)
+## 🤖 مشاريع الذكاء الاصطناعي والدرون والواقع الافتراضي (AI / 3D / VR)
 
 - **[مصاريفك — Masareefak AI (Web / iOS)](https://github.com/abdulrhmanpromax/Masareefak)** — نسخة الويب والـ iOS الذكية المبنية بـ React 19 و TypeScript و Google GenAI.
+- **[رفيقك المرح — Rafiqak](https://github.com/abdulrhmanpromax/rafiqak)** — رفيق رقمي تفاعلي ذكي يتفاعل مع الحركات والمشاعر عبر الكاميرا (Google AI Studio).
 - **AERO-STRIKE FPV VR** — محاكي طائرة درون ثلاثي الأبعاد بتحكم الماك وتتبع اليد (MediaPipe) وعرض VR 360° على الجوال.
-- **رفيقك المرح** — رفيق رقمي تفاعلي ذكي يتفاعل مع الحركات والمشاعر عبر الكاميرا (Google AI Studio).
+- **AERO-HAND — درون باليد** — محاكي طيران درون ثلاثي الأبعاد بتحكم كامل عبر حركة اليد بكاميرا الويب (`MediaPipe` + `Three.js`).
+- **SPACE-VR PS4 — درون الفضاء** — محاكي درون فضائي ثلاثي الأبعاد بيد تحكم PlayStation 4 (DualShock 4) ونظارة VR BOX.
 
 ---
 

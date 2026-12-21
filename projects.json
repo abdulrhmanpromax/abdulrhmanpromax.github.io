@@ -203,6 +203,64 @@
     "repoVisibility": "private"
   },
   {
+    "id": "hand-drone",
+    "name": "AERO-HAND — درون باليد",
+    "shortName": "AERO-HAND",
+    "tagline": "محاكي طيران درون ثلاثي الأبعاد بتحكم كامل عبر حركة اليد بالكاميرا",
+    "category": "web",
+    "tags": ["3D", "درون", "MediaPipe"],
+    "platform": "WebGL / Hand Tracking",
+    "version": "1.0.0",
+    "status": "تجريبي",
+    "statusType": "beta",
+    "featured": false,
+    "apkSize": "",
+    "apkFileName": "",
+    "sha256": "",
+    "description": "محاكي طيران درون ثلاثي الأبعاد خفيف وسريع يعمل مباشرة في المتصفح مع تحكم سلس بإيماءات اليد عبر كاميرا الويب باستخدام MediaPipe و Three.js.",
+    "features": [
+      "تتبع دقيق لإيماءات اليد في الوقت الحقيقي عبر @mediapipe/tasks-vision",
+      "رسومات ثلاثية الأبعاد سلسة وخفيفة مبنية بـ Three.js و TypeScript",
+      "تشغيل فوري بدون أي أجهزة إضافية — فقط الكاميرا والمتصفح",
+      "مناسب للتجارب التفاعلية وعروض التقنية"
+    ],
+    "installNote": "مشروع ويب محلي داخل `Documents/Projects/web/hand-drone` — يعمل بالأمر `npm run dev`.",
+    "image": "images/hand-drone.jpg",
+    "androidUrl": "",
+    "liveUrl": "",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
+    "id": "vr-space-ps4",
+    "name": "SPACE-VR PS4 — درون الفضاء",
+    "shortName": "SPACE-VR PS4",
+    "tagline": "محاكي درون فضائي ثلاثي الأبعاد بيد تحكم PS4 ونظارة VR BOX",
+    "category": "web",
+    "tags": ["VR", "PS4", "درون"],
+    "platform": "WebGL / DualShock 4 / VR",
+    "version": "1.0.0",
+    "status": "تجريبي",
+    "statusType": "beta",
+    "featured": false,
+    "apkSize": "",
+    "apkFileName": "",
+    "sha256": "",
+    "description": "محاكي طيران فضائي خفيف ثلاثي الأبعاد يجمع بين التحكم الاحترافي عبر يد PlayStation 4 (DualShock 4 بالبلوتوث) والعرض المجسّم على هاتف داخل نظارة VR BOX.",
+    "features": [
+      "دعم كامل ليد تحكم PlayStation 4 (DualShock 4) عبر البلوتوث",
+      "بيئة فضائية ثلاثية الأبعاد خفيفة وسلسة باستخدام Three.js",
+      "اقتران سريع بالهاتف كشاشة نظارة VR BOX عبر رمز QR",
+      "بث محلي فوري من الحاسوب للجوال عبر خادم WebSocket مدمج"
+    ],
+    "installNote": "مشروع ويب محلي داخل `Documents/Projects/web/vr-space-ps4` — يعمل بالأمر `npm run dev`.",
+    "image": "images/vr-space-ps4.jpg",
+    "androidUrl": "",
+    "liveUrl": "",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
     "id": "raheeb-tv",
     "name": "رهيب TV",
     "shortName": "رهيب TV",
@@ -292,10 +350,10 @@
     "shortName": "رفيقك المرح",
     "tagline": "رفيق رقمي ذكي يتفاعل مع حركاتك ومشاعرك عبر الكاميرا",
     "category": "ai",
-    "tags": ["ذكاء اصطناعي", "تفاعلي", "تجريبي"],
-    "platform": "Web / AI",
-    "version": "Experiment",
-    "status": "تجريبي",
+    "tags": ["ذكاء اصطناعي", "تفاعلي", "مفتوح المصدر"],
+    "platform": "Web / AI (TypeScript)",
+    "version": "Source",
+    "status": "مفتوح المصدر",
     "statusType": "beta",
     "featured": false,
     "apkSize": "",
@@ -306,12 +364,13 @@
       "تفاعل فوري مع الحركات والمشاعر باستخدام الذكاء الاصطناعي",
       "شخصية كرتونية عصرية وودودة بألوان مبهجة",
       "تجربة إبداعية مبنية عبر Google AI Studio",
-      "قريباً سيتم إتاحة نسخة ويب مباشرة للتجربة"
+      "كود مصدري مفتوح ومتاح على GitHub"
     ],
+    "installNote": "يمكنك استعراض الكود المصدري وتشغيله محلياً من مستودع GitHub الرسمي.",
     "image": "images/rafiqak.jpg",
     "androidUrl": "",
     "liveUrl": "",
-    "githubUrl": "",
-    "repoVisibility": "private"
+    "githubUrl": "https://github.com/abdulrhmanpromax/rafiqak",
+    "repoVisibility": "public"
   }
 ]
