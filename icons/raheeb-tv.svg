@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17171b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="24" y1="18" x2="102" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e4e4e7"/>
+      <stop offset="100%" stop-color="#a1a1aa"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="50" y1="20" x2="96" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="55%" stop-color="#e50914"/>
+      <stop offset="100%" stop-color="#ff3b1f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Matte Obsidian Badge -->
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bgGrad)" stroke="#27272a" stroke-width="2.5"/>
+
+  <!-- Top Crimson-Orange Inner Arch of R -->
+  <path d="M55 24h16c17.5 0 28 10.5 28 24.5 0 10.5-5.5 18.5-15.5 22.5 5-4 8-10 8-16.5 0-9.5-6.5-15-17.5-15H55V24z" fill="url(#crimsonGrad)"/>
+
+  <!-- Play Triangle Inside R Loop -->
+  <path d="M60 44.5c0-2.2 2.4-3.5 4.2-2.4l13.2 8.2c1.8 1.1 1.8 3.7 0 4.8l-13.2 8.2c-1.8 1.1-4.2-.2-4.2-2.4v-16.4z" fill="url(#crimsonGrad)"/>
+
+  <!-- Main White/Silver Stylized R Monogram -->
+  <path d="M47 24h8v16h-4c-4.5 0-6.5 2.5-6.5 7.5v39.5c0 4 2.2 6.5 5.8 6.5 4.2 0 7.2-3 9.2-9.5l3.2-10.2c2.5-7.8 8.2-11.8 16.3-11.8 11.2 0 18.8-6.8 18.8-16.2 0-4.6-1.5-8.5-4.3-11.5 6.8 4.4 10.5 11.5 10.5 20.2 0 13.8-8.8 23.8-23 26.2l19.8 23.3H82.2L65.4 82.8c-2.5 9.8-8.8 19.2-20.4 19.2-11.5 0-19-7.8-19-19.5V43c0-12 8.2-19 21-19z" fill="url(#silverGrad)"/>
+</svg>

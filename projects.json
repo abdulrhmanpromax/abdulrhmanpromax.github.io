@@ -1,6 +1,7 @@
 [
   {
     "id": "masareefak-android",
+    "icon": "icons/masareefak-android.png",
     "name": "مصاريفك AI — Masarifak AI (Android)",
     "shortName": "مصاريفك AI",
     "tagline": "تطبيق أندرويد أصلي لإدارة المصاريف والبنوك السعودية بدون إنترنت",
@@ -30,6 +31,7 @@
   },
   {
     "id": "masareefak-ai",
+    "icon": "icons/masareefak.png",
     "name": "مصاريفك — Masareefak (خفيف اوفلاين)",
     "shortName": "مصاريفك",
     "tagline": "تطبيق خفيف (177 KB) يعمل 100% بدون إنترنت لإدارة المصاريف والمحافظ",
@@ -59,6 +61,7 @@
   },
   {
     "id": "zhakkir",
+    "icon": "icons/zhakkir.png",
     "name": "ذكّر — Zhakkir",
     "shortName": "ذكّر",
     "tagline": "منبّه صوتي ونصي خفيف لأذكار الصباح والمساء والتذكير الدوري",
@@ -88,6 +91,7 @@
   },
   {
     "id": "quran-karim",
+    "icon": "icons/quran-karim.png",
     "name": "القرآن الكريم — Quran Karim",
     "shortName": "القرآن الكريم",
     "tagline": "قراءة متواصلة بدون إنترنت بخط مصحف المدينة النبوية",
@@ -117,6 +121,7 @@
   },
   {
     "id": "alqaida-almadaniyah",
+    "icon": "icons/alqaida-almadaniyah.png",
     "name": "القاعدة المدنية",
     "shortName": "القاعدة المدنية",
     "tagline": "تعليم القراءة العربية التفاعلي مع الصوتيات وتظليل الكلمات",
@@ -146,6 +151,7 @@
   },
   {
     "id": "yawmiyat-alqudwat",
+    "icon": "icons/yawmiyat-alqudwat.png",
     "name": "يوميات القدوات",
     "shortName": "يوميات القدوات",
     "tagline": "عادات وروتين 105 شخصية مؤثرة مع متتبع يومي ذكي",
@@ -175,6 +181,7 @@
   },
   {
     "id": "aero-strike-vr",
+    "icon": "icons/aero-strike-vr.png",
     "name": "AERO-STRIKE FPV VR",
     "shortName": "AERO-STRIKE VR",
     "tagline": "محاكي طائرة درون ثلاثي الأبعاد بتحكم ماك ونظارة جوال VR 360°",
@@ -204,6 +211,7 @@
   },
   {
     "id": "space-drone-mobile",
+    "icon": "icons/space-drone-mobile.svg",
     "name": "Space Drone Mobile — VR",
     "shortName": "Space Drone VR",
     "tagline": "تطبيق جوال خفيف (185 KB) لدرون الفضاء مع لمس ويد PS4 ووضع VR BOX",
@@ -233,6 +241,7 @@
   },
   {
     "id": "raheeb-tv",
+    "icon": "icons/raheeb-tv.svg",
     "name": "رهيب TV",
     "shortName": "رهيب TV",
     "tagline": "منصة بث ومشاهدة ويب عصرية + تطبيق أندرويد خفيف (33 KB)",
@@ -262,6 +271,7 @@
   },
   {
     "id": "foon-store",
+    "icon": "icons/foon-store.png",
     "name": "Foon Store",
     "shortName": "Foon Store",
     "tagline": "متجر رقمي للاشتراكات و eSIM + تطبيق أندرويد خفيف (17 KB)",
@@ -291,6 +301,7 @@
   },
   {
     "id": "fdf-yemen",
+    "icon": "icons/fdf-yemen.png",
     "name": "مؤسسة التنمية الأسرية الخيرية",
     "shortName": "مؤسسة التنمية الأسرية",
     "tagline": "الموقع والمتجر الخيري + تطبيق أندرويد خفيف (33 KB)",
@@ -320,6 +331,7 @@
   },
   {
     "id": "rafiqak",
+    "icon": "icons/rafiqak.png",
     "name": "رفيقك المرح",
     "shortName": "رفيقك المرح",
     "tagline": "رفيق رقمي ذكي يتفاعل مع حركاتك ومشاعرك عبر الكاميرا",
