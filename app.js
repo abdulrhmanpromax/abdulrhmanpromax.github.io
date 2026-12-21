@@ -1,6 +1,8 @@
 (() => {
   const featuredSection = document.getElementById("featured-section");
   const featuredGrid = document.getElementById("featured-grid");
+  const platformsSection = document.getElementById("platforms-section");
+  const platformsList = document.getElementById("platforms-list");
   const appsList = document.getElementById("apps-list");
   const emptyState = document.getElementById("empty-state");
   const listTitle = document.getElementById("list-title");
@@ -126,14 +128,38 @@
     }).join("");
   }
 
-  function renderRow(p) {
-    const primaryUrl = p.androidUrl || p.liveUrl || p.githubUrl;
-    const primaryLabel = p.androidUrl ? "تحميل" : p.liveUrl ? "فتح" : "عرض";
-    const isDownload = Boolean(p.androidUrl);
-    const sizeText = p.apkSize ? p.apkSize : (p.liveUrl ? "ويب" : "");
+  function renderRow(p, preferWeb = false) {
+    const hasApk = Boolean(p.androidUrl);
+    const hasWeb = Boolean(p.liveUrl);
+    const sizeText = p.apkSize ? p.apkSize : (hasWeb ? "ويب" : "");
+
+    let buttonsHtml = "";
+    if (hasApk && hasWeb) {
+      if (preferWeb) {
+        buttonsHtml = `
+          <div class="app-action-row">
+            <a class="btn-get btn-get-sm btn-get-solid" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>فتح</a>
+            <a class="btn-get btn-get-sm btn-get-ghost" href="${esc(p.androidUrl)}" download data-stop>APK</a>
+          </div>`;
+      } else {
+        buttonsHtml = `
+          <div class="app-action-row">
+            <a class="btn-get btn-get-sm" href="${esc(p.androidUrl)}" download data-stop>تحميل</a>
+            <a class="btn-get btn-get-sm btn-get-ghost" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>الموقع</a>
+          </div>`;
+      }
+    } else if (hasApk) {
+      buttonsHtml = `<a class="btn-get" href="${esc(p.androidUrl)}" download data-stop>تحميل</a>`;
+    } else if (hasWeb) {
+      buttonsHtml = `<a class="btn-get" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>فتح</a>`;
+    } else if (p.githubUrl) {
+      buttonsHtml = `<a class="btn-get" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer" data-stop>عرض</a>`;
+    } else {
+      buttonsHtml = `<button type="button" class="btn-get" data-open="${esc(p.id)}">تفاصيل</button>`;
+    }
 
     return `
-      <article class="app-row" id="${esc(p.id)}" data-open="${esc(p.id)}" role="button" tabindex="0">
+      <article class="app-row" ${preferWeb ? "" : `id="${esc(p.id)}"`} data-open="${esc(p.id)}" role="button" tabindex="0">
         <img class="app-icon" src="${esc(p.icon || p.image)}" alt="أيقونة ${esc(p.shortName || p.name)}" loading="lazy" width="64" height="64" />
         <div class="app-info">
           <h3>${esc(p.shortName || p.name)}</h3>
@@ -144,11 +170,22 @@
           </div>
         </div>
         <div class="app-action">
-          ${primaryUrl ? `<a class="btn-get" href="${esc(primaryUrl)}" ${isDownload ? "download" : 'target="_blank" rel="noopener noreferrer"'} data-stop>${primaryLabel}</a>` : `<button type="button" class="btn-get" data-open="${esc(p.id)}">تفاصيل</button>`}
+          ${buttonsHtml}
           ${sizeText ? `<span class="size-hint">${esc(sizeText)}</span>` : ""}
         </div>
       </article>
     `;
+  }
+
+  function renderPlatforms() {
+    const show = activeFilter === "all" && !searchQuery;
+    platformsSection.hidden = !show;
+    if (!show) return;
+    const order = ["raheeb-tv", "foon-store", "fdf-yemen", "masareefak-ai", "rafiqak", "aero-strike-vr", "space-drone-mobile"];
+    const webProjects = order
+      .map((id) => projects.find((p) => p.id === id))
+      .filter((p) => p && p.liveUrl);
+    platformsList.innerHTML = webProjects.map((p) => renderRow(p, true)).join("");
   }
 
   function render() {
@@ -156,8 +193,9 @@
     const filtered = projects.filter(matchesFilter);
     listTitle.textContent = FILTER_LABELS[activeFilter] || "النتائج";
     resultsCount.textContent = `${filtered.length} عنصر`;
-    appsList.innerHTML = filtered.map(renderRow).join("");
+    appsList.innerHTML = filtered.map((p) => renderRow(p, activeFilter === "web")).join("");
     emptyState.hidden = filtered.length > 0;
+    renderPlatforms();
   }
 
   function openSheet(id) {
