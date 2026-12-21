@@ -1,0 +1,383 @@
+[
+  {
+    "id": "masareefak-android",
+    "icon": "../icons/masareefak-android.png",
+    "name": "مصاريفك برو",
+    "enName": "Masarifak Pro",
+    "shortName": "مصاريفك برو",
+    "tagline": "إدارة المصاريف ورسائل البنوك السعودية بدون إنترنت",
+    "category": "mobile",
+    "tags": ["مالية", "أندرويد", "بدون إنترنت"],
+    "platform": "Android",
+    "version": "1.0.0",
+    "apkSize": "54.0 MB",
+    "apkFileName": "masareefak-v1.0.0.apk",
+    "needsAccount": "لا يحتاج حساب — بياناتك محفوظة على جهازك فقط",
+    "description": "تطبيق أندرويد متكامل لإدارة المصاريف الشخصية والمحافظ المتعددة بالريال السعودي. يقرأ رسائل البنوك السعودية ويصنّف مشترياتك تلقائياً بقاموس يضم أكثر من 65 متجراً محلياً، مع دليل عملي لإلغاء الاشتراكات المتكررة.",
+    "features": [
+      "قراءة وتصنيف رسائل البنوك السعودية والمحافظ تلقائياً",
+      "قاموس محلي لأكثر من 65 متجراً وتطبيقاً للتصنيف الفوري",
+      "دليل عملي بالعربي لإلغاء أكثر من 25 اشتراكاً شهرياً",
+      "يعمل بالكامل بدون إنترنت مع حفظ آمن ودقة عالية بالهللة"
+    ],
+    "installNote": "اضغط «تحميل» لتنزيل ملف التطبيق مباشرةً، ثم افتحه واسمح بالتثبيت من المتصفح لمرة واحدة فقط.",
+    "image": "../screenshots/masareefak-web.jpg",
+    "screenshots": [
+      { "src": "../posters/masareefak.jpg", "type": "portrait", "alt": "غلاف تطبيق مصاريفك" },
+      { "src": "../screenshots/masareefak-mob.jpg", "type": "portrait", "alt": "واجهة إدارة الرصيد والمصاريف" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-v1.0.0/masareefak-v1.0.0.apk",
+    "liveUrl": "",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
+    "id": "masareefak-ai",
+    "icon": "../icons/masareefak.png",
+    "name": "مصاريفك — النسخة الخفيفة",
+    "enName": "Masareefak Lite",
+    "shortName": "مصاريفك",
+    "tagline": "تطبيق خفيف (177 KB) يعمل 100% بدون إنترنت",
+    "category": "mobile",
+    "tags": ["مالية", "خفيف أوفلاين", "مفتوح المصدر"],
+    "platform": "Android / Web",
+    "version": "1.0.0",
+    "apkSize": "177 KB",
+    "apkFileName": "masareefak-offline-v1.0.0.apk",
+    "needsAccount": "لا يحتاج حساب — يبدأ فوراً ببيانات تجريبية أو بياناتك الخاصة",
+    "description": "نسخة سريعة وخفيفة جداً من تطبيق مصاريفك بحجم 177 كيلوبايت فقط، تعمل بدون إنترنت وبدون طلب صلاحية الإنترنت أصلاً. تتابع رصيدك، دخلك، مصروفك اليومي ونسبة الادخار بواجهة عربية مريحة، ومتاحة أيضاً مباشرة على الويب.",
+    "features": [
+      "يعمل 100% بدون إنترنت ولا يطلب صلاحية الاتصال بالشبكة",
+      "حجم فائق الخفة (177 KB) يُثبّت في أقل من ثانية",
+      "حساب صافي الثروة والحد اليومي الآمن ونسبة الادخار تلقائياً",
+      "متاح أيضاً كنسخة ويب مباشرة تعمل على الآيفون والكمبيوتر"
+    ],
+    "installNote": "يمكنك تحميل نسخة الأندرويد الخفيفة (177 KB) أو فتح الموقع مباشرةً وإضافته للشاشة الرئيسية على الآيفون.",
+    "image": "../screenshots/masareefak-web.jpg",
+    "screenshots": [
+      { "src": "../screenshots/masareefak-mob.jpg", "type": "portrait", "alt": "شاشة الرئيسية في تطبيق مصاريفك" },
+      { "src": "../posters/masareefak.jpg", "type": "portrait", "alt": "غلاف تطبيق مصاريفك" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-offline-v1.0.0/masareefak-offline-v1.0.0.apk",
+    "liveUrl": "https://abdulrhmanpromax.github.io/masareefak/",
+    "githubUrl": "https://github.com/abdulrhmanpromax/Masareefak",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "quran-karim",
+    "icon": "../icons/quran-karim.png",
+    "name": "القرآن الكريم",
+    "enName": "Quran Karim",
+    "shortName": "القرآن الكريم",
+    "tagline": "قراءة متواصلة بدون إنترنت بخط مصحف المدينة النبوية",
+    "category": "mobile",
+    "tags": ["إسلامي", "بدون إنترنت", "مفتوح المصدر"],
+    "platform": "Android",
+    "version": "3.5",
+    "apkSize": "3.7 MB",
+    "apkFileName": "quran-karim-v3.5.apk",
+    "needsAccount": "لا يحتاج حساب أو إنترنت — افتح واقرأ مباشرة",
+    "description": "تطبيق أندرويد خفيف ونقي لقراءة القرآن الكريم بشكل متواصل ومريح للعين بدون إنترنت وبدون أي إعلانات، مبني باستخدام خط مجمع الملك فهد لطباعة المصحف الشريف (حفص العثماني).",
+    "features": [
+      "قراءة متواصلة وسلسة بدون انقطاع أو إعلانات",
+      "خط مصحف المدينة النبوية العثماني الأصلي المعتمد",
+      "حجم خفيف جداً (3.7 ميجابايت) وسريع الفتح على كل الأجهزة",
+      "يعمل بالكامل بدون الحاجة للاتصال بالإنترنت ومفتوح المصدر"
+    ],
+    "installNote": "يعمل فور التثبيت بدون تحميل أي ملفات إضافية من الإنترنت.",
+    "image": "../images/quran-karim.jpg",
+    "screenshots": [
+      { "src": "../images/quran-karim.jpg", "type": "landscape", "alt": "تطبيق القرآن الكريم" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/abdulrhmanpromax/quran-karim-android",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "zhakkir",
+    "icon": "../icons/zhakkir.png",
+    "name": "ذكّر",
+    "enName": "Zhakkir",
+    "shortName": "ذكّر",
+    "tagline": "منبّه صوتي ونصي لأذكار الصباح والمساء والتذكير الدوري",
+    "category": "mobile",
+    "tags": ["إسلامي", "أندرويد", "مفتوح المصدر"],
+    "platform": "Android",
+    "version": "1.0.0",
+    "apkSize": "17.8 MB",
+    "apkFileName": "zhakkir-v1.0.0.apk",
+    "needsAccount": "لا يحتاج حساب — يبدأ التذكير فور ضبط الأوقات",
+    "description": "منبّه صوتي ونصي خفيف لأذكار الصباح والمساء والتذكير الدوري المخصص، مصمم بوضع ليلي فحمي مريح للعين وموفّر للبطارية.",
+    "features": [
+      "تذكير دوري مخصص للأذكار والأدعية اليومية بمرونة عالية",
+      "تنبيهات صوتية ونصية هادئة وغير مزعجة",
+      "وضع ليلي فحمي أنيق ومريح للعين",
+      "خالي تماماً من الإعلانات ومفتوح المصدر"
+    ],
+    "installNote": "بعد التثبيت اسمح للتطبيق بإرسال الإشعارات لتصلك تنبيهات الأذكار في وقتها.",
+    "image": "../images/zhakkir.jpg",
+    "screenshots": [
+      { "src": "../images/zhakkir.jpg", "type": "landscape", "alt": "غلاف تطبيق ذكّر" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/zhakkir-v1.0.0/zhakkir-v1.0.0.apk",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/abdulrhmanpromax/zhakkir",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "alqaida-almadaniyah",
+    "icon": "../icons/alqaida-almadaniyah.png",
+    "name": "القاعدة المدنية",
+    "enName": "Al-Qaida Al-Madaniyah",
+    "shortName": "القاعدة المدنية",
+    "tagline": "تعليم القراءة العربية التفاعلي بالصوت وتظليل الكلمات",
+    "category": "mobile",
+    "tags": ["تعليمي", "صوتيات مدمجة", "بدون إنترنت"],
+    "platform": "Android",
+    "version": "1.0.0",
+    "apkSize": "116.7 MB",
+    "apkFileName": "alqaida-almadaniyah-v1.0.0.apk",
+    "needsAccount": "لا يحتاج حساب — كل الدروس والصوتيات مدمجة جاهزة",
+    "description": "تطبيق تعليمي تفاعلي لتعليم القراءة العربية وفق منهج القاعدة المدنية المقرّر في حلقات الحرمين الشريفين، مع تظليل متزامن للحروف والكلمات وملفات صوتية كاملة مدمجة للعمل بدون إنترنت.",
+    "features": [
+      "تظليل متزامن للحروف والكلمات أثناء الاستماع للنطق الصحيح",
+      "جميع الملفات الصوتية مدمجة داخل التطبيق للعمل بدون إنترنت",
+      "تصميم هادئ ومناسب للأطفال والمبتدئين والمعلمين",
+      "تقسيم واضح ومنظّم للأبواب والدروس للتعلّم التدريجي"
+    ],
+    "installNote": "حجم التطبيق 116.7 ميجابايت لأن جميع التسجيلات الصوتية مدمجة بداخله ليعمل أوفلاين — يُفضّل التحميل عبر Wi-Fi.",
+    "image": "../posters/alqaida-almadaniyah.jpg",
+    "screenshots": [
+      { "src": "../posters/alqaida-almadaniyah.jpg", "type": "portrait", "alt": "غلاف القاعدة المدنية الرسمي" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/alqaida-almadaniyah-v1.0.0/alqaida-almadaniyah-v1.0.0.apk",
+    "liveUrl": "",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
+    "id": "yawmiyat-alqudwat",
+    "icon": "../icons/yawmiyat-alqudwat.png",
+    "name": "يوميات القدوات",
+    "enName": "Yawmiyat Al-Qudwat",
+    "shortName": "يوميات القدوات",
+    "tagline": "عادات وروتين 105 شخصية مؤثرة مع متتبع يومي",
+    "category": "mobile",
+    "tags": ["إنتاجية", "عادات", "مفتوح المصدر"],
+    "platform": "Android",
+    "version": "1.0.0",
+    "apkSize": "3.8 MB",
+    "apkFileName": "yawmiyat-alqudwat-v1.0.0.apk",
+    "needsAccount": "لا يحتاج حساب — جدولك وتقدمك يُحفظ محلياً",
+    "description": "استكشف عادات وروتين أكثر من 105 شخصية مؤثرة وناجحة، واختر مسارك اليومي بين البركة، التركيز، العلم، والقيادة مع متتبع يومي وإحصائيات واضحة لمتابعة التزامك.",
+    "features": [
+      "مكتبة منظمة لعادات وروتين 105 شخصية ملهمة ومؤثرة",
+      "خطوة مقترحة حسب وقت يومك مع مؤقت ومتابعة يومية",
+      "قوالب جاهزة ومخطط شخصي يعمل بدون إنترنت",
+      "حجم صغير وخفيف (3.8 ميجابايت) وسريع التصفح"
+    ],
+    "installNote": "ثبّت الملف (3.8 MB) وابدأ مباشرةً باختيار القدوة أو القالب المناسب ليومك.",
+    "image": "../posters/yawmiyat-alqudwat.jpg",
+    "screenshots": [
+      { "src": "../screenshots/yawmiyat-mob.jpg", "type": "portrait", "alt": "شاشة تطبيق يوميات القدوات الحقيقية" },
+      { "src": "../posters/yawmiyat-alqudwat.jpg", "type": "portrait", "alt": "غلاف يوميات القدوات" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/yawmiyat-alqudwat-v1.0.0/yawmiyat-alqudwat-v1.0.0.apk",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/abdulrhmanpromax/yawmiyat-alqudwat",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "foon-store",
+    "icon": "../icons/foon-store.png",
+    "name": "فون ستور",
+    "enName": "Foon Store",
+    "shortName": "Foon Store",
+    "tagline": "متجر رقمي للاشتراكات والأكواد وبطاقات eSIM",
+    "category": "web",
+    "tags": ["متجر إلكتروني", "تسليم فوري", "تطبيق خفيف"],
+    "platform": "Web & Android",
+    "version": "1.0.0",
+    "apkSize": "17 KB",
+    "apkFileName": "foon-store-v1.0.0.apk",
+    "needsAccount": "يمكنك التصفح فوراً، وإنشاء حساب لحفظ مشترياتك ورصيد المحفظة",
+    "description": "متجر رقمي متكامل يضم أكثر من 6,300 منتج وخدمة رقمية (اشتراكات، أكواد أصلية، وبطاقات eSIM) بتسليم فوري على مدار الساعة، وبوابات دفع متعددة تشمل Apple Pay و Visa و PayPal و Binance Pay.",
+    "features": [
+      "أكثر من 6,300 منتج رقمي بتسليم آلي فوري 24/7",
+      "دفع مرن عبر Apple Pay، Visa، PayPal، Binance Pay، ومحفظة فون",
+      "تطبيق أندرويد فائق الخفة (17 KB) بنفس واجهة المتجر الرسمية",
+      "دعم كامل للغة العربية والإنجليزية مع ضمان الاستبدال"
+    ],
+    "installNote": "افتح المتجر مباشرة من المتصفح أو حمّل التطبيق الخفيف (17 KB) ليصبح على شاشة جوالك بضغطة واحدة.",
+    "image": "../screenshots/foon-store-web.jpg",
+    "screenshots": [
+      { "src": "../screenshots/foon-store-web.jpg", "type": "landscape", "alt": "واجهة متجر Foon Store على الكمبيوتر" },
+      { "src": "../screenshots/foon-store-mob.jpg", "type": "portrait", "alt": "واجهة متجر Foon Store على الجوال" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/foon-store-v1.0.0/foon-store-v1.0.0.apk",
+    "liveUrl": "https://foonstore.store",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
+    "id": "raheeb-tv",
+    "icon": "../icons/raheeb-tv.svg",
+    "name": "رهيب TV",
+    "enName": "Raheeb TV",
+    "shortName": "رهيب TV",
+    "tagline": "منصة بث ومشاهدة تضم أكثر من 25 ألف عمل",
+    "category": "web",
+    "tags": ["ترفيه", "موقع مباشر", "تطبيق خفيف"],
+    "platform": "Web & Android",
+    "version": "1.0.0",
+    "apkSize": "33 KB",
+    "apkFileName": "raheeb-tv-v1.0.0.apk",
+    "needsAccount": "لا يحتاج حساب — تصفّح وشاهد مباشرة",
+    "description": "منصة مشاهدة وبث عربية سريعة ومنظّمة تضم أكثر من 25,500 عمل مصنّفة بين الكرتون المدبلج، الأفلام المترجمة، المسلسلات، وكلاسيكيات الطفولة مع قائمة مفضلة وبحث فوري.",
+    "features": [
+      "أكثر من 25,500 عمل مرتّبة بأقسام واضحة وسهلة التصفح",
+      "بحث فوري وسريع وقائمة مفضلة لحفظ أعمالك",
+      "واجهة ليلية مريحة للعين ومتوافقة مع الجوال واللابتوب",
+      "تطبيق أندرويد خفيف جداً (33 KB) يُثبّت في ثانية واحدة"
+    ],
+    "installNote": "شاهد مباشرة عبر الموقع أو حمّل تطبيق الأندرويد الخفيف (33 KB) لتصفح أسرع بملء الشاشة.",
+    "image": "../screenshots/raheeb-tv-web.jpg",
+    "screenshots": [
+      { "src": "../screenshots/raheeb-tv-web.jpg", "type": "landscape", "alt": "واجهة منصة رهيب TV" },
+      { "src": "../screenshots/raheeb-tv-mob.jpg", "type": "portrait", "alt": "رهيب TV على الجوال" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/raheeb-tv-v1.0.0/raheeb-tv-v1.0.0.apk",
+    "liveUrl": "https://raheeb-tv.netlify.app/",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
+    "id": "fdf-yemen",
+    "icon": "../icons/fdf-yemen.png",
+    "name": "مؤسسة التنمية الأسرية الخيرية",
+    "enName": "Family Development Foundation",
+    "shortName": "التنمية الأسرية",
+    "tagline": "منصة خيرية موثوقة لكفالة الأيتام والمبادرات الإنسانية",
+    "category": "web",
+    "tags": ["خيري", "موقع مباشر", "تطبيق خفيف"],
+    "platform": "Web & Android",
+    "version": "1.0.0",
+    "apkSize": "33 KB",
+    "apkFileName": "fdf-yemen-v1.0.0.apk",
+    "needsAccount": "لا يلزم إنشاء حساب للتبرع السريع أو تصفح المشاريع",
+    "description": "الموقع الرسمي والمتجر الخيري لمؤسسة التنمية الأسرية الخيرية — منصة إنسانية شفافة لكفالة الأيتام، رعاية الأرامل والأسر المتعففة، وتوثيق الأعمال الميدانية مع تبرع سريع بعملات متعددة.",
+    "features": [
+      "تبرع سريع في ثوانٍ مع دعم الريال اليمني والسعودي والدولار",
+      "توثيق ميداني ومالي شفاف للحملات ومشاريع كفالة الأيتام",
+      "تصميم مؤسسي واضح وسهل الاستخدام على جميع الشاشات",
+      "متوفر كموقع مباشر وتطبيق أندرويد خفيف (33 KB)"
+    ],
+    "installNote": "يمكنك تصفح المنصة من المتصفح أو تحميل التطبيق الخفيف (33 KB) لمتابعة الحملات بسهولة.",
+    "image": "../screenshots/fdf-yemen-web.jpg",
+    "screenshots": [
+      { "src": "../screenshots/fdf-yemen-web.jpg", "type": "landscape", "alt": "الموقع الرسمي لمؤسسة التنمية الأسرية" },
+      { "src": "../screenshots/fdf-yemen-mob.jpg", "type": "portrait", "alt": "نسخة الجوال لمؤسسة التنمية الأسرية" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/fdf-yemen-v1.0.0/fdf-yemen-v1.0.0.apk",
+    "liveUrl": "https://fdfyemen.org",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
+    "id": "rafiqak",
+    "icon": "../icons/rafiqak.png",
+    "name": "رفيقك المرح",
+    "enName": "Rafiqak",
+    "shortName": "رفيقك المرح",
+    "tagline": "رفيق تفاعلي للأطفال مع ركن القرآن والقصص والألعاب",
+    "category": "web",
+    "tags": ["أطفال وتعليم", "تفاعلي", "موقع مباشر"],
+    "platform": "Web App",
+    "version": "1.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "لا يحتاج حساب — يفتح ويلعب الطفل مباشرة",
+    "description": "تطبيق ويب تفاعلي ممتع للأطفال يضم شخصية «كريم» الودودة مع ركن القرآن، القصص الهادفة، العناية بالنبتة، الألعاب الخفيفة، والتفاعل الصوتي في بيئة آمنة ومحببة.",
+    "features": [
+      "شخصية كرتونية عربية ودودة ومصممة خصيصاً للأطفال",
+      "ركن القرآن والقصص اليومية والأنشطة التعليمية الممتعة",
+      "نظام نجوم وتحفيز بسيط يشجّع العادات الجميلة",
+      "يعمل مباشرة من المتصفح على الجوال والتابلت والكمبيوتر"
+    ],
+    "installNote": "اضغط «فتح» لتجربة رفيقك المرح مباشرة في المتصفح بدون تحميل.",
+    "image": "../images/rafiqak.jpg",
+    "screenshots": [
+      { "src": "../screenshots/rafiqak-web.jpg", "type": "landscape", "alt": "واجهة رفيقك المرح الحقيقية" },
+      { "src": "../images/rafiqak.jpg", "type": "landscape", "alt": "غلاف رفيقك المرح" }
+    ],
+    "androidUrl": "",
+    "liveUrl": "https://abdulrhmanpromax.github.io/rafiqak/",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
+    "id": "space-drone-mobile",
+    "icon": "../icons/space-drone-mobile.png",
+    "name": "درون الفضاء VR",
+    "enName": "Space Drone Mobile",
+    "shortName": "درون الفضاء VR",
+    "tagline": "لعبة طيران ثلاثية الأبعاد للجوال بلمس ويد PS4 ونظارة VR",
+    "category": "mobile",
+    "tags": ["ألعاب و VR", "بدون إنترنت", "مفتوح المصدر"],
+    "platform": "Android / Web VR",
+    "version": "1.0.0",
+    "apkSize": "185 KB",
+    "apkFileName": "space-drone-mobile-v1.0.0.apk",
+    "needsAccount": "لا يحتاج حساب أو إنترنت — العب فوراً",
+    "description": "لعبة محاكاة درون فضائي ثلاثية الأبعاد مصممة خصيصاً للجوال وتعمل 100% بدون إنترنت بحجم 185 كيلوبايت فقط. تضم عصا تحكم لمس، أزرار صواريخ وتوربو، دعم يد PS4 بالبلوتوث، ووضع نظارة VR BOX.",
+    "features": [
+      "عصا تحكم افتراضية متعددة اللمسات مع أزرار صعود وتوربو وصواريخ",
+      "يدعم وضع نظارة VR BOX بملء الشاشة ويد PlayStation 4 بالبلوتوث",
+      "يعمل 100% أوفلاين كملف APK خفيف (185 KB) أو مباشرة في المتصفح",
+      "وضع أفقي تلقائي وأداء سلس بـ 60 إطاراً في الثانية"
+    ],
+    "installNote": "حمّل تطبيق الأندرويد (185 KB) للعب أوفلاين، أو اضغط «الموقع» لتجربته فوراً في المتصفح.",
+    "image": "../screenshots/space-drone-mob.jpg",
+    "screenshots": [
+      { "src": "../screenshots/space-drone-mob.jpg", "type": "landscape", "alt": "واجهة التحكم باللمس داخل اللعبة" },
+      { "src": "../posters/space-drone-mobile.jpg", "type": "portrait", "alt": "غلاف درون الفضاء VR" }
+    ],
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/space-drone-mobile-v1.0.0/space-drone-mobile-v1.0.0.apk",
+    "liveUrl": "https://abdulrhmanpromax.github.io/space-drone-mobile/",
+    "githubUrl": "https://github.com/abdulrhmanpromax/space-drone-mobile",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "aero-strike-vr",
+    "icon": "../icons/aero-strike-vr.png",
+    "name": "محاكي AERO-STRIKE VR",
+    "enName": "AERO-STRIKE FPV VR",
+    "shortName": "AERO-STRIKE VR",
+    "tagline": "محاكي درون فضائي للكمبيوتر باليد ويد PS4 ونظارة VR 360°",
+    "category": "web",
+    "tags": ["ألعاب و VR", "3D", "موقع مباشر"],
+    "platform": "Web 3D / VR",
+    "version": "1.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "لا يحتاج حساب — يفتح مباشرة في المتصفح",
+    "description": "تجربة محاكاة طيران ثلاثية الأبعاد متقدمة تعمل في المتصفح مع تحكم عبر الكاميرا بحركة اليد، أو لوحة المفاتيح، أو يد PS4 DualShock 4، ودعم العرض الستيريو 360° على نظارة الجوال.",
+    "features": [
+      "تحكم بحركة اليد عبر الكاميرا (فتح اليد، قبضة، إصبع لإطلاق الصاروخ)",
+      "دعم كامل ليد PlayStation 4 ولوحة المفاتيح (WASD + Space)",
+      "وضع عرض VR 360° وتبديل الكاميرا (تتبع / قمرة قيادة / سينمائي)",
+      "يفتح مباشرة من المتصفح بدون تثبيت"
+    ],
+    "installNote": "افتح الرابط من اللابتوب وجرّب التحكم بلوحة المفاتيح أو الكاميرا أو يد PS4.",
+    "image": "../images/aero-strike-vr.jpg",
+    "screenshots": [
+      { "src": "../screenshots/drone-web.jpg", "type": "landscape", "alt": "شاشة محاكي AERO-STRIKE الحقيقية" },
+      { "src": "../images/aero-strike-vr.jpg", "type": "landscape", "alt": "غلاف AERO-STRIKE VR" }
+    ],
+    "androidUrl": "",
+    "liveUrl": "https://abdulrhmanpromax.github.io/drone/",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  }
+]

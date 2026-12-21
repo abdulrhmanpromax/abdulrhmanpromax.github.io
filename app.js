@@ -1,12 +1,20 @@
 (() => {
-  const featuredSection = document.getElementById("featured-section");
-  const featuredGrid = document.getElementById("featured-grid");
+  const hero = document.getElementById("studio-hero");
+  const parallaxItems = Array.from(document.querySelectorAll("[data-depth]"));
+  const showcaseTabs = document.getElementById("showcase-tabs");
+  const scIcon = document.getElementById("sc-icon");
+  const scTitle = document.getElementById("sc-title");
+  const scTagline = document.getElementById("sc-tagline");
+  const scDesc = document.getElementById("sc-desc");
+  const scActions = document.getElementById("sc-actions");
+  const scScreen = document.getElementById("sc-screen");
+  const deviceFrame = document.getElementById("device-frame");
+
+  const appsList = document.getElementById("apps-list");
   const platformsSection = document.getElementById("platforms");
   const platformsList = document.getElementById("platforms-list");
-  const appsList = document.getElementById("apps-list");
   const emptyState = document.getElementById("empty-state");
   const listTitle = document.getElementById("list-title");
-  const resultsCount = document.getElementById("results-count");
   const searchInput = document.getElementById("search-input");
   const resetBtn = document.getElementById("reset-filters");
   const pills = Array.from(document.querySelectorAll(".cat-pill"));
@@ -22,7 +30,9 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Adaptive Theme Toggle
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Theme Toggle
   const root = document.documentElement;
   function syncThemeIcons() {
     const manual = root.getAttribute("data-theme");
@@ -48,6 +58,79 @@
     syncThemeIcons();
   });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeIcons);
+
+  // Interactive Pointer Spotlight & Subtle 3D Depth Parallax on Hero
+  if (hero && !prefersReducedMotion) {
+    hero.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = hero.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      hero.style.setProperty("--mx", `${x}px`);
+      hero.style.setProperty("--my", `${y}px`);
+
+      const nx = (x / rect.width - 0.5) * 2;
+      const ny = (y / rect.height - 0.5) * 2;
+      parallaxItems.forEach((el) => {
+        const depth = Number(el.dataset.depth || 0);
+        const tx = (nx * depth).toFixed(1);
+        const ty = (ny * depth * 0.55).toFixed(1);
+        if (el.classList.contains("stage-word-layer")) {
+          el.style.transform = `translate3d(${tx}px, calc(-50% + ${ty}px), 0)`;
+        } else {
+          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        }
+      });
+    });
+
+    hero.addEventListener("pointerleave", () => {
+      parallaxItems.forEach((el) => {
+        el.style.transform = el.classList.contains("stage-word-layer")
+          ? "translateY(-50%)"
+          : "translate3d(0, 0, 0)";
+      });
+    });
+  }
+
+  // Scroll Reveal + Animated Counters
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  const counters = document.querySelectorAll(".counter");
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || "";
+        const duration = 900;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(target * eased);
+          el.textContent = val.toLocaleString("en-US") + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    counters.forEach((c) => cio.observe(c));
+  }
 
   let projects = [];
   let activeFilter = "all";
@@ -75,6 +158,67 @@
     }[c]));
   }
 
+  // Interactive Live Phone Showcase
+  const SHOWCASE_IDS = [
+    { id: "masareefak-ai", shot: "screenshots/masareefak-mob.jpg", mode: "phone" },
+    { id: "yawmiyat-alqudwat", shot: "screenshots/yawmiyat-mob.jpg", mode: "phone" },
+    { id: "foon-store", shot: "screenshots/foon-store-web.jpg", mode: "landscape" },
+    { id: "raheeb-tv", shot: "screenshots/raheeb-tv-web.jpg", mode: "landscape" },
+    { id: "fdf-yemen", shot: "screenshots/fdf-yemen-web.jpg", mode: "landscape" },
+    { id: "space-drone-mobile", shot: "screenshots/space-drone-mob.jpg", mode: "landscape" },
+    { id: "rafiqak", shot: "screenshots/rafiqak-web.jpg", mode: "landscape" },
+  ];
+
+  function selectShowcase(id) {
+    const cfg = SHOWCASE_IDS.find((x) => x.id === id) || SHOWCASE_IDS[0];
+    const p = projects.find((x) => x.id === cfg.id);
+    if (!p) return;
+
+    showcaseTabs.querySelectorAll(".sc-tab").forEach((btn) => {
+      const active = btn.dataset.sc === cfg.id;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    scIcon.src = p.icon;
+    scIcon.alt = p.name;
+    scTitle.textContent = p.name;
+    scTagline.textContent = p.tagline;
+    scDesc.textContent = p.description;
+
+    const btns = [];
+    if (p.androidUrl) {
+      btns.push(`<a class="btn-get btn-get-solid" href="${esc(p.androidUrl)}" download>تحميل APK${p.apkSize ? ` (${esc(p.apkSize)})` : ""}</a>`);
+    }
+    if (p.liveUrl) {
+      btns.push(`<a class="btn-get ${p.androidUrl ? "btn-get-ghost" : "btn-get-solid"}" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">فتح الموقع</a>`);
+    }
+    btns.push(`<button type="button" class="btn-get btn-get-ghost" data-open="${esc(p.id)}">كل الصور والتفاصيل</button>`);
+    scActions.innerHTML = btns.join("");
+
+    scScreen.style.opacity = "0";
+    setTimeout(() => {
+      deviceFrame.className = `device-frame ${cfg.mode === "phone" ? "is-phone" : "is-landscape"}`;
+      scScreen.src = cfg.shot;
+      scScreen.alt = `لقطة حقيقية من ${p.name}`;
+      scScreen.style.opacity = "1";
+    }, 120);
+  }
+
+  function initShowcase() {
+    showcaseTabs.innerHTML = SHOWCASE_IDS.map((cfg, idx) => {
+      const p = projects.find((x) => x.id === cfg.id);
+      if (!p) return "";
+      return `
+        <button type="button" class="sc-tab ${idx === 0 ? "is-active" : ""}" role="tab" aria-selected="${idx === 0}" data-sc="${esc(p.id)}">
+          <img src="${esc(p.icon)}" alt="" width="22" height="22" />
+          <span>${esc(p.shortName || p.name)}</span>
+        </button>
+      `;
+    }).join("");
+    selectShowcase(SHOWCASE_IDS[0].id);
+  }
+
   function isVrProject(p) {
     return ["space-drone-mobile", "aero-strike-vr"].includes(p.id);
   }
@@ -96,37 +240,6 @@
       return hay.includes(searchQuery);
     }
     return true;
-  }
-
-  function renderFeatured() {
-    const show = activeFilter === "all" && !searchQuery;
-    featuredSection.hidden = !show;
-    if (!show) return;
-
-    // 3 true native 16:9 visuals (zero black sidebars!)
-    const picks = ["foon-store", "raheeb-tv", "zhakkir"]
-      .map((id) => projects.find((p) => p.id === id))
-      .filter(Boolean);
-
-    featuredGrid.innerHTML = picks.map((p) => {
-      const url = p.androidUrl || p.liveUrl;
-      const label = p.androidUrl ? "تحميل" : "فتح";
-      return `
-        <article class="spot-card" data-open="${esc(p.id)}" role="button" tabindex="0">
-          <img class="spot-thumb" src="${esc(p.image)}" alt="لقطة من ${esc(p.name)}" loading="eager" />
-          <div class="spot-footer">
-            <div class="spot-left">
-              <img src="${esc(p.icon)}" alt="" width="44" height="44" />
-              <div>
-                <h3>${esc(p.shortName || p.name)}</h3>
-                <p>${esc(p.tagline)}</p>
-              </div>
-            </div>
-            ${url ? `<a class="btn-get btn-get-sm" href="${esc(url)}" ${p.androidUrl ? "download" : 'target="_blank" rel="noopener noreferrer"'} data-stop>${label}</a>` : ""}
-          </div>
-        </article>
-      `;
-    }).join("");
   }
 
   function renderRow(p, preferWeb = false) {
@@ -184,10 +297,8 @@
   }
 
   function render() {
-    renderFeatured();
     const filtered = projects.filter(matchesFilter);
     listTitle.textContent = FILTER_LABELS[activeFilter] || "النتائج";
-    resultsCount.textContent = `${filtered.length} مشروع`;
     appsList.innerHTML = filtered.map((p) => renderRow(p, activeFilter === "web")).join("");
     emptyState.hidden = filtered.length > 0;
     renderPlatforms();
@@ -224,18 +335,9 @@
       </div>
 
       <div class="sheet-specs">
-        <div class="spec-cell">
-          <span>الحجم</span>
-          <strong>${esc(p.apkSize || "ويب")}</strong>
-        </div>
-        <div class="spec-cell">
-          <span>الإصدار</span>
-          <strong>${esc(p.version || "1.0")}</strong>
-        </div>
-        <div class="spec-cell">
-          <span>المنصة</span>
-          <strong>${esc(p.platform)}</strong>
-        </div>
+        <div class="spec-cell"><span>الحجم</span><strong>${esc(p.apkSize || "ويب")}</strong></div>
+        <div class="spec-cell"><span>الإصدار</span><strong>${esc(p.version || "1.0")}</strong></div>
+        <div class="spec-cell"><span>المنصة</span><strong>${esc(p.platform)}</strong></div>
       </div>
 
       <div class="screenshots-block">
@@ -252,26 +354,12 @@
       <div class="sheet-section">
         <h3>عن التطبيق</h3>
         <p>${esc(p.description)}</p>
-        ${(p.features && p.features.length) ? `
-          <ul class="sheet-features">
-            ${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}
-          </ul>
-        ` : ""}
+        ${(p.features && p.features.length) ? `<ul class="sheet-features">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       </div>
 
       <div class="sheet-info-grid">
-        ${p.installNote ? `
-          <div class="sheet-callout">
-            <strong>طريقة التحميل والتشغيل</strong>
-            <p>${esc(p.installNote)}</p>
-          </div>
-        ` : ""}
-        ${p.needsAccount ? `
-          <div class="sheet-callout">
-            <strong>الحساب والخصوصية</strong>
-            <p>${esc(p.needsAccount)}</p>
-          </div>
-        ` : ""}
+        ${p.installNote ? `<div class="sheet-callout"><strong>طريقة التحميل والتشغيل</strong><p>${esc(p.installNote)}</p></div>` : ""}
+        ${p.needsAccount ? `<div class="sheet-callout"><strong>الحساب والخصوصية</strong><p>${esc(p.needsAccount)}</p></div>` : ""}
       </div>
     `;
 
@@ -311,6 +399,18 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-stop]")) return;
 
+    const jumpBtn = e.target.closest("[data-jump]");
+    if (jumpBtn) {
+      document.querySelector(jumpBtn.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const scTab = e.target.closest("[data-sc]");
+    if (scTab) {
+      selectShowcase(scTab.dataset.sc);
+      return;
+    }
+
     const copyBtn = e.target.closest("[data-copy]");
     if (copyBtn) {
       navigator.clipboard?.writeText(copyBtn.dataset.copy).then(() => showToast("تم النسخ بنجاح"));
@@ -346,8 +446,7 @@
     })
     .then((data) => {
       projects = data;
-      document.getElementById("stat-total").textContent = String(projects.length);
-      document.getElementById("stat-apk").textContent = String(projects.filter((p) => p.androidUrl).length);
+      initShowcase();
       render();
       const hashId = window.location.hash.slice(1);
       if (hashId && projects.some((p) => p.id === hashId)) {
@@ -356,6 +455,6 @@
     })
     .catch((err) => {
       console.error(err);
-      appsList.innerHTML = `<p class="section-sub">تعذّر تحميل قائمة التطبيقات.</p>`;
+      appsList.innerHTML = `<p class="sec-note">تعذّر تحميل قائمة التطبيقات.</p>`;
     });
 })();
