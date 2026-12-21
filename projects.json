@@ -203,6 +203,35 @@
     "repoVisibility": "private"
   },
   {
+    "id": "space-drone-mobile",
+    "name": "Space Drone Mobile — VR",
+    "shortName": "Space Drone VR",
+    "tagline": "تطبيق جوال خفيف (185 KB) لدرون الفضاء مع لمس ويد PS4 ووضع VR BOX",
+    "category": "mobile",
+    "tags": ["VR", "APK مباشر", "مفتوح المصدر"],
+    "platform": "Android APK / iOS / PWA",
+    "version": "1.0.0",
+    "status": "متاح",
+    "statusType": "apk",
+    "featured": true,
+    "apkSize": "185 KB",
+    "apkFileName": "space-drone-mobile-v1.0.0.apk",
+    "sha256": "07747321627d5c24",
+    "description": "تطبيق جوال ثلاثي الأبعاد مستقل لدرون الفضاء يعمل 100% بدون إنترنت (185 KB فقط!) مع أزرار لمس احترافية، عصا تحكم افتراضية، دعم يد PS4 DualShock 4، ووضع نظارة VR BOX.",
+    "features": [
+      "عصا تحكم افتراضية متعددة اللمسات + أزرار صعود/هبوط/توربو/صواريخ",
+      "وضع أفقي تلقائي بملء الشاشة ويدعم وضع نظارة VR (Side-by-Side)",
+      "يدعم يد تحكم PlayStation 4 (DualShock 4) عبر البلوتوث",
+      "يعمل 100% أوفلاين كـ APK خفيف (185 KB) أو PWA أو Capacitor Android/iOS"
+    ],
+    "installNote": "حمّل `space-drone-mobile-v1.0.0.apk` وثبّته مباشرة، أو افتح نسخة الويب PWA على الجوال!",
+    "image": "images/space-drone-mobile.jpg",
+    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/space-drone-mobile-v1.0.0/space-drone-mobile-v1.0.0.apk",
+    "liveUrl": "https://abdulrhmanpromax.github.io/space-drone-mobile/",
+    "githubUrl": "https://github.com/abdulrhmanpromax/space-drone-mobile",
+    "repoVisibility": "public"
+  },
+  {
     "id": "raheeb-tv",
     "name": "رهيب TV",
     "shortName": "رهيب TV",
