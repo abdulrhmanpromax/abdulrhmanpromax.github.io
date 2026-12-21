@@ -165,6 +165,12 @@
           </ul>
         ` : ""}
         ${techRows.length ? `<div class="tech-box">${techRows.join("")}</div>` : ""}
+        ${p.installNote ? `
+          <div class="modal-guide">
+            <strong>طريقة التحميل والتثبيت:</strong>
+            <p>${escapeHtml(p.installNote)}</p>
+          </div>
+        ` : ""}
         <div class="modal-actions">${actions.join("")}</div>
       </div>
     `;

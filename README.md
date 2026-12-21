@@ -8,34 +8,37 @@
 
 ---
 
-## 📱 تطبيقات الأندرويد الجاهزة للتحميل (APK)
+## 📱 تطبيقات الأندرويد الجاهزة للتحميل المباشر (APK)
 
-| التطبيق | الوصف | الحجم | التحميل المباشر |
-| --- | --- | --- | --- |
-| **مصاريفك — Masareefak** | إدارة المصاريف الشخصية والمحافظ المتعددة بالريال السعودي بدون إنترنت | `54.0 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-v1.0.0/masareefak-v1.0.0.apk) |
-| **القرآن الكريم — Quran Karim** | قراءة متواصلة بدون إنترنت بخط حفص العثماني (مجمع الملك فهد) | `3.7 MB` | [تحميل APK v3.5](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk) |
-| **القاعدة المدنية** | تعليم القراءة العربية التفاعلي مع تظليل الكلمات والصوتيات المدمجة | `116.7 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/alqaida-almadaniyah-v1.0.0/alqaida-almadaniyah-v1.0.0.apk) |
-| **يوميات القدوات** | عادات وروتين 105 شخصية مؤثرة مع متتبع يومي وإحصائيات | `3.8 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/yawmiyat-alqudwat-v1.0.0/yawmiyat-alqudwat-v1.0.0.apk) |
-| **ذكّر — Zhakkir** | منبّه صوتي ونصي خفيف لأذكار الصباح والمساء مع وضع ليلي فحمي | تجريبي | [الكود المصدري](https://github.com/abdulrhmanpromax/zhakkir) |
-
-> **ملاحظة حول الخصوصية:** تبقى مستودعات الكود الخاصة (`quran-karim-android`، `alqaida-almadaniyah`، `foon-store`، `foon-partner-bots`) خاصة، بينما تتوفر ملفات الـ APK للتحميل المباشر للجميع عبر [GitHub Releases](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases).
+| التطبيق | الوصف | الحجم | التحميل المباشر | الكود |
+| --- | --- | --- | --- | --- |
+| **مصاريفك — Masarifak (Android)** | تطبيق أندرويد أصلي لإدارة المصاريف والبنوك السعودية بدون إنترنت | `54.0 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-v1.0.0/masareefak-v1.0.0.apk) | خاص |
+| **ذكّر — Zhakkir** | منبّه صوتي ونصي خفيف لأذكار الصباح والمساء مع وضع ليلي فحمي | `17.8 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/zhakkir-v1.0.0/zhakkir-v1.0.0.apk) | [مفتوح](https://github.com/abdulrhmanpromax/zhakkir) |
+| **القرآن الكريم — Quran Karim** | قراءة متواصلة بدون إنترنت بخط حفص العثماني (مجمع الملك فهد) | `3.7 MB` | [تحميل APK v3.5](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk) | خاص |
+| **القاعدة المدنية** | تعليم القراءة العربية التفاعلي مع تظليل الكلمات والصوتيات المدمجة | `116.7 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/alqaida-almadaniyah-v1.0.0/alqaida-almadaniyah-v1.0.0.apk) | خاص |
+| **يوميات القدوات** | عادات وروتين 105 شخصية مؤثرة مع متتبع يومي وإحصائيات | `3.8 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/yawmiyat-alqudwat-v1.0.0/yawmiyat-alqudwat-v1.0.0.apk) | [مفتوح](https://github.com/abdulrhmanpromax/yawmiyat-alqudwat) |
 
 ---
 
-## 🌐 مواقع ومنصات ويب ومشاريع AI
+## 🤖 مشاريع الذكاء الاصطناعي والواقع الافتراضي (AI / 3D / VR)
 
-- **[رهيب TV](https://raheeb-tv.netlify.app/)** — منصة بث ومشاهدة ويب عصرية تحت شعار «من جد رهيب».
-- **[Foon Store](https://foonstore.store)** — متجر رقمي متكامل للاشتراكات ومفاتيح البرامج وبطاقات eSIM.
-- **[مؤسسة التنمية الأسرية الخيرية](https://fdfyemen.org)** — الموقع الإلكتروني والمتجر الرقمي للمؤسسة.
+- **[مصاريفك — Masareefak AI (Web / iOS)](https://github.com/abdulrhmanpromax/Masareefak)** — نسخة الويب والـ iOS الذكية المبنية بـ React 19 و TypeScript و Google GenAI.
+- **AERO-STRIKE FPV VR** — محاكي طائرة درون ثلاثي الأبعاد بتحكم الماك وتتبع اليد (MediaPipe) وعرض VR 360° على الجوال.
 - **رفيقك المرح** — رفيق رقمي تفاعلي ذكي يتفاعل مع الحركات والمشاعر عبر الكاميرا (Google AI Studio).
 
 ---
 
-## ➕ طريقة إضافة مشروع جديد مستقبلاً
+## 🌐 مواقع ومنصات ويب مباشرة
 
-1. ارفع ملف الـ APK (إن وُجد) كـ Release جديد في هذا المستودع.
-2. أضف صورة غلاف 16:9 داخل مجلد `images/`.
-3. أضف بيانات المشروع في ملف `projects.json` وادفع التعديلات (`git push`).
-4. سيتحدث الموقع تلقائياً!
+- **[رهيب TV](https://raheeb-tv.netlify.app/)** — منصة بث ومشاهدة ويب عصرية تحت شعار «من جد رهيب».
+- **[Foon Store](https://foonstore.store)** — متجر رقمي متكامل للاشتراكات ومفاتيح البرامج وبطاقات eSIM.
+- **[مؤسسة التنمية الأسرية الخيرية](https://fdfyemen.org)** — الموقع الإلكتروني والمتجر الرقمي للمؤسسة.
+
+---
+
+## 📲 كيفية تثبيت ملفات APK بأمان
+1. اضغط على رابط **تحميل APK** للتطبيق المطلوب من الجدول أو من الموقع.
+2. عند فتح الملف، اسمح لمتصفحك بخيار **تثبيت التطبيقات غير المعروفة** (لمرة واحدة فقط).
+3. اضغط **تثبيت** واستمتع بالتطبيق بدون إعلانات أو وسطاء.
 
 </div>
