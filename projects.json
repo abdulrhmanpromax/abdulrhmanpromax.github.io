@@ -1,8 +1,8 @@
 [
   {
     "id": "masareefak-android",
-    "name": "مصاريفك — Masarifak (Android)",
-    "shortName": "مصاريفك",
+    "name": "مصاريفك AI — Masarifak AI (Android)",
+    "shortName": "مصاريفك AI",
     "tagline": "تطبيق أندرويد أصلي لإدارة المصاريف والبنوك السعودية بدون إنترنت",
     "category": "mobile",
     "tags": ["أندرويد", "مالية", "بدون إنترنت"],
@@ -216,7 +216,7 @@
     "featured": true,
     "apkSize": "185 KB",
     "apkFileName": "space-drone-mobile-v1.0.0.apk",
-    "sha256": "07747321627d5c24",
+    "sha256": "05c66208e816f112",
     "description": "تطبيق جوال ثلاثي الأبعاد مستقل لدرون الفضاء يعمل 100% بدون إنترنت (185 KB فقط!) مع أزرار لمس احترافية، عصا تحكم افتراضية، دعم يد PS4 DualShock 4، ووضع نظارة VR BOX.",
     "features": [
       "عصا تحكم افتراضية متعددة اللمسات + أزرار صعود/هبوط/توربو/صواريخ",
@@ -324,7 +324,7 @@
     "shortName": "رفيقك المرح",
     "tagline": "رفيق رقمي ذكي يتفاعل مع حركاتك ومشاعرك عبر الكاميرا",
     "category": "ai",
-    "tags": ["ذكاء اصطناعي", "موقع مباشر", "مفتوح المصدر"],
+    "tags": ["ذكاء اصطناعي", "موقع مباشر", "تفاعلي"],
     "platform": "Web / AI (TypeScript)",
     "version": "Live",
     "status": "متاح",
@@ -338,13 +338,13 @@
       "تفاعل فوري مع الحركات والمشاعر باستخدام الذكاء الاصطناعي",
       "شخصية كرتونية عصرية وودودة بألوان مبهجة",
       "تجربة إبداعية مبنية عبر Google AI Studio",
-      "منشور ومباشر على GitHub Pages مع كود مفتوح المصدر"
+      "منشور ومباشر للتجربة الفورية على GitHub Pages"
     ],
-    "installNote": "اضغط «زيارة الموقع» للتجربة الفورية من المتصفح. (ملاحظة: ميزات الذكاء السحابي إن احتاجت `server.ts` ومفتاح API تعمل عند الاستضافة على Cloud Run/Render أو محلياً).",
+    "installNote": "اضغط «زيارة الموقع» للتجربة الفورية من المتصفح.",
     "image": "images/rafiqak.jpg",
     "androidUrl": "",
     "liveUrl": "https://abdulrhmanpromax.github.io/rafiqak/",
-    "githubUrl": "https://github.com/abdulrhmanpromax/rafiqak",
-    "repoVisibility": "public"
+    "githubUrl": "",
+    "repoVisibility": "private"
   }
 ]
