@@ -12,6 +12,7 @@
 
 | التطبيق | الوصف | الحجم | التحميل المباشر | الكود |
 | --- | --- | --- | --- | --- |
+| **مصاريفك — Masareefak (خفيف اوفلاين)** | تطبيق خفيف جداً يعمل 100% بدون إنترنت لإدارة المصاريف والمحافظ | `177 KB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-offline-v1.0.0/masareefak-offline-v1.0.0.apk) | [مفتوح](https://github.com/abdulrhmanpromax/Masareefak) |
 | **مصاريفك — Masarifak (Android)** | تطبيق أندرويد أصلي لإدارة المصاريف والبنوك السعودية بدون إنترنت | `54.0 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-v1.0.0/masareefak-v1.0.0.apk) | خاص |
 | **ذكّر — Zhakkir** | منبّه صوتي ونصي خفيف لأذكار الصباح والمساء مع وضع ليلي فحمي | `17.8 MB` | [تحميل APK v1.0.0](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/zhakkir-v1.0.0/zhakkir-v1.0.0.apk) | [مفتوح](https://github.com/abdulrhmanpromax/zhakkir) |
 | **القرآن الكريم — Quran Karim** | قراءة متواصلة بدون إنترنت بخط حفص العثماني (مجمع الملك فهد) | `3.7 MB` | [تحميل APK v3.5](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk) | [مفتوح](https://github.com/abdulrhmanpromax/quran-karim-android) |
@@ -25,7 +26,7 @@
 
 ## 🤖 مشاريع الذكاء الاصطناعي والدرون والواقع الافتراضي (AI / 3D / VR)
 
-- **[مصاريفك — Masareefak AI (افتح الموقع)](https://abdulrhmanpromax.github.io/masareefak/)** ([الكود](https://github.com/abdulrhmanpromax/Masareefak)) — نسخة الويب والـ iOS الذكية المبنية بـ React 19 و TypeScript و Google GenAI.
+- **[مصاريفك — Masareefak (افتح الموقع)](https://abdulrhmanpromax.github.io/masareefak/)** ([الكود](https://github.com/abdulrhmanpromax/Masareefak)) — تطبيق ويب/iOS خفيف يعمل بدون إنترنت لإدارة المصاريف والمحافظ بالريال السعودي.
 - **[رفيقك المرح — Rafiqak (افتح الموقع)](https://abdulrhmanpromax.github.io/rafiqak/)** ([الكود](https://github.com/abdulrhmanpromax/rafiqak)) — رفيق رقمي تفاعلي ذكي يتفاعل مع الحركات والمشاعر عبر الكاميرا (Google AI Studio).
 - **[AERO-STRIKE FPV VR — جرّبه مباشرة](https://abdulrhmanpromax.github.io/drone/)** — محاكي طائرة درون ثلاثي الأبعاد شامل وكامل بتحكم الماك وتتبع اليد (MediaPipe) وعرض VR 360° على الجوال.
 
