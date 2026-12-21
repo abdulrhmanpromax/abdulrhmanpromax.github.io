@@ -243,7 +243,7 @@
         <div class="screenshots-strip">
           ${shots.map((s) => `
             <button type="button" class="shot-frame ${s.type === "landscape" ? "is-landscape" : ""}" data-zoom="${esc(s.src)}" data-zoom-alt="${esc(s.alt || p.name)}">
-              <img src="${esc(s.src)}" alt="${esc(s.alt || p.name)}" loading="lazy" />
+              <img src="${esc(s.src)}" alt="${esc(s.alt || p.name)}" />
             </button>
           `).join("")}
         </div>
