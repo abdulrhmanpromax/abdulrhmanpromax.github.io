@@ -5,7 +5,7 @@
 <br/><br/>
 
 # Official App Store & Technical Portfolio
-**Abdulrahman Al-Dharhani · عبدالرحمن الظهراني**
+**Abdulrahman Al-Dharhani · عبدالرحمن الذرحاني**
 
 [![Visit Live Store](https://img.shields.io/badge/LIVE_STORE-abdulrhmanpromax.github.io-0C1B3D?style=for-the-badge&logo=googlechrome&logoColor=D4A017)](https://abdulrhmanpromax.github.io)
 [![License: MIT](https://img.shields.io/badge/LICENSE-MIT-D4A017?style=for-the-badge&logo=opensourceinitiative&logoColor=0C1B3D)](LICENSE)
@@ -47,7 +47,7 @@
 
 ## العربية — المعرض الرسمي ومتجر التطبيقات
 
-الموقع الرسمي ومعرض التحميل المباشر لتطبيقات ومشاريع **عبدالرحمن الظهراني** (تطبيقات أندرويد مفتوحة المصدر ومشاريع ويب مباشرة). تصفح وحمّل مباشرة عبر [abdulrhmanpromax.github.io](https://abdulrhmanpromax.github.io).
+الموقع الرسمي ومعرض التحميل المباشر لتطبيقات ومشاريع **عبدالرحمن الذرحاني** (تطبيقات أندرويد مفتوحة المصدر ومشاريع ويب مباشرة). تصفح وحمّل مباشرة عبر [abdulrhmanpromax.github.io](https://abdulrhmanpromax.github.io).
 
 </div>
 
