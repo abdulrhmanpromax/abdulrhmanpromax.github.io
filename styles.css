@@ -183,7 +183,7 @@ body {
   letter-spacing: 0.09em;
   color: var(--gold);
   direction: ltr;
-  text-align: right;
+  text-align: start;
 }
 
 .topbar-links {
@@ -212,6 +212,24 @@ body {
   align-items: center;
   gap: 0.5rem;
 }
+
+.lang-btn {
+  height: 36px;
+  min-width: 44px;
+  padding: 0 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, opacity 140ms ease, transform 120ms ease;
+}
+
+.lang-btn:hover { border-color: var(--gold); }
+.lang-btn:active { transform: scale(0.95); }
 
 .circle-btn {
   width: 36px;
@@ -753,7 +771,7 @@ body {
   color: var(--gold);
   line-height: 1.1;
   direction: ltr;
-  text-align: right;
+  text-align: start;
 }
 
 .stat-item span {
@@ -770,7 +788,7 @@ body {
 
 .service-list {
   margin: 0;
-  padding-right: 1.15rem;
+  padding-inline-start: 1.15rem;
   display: grid;
   gap: 0.55rem;
   color: var(--muted);
@@ -1094,7 +1112,7 @@ body {
 }
 
 .c-tile span { font-size: 0.76rem; color: var(--muted); }
-.c-tile strong { font-size: 0.95rem; text-align: right; }
+.c-tile strong { font-size: 0.95rem; text-align: start; }
 
 .c-tile-email {
   flex-direction: row;
@@ -1214,7 +1232,7 @@ body {
 
 .sheet-head-info { flex: 1 1 auto; min-width: 0; }
 .sheet-head-info h2 { margin: 0; font-size: 1.32rem; }
-.sheet-en { display: block; font-size: 0.78rem; color: var(--muted); direction: ltr; text-align: right; margin-top: 0.1rem; }
+.sheet-en { display: block; font-size: 0.78rem; color: var(--muted); direction: ltr; text-align: start; margin-top: 0.1rem; }
 .sheet-tagline { margin: 0.25rem 0 0.7rem; font-size: 0.88rem; color: var(--muted); }
 .sheet-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
@@ -1252,7 +1270,7 @@ body {
 .sheet-section { margin-top: 1.15rem; }
 .sheet-section h3 { margin: 0 0 0.45rem; font-size: 1rem; }
 .sheet-section p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.68; }
-.sheet-features { margin: 0.7rem 0 0; padding-right: 1.15rem; display: grid; gap: 0.38rem; font-size: 0.89rem; }
+.sheet-features { margin: 0.7rem 0 0; padding-inline-start: 1.15rem; display: grid; gap: 0.38rem; font-size: 0.89rem; }
 
 .sheet-info-grid { display: grid; gap: 0.65rem; margin-top: 1.1rem; }
 .sheet-callout { padding: 0.85rem 1rem; border-radius: var(--radius-sm); background: var(--surface-alt); border: 1px solid var(--line); font-size: 0.86rem; }
@@ -1262,7 +1280,7 @@ body {
 .lightbox { padding: 0; border: 0; background: transparent; max-width: min(94vw, 1080px); max-height: 92dvh; overflow: visible; }
 .lightbox::backdrop { background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(8px); }
 .lightbox img { max-width: 92vw; max-height: 86dvh; border-radius: 14px; display: block; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6); }
-.lightbox-close { position: fixed; top: 1rem; left: 1rem; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 1.5rem; cursor: pointer; }
+.lightbox-close { position: fixed; top: 1rem; inset-inline-end: 1rem; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 1.5rem; cursor: pointer; }
 
 .toast {
   position: fixed;

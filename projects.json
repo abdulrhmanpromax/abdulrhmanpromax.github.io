@@ -21,10 +21,25 @@
       "يعمل بالكامل بدون إنترنت مع حفظ آمن ودقة عالية بالهللة"
     ],
     "installNote": "اضغط «تحميل» لتنزيل ملف التطبيق مباشرةً، ثم افتحه واسمح بالتثبيت من المتصفح لمرة واحدة فقط.",
+    "en": {
+      "name": "Masarifak Pro",
+      "shortName": "Masarifak Pro",
+      "tagline": "Offline personal finance & Saudi bank SMS expense tracker",
+      "tags": ["Finance", "Android", "Offline"],
+      "needsAccount": "No account required — all data stays privately on your device",
+      "description": "A native Android app for tracking personal expenses and multiple wallets in Saudi Riyals. Automatically parses Saudi bank SMS alerts and categorizes transactions offline using a built-in dictionary of 65+ local merchants, plus a practical guide to canceling recurring subscriptions.",
+      "features": [
+        "Automatic parsing and categorization of Saudi bank & wallet SMS alerts",
+        "Built-in offline dictionary of 65+ local stores and apps",
+        "Step-by-step guide to cancel 25+ popular monthly subscriptions",
+        "100% offline with exact halala precision and local storage"
+      ],
+      "installNote": "Tap Download to get the APK directly, open it, and allow installing from your browser once."
+    },
     "image": "screenshots/masareefak-web.jpg",
     "screenshots": [
-      { "src": "posters/masareefak.jpg", "type": "portrait", "alt": "غلاف تطبيق مصاريفك" },
-      { "src": "screenshots/masareefak-mob.jpg", "type": "portrait", "alt": "واجهة إدارة الرصيد والمصاريف" }
+      { "src": "posters/masareefak.jpg", "type": "portrait", "alt": "Masarifak cover" },
+      { "src": "screenshots/masareefak-mob.jpg", "type": "portrait", "alt": "Balance and expenses screen" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-v1.0.0/masareefak-v1.0.0.apk",
     "liveUrl": "",
@@ -53,10 +68,25 @@
       "متاح أيضاً كنسخة ويب مباشرة تعمل على الآيفون والكمبيوتر"
     ],
     "installNote": "يمكنك تحميل نسخة الأندرويد الخفيفة (177 KB) أو فتح الموقع مباشرةً وإضافته للشاشة الرئيسية على الآيفون.",
+    "en": {
+      "name": "Masareefak Lite",
+      "shortName": "Masareefak",
+      "tagline": "Ultra-lightweight (177 KB) 100% offline expense tracker",
+      "tags": ["Finance", "Offline Lite", "Open Source"],
+      "needsAccount": "No account needed — start with sample data or your own right away",
+      "description": "An ultra-fast, lightweight version of Masareefak weighing just 177 KB. Works 100% offline without even requesting internet permission. Track your balance, income, safe daily spending limit, and savings rate cleanly on Android or straight from the web.",
+      "features": [
+        "Works 100% offline — does not request internet permission",
+        "Tiny 177 KB install size that launches instantaneously",
+        "Automatic net worth, safe daily budget, and savings-rate calculations",
+        "Also available as a live web app for iPhone and desktop"
+      ],
+      "installNote": "Download the 177 KB Android APK directly, or open the web version and add it to your iPhone Home Screen."
+    },
     "image": "screenshots/masareefak-web.jpg",
     "screenshots": [
-      { "src": "screenshots/masareefak-mob.jpg", "type": "portrait", "alt": "شاشة الرئيسية في تطبيق مصاريفك" },
-      { "src": "posters/masareefak.jpg", "type": "portrait", "alt": "غلاف تطبيق مصاريفك" }
+      { "src": "screenshots/masareefak-mob.jpg", "type": "portrait", "alt": "Masareefak home dashboard" },
+      { "src": "posters/masareefak.jpg", "type": "portrait", "alt": "Masareefak cover" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-offline-v1.0.0/masareefak-offline-v1.0.0.apk",
     "liveUrl": "https://abdulrhmanpromax.github.io/masareefak/",
@@ -85,9 +115,24 @@
       "يعمل بالكامل بدون الحاجة للاتصال بالإنترنت ومفتوح المصدر"
     ],
     "installNote": "يعمل فور التثبيت بدون تحميل أي ملفات إضافية من الإنترنت.",
+    "en": {
+      "name": "Quran Karim",
+      "shortName": "Quran Karim",
+      "tagline": "Distraction-free offline Quran reading in Uthmanic Hafs script",
+      "tags": ["Islamic", "Offline", "Open Source"],
+      "needsAccount": "No account or internet required — open and read immediately",
+      "description": "A clean, fast native Android app for continuous, eye-friendly Quran reading completely offline with zero ads, rendered in the authentic King Fahd Complex Uthmanic Hafs script.",
+      "features": [
+        "Smooth continuous reading with zero ads or distractions",
+        "Authentic Madinah Mushaf Uthmanic Hafs typography",
+        "Lightweight 3.7 MB build that opens instantly on any device",
+        "100% offline and fully open source on GitHub"
+      ],
+      "installNote": "Ready to use immediately after install with no extra downloads required."
+    },
     "image": "images/quran-karim.jpg",
     "screenshots": [
-      { "src": "images/quran-karim.jpg", "type": "landscape", "alt": "تطبيق القرآن الكريم" }
+      { "src": "images/quran-karim.jpg", "type": "landscape", "alt": "Quran Karim app" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk",
     "liveUrl": "",
@@ -116,9 +161,24 @@
       "خالي تماماً من الإعلانات ومفتوح المصدر"
     ],
     "installNote": "بعد التثبيت اسمح للتطبيق بإرسال الإشعارات لتصلك تنبيهات الأذكار في وقتها.",
+    "en": {
+      "name": "Zhakkir",
+      "shortName": "Zhakkir",
+      "tagline": "Audio & text reminder for morning, evening, and periodic Azkar",
+      "tags": ["Islamic", "Android", "Open Source"],
+      "needsAccount": "No account needed — reminders start once you set your schedule",
+      "description": "A lightweight audio and text reminder for morning and evening Azkar plus customizable periodic remembrance, crafted with a battery-friendly charcoal dark theme.",
+      "features": [
+        "Flexible periodic reminders for daily Azkar and supplications",
+        "Calm, unobtrusive audio and text notifications",
+        "Eye-friendly charcoal dark interface",
+        "Completely ad-free and open source"
+      ],
+      "installNote": "Allow notification permission after installation so reminders arrive on time."
+    },
     "image": "images/zhakkir.jpg",
     "screenshots": [
-      { "src": "images/zhakkir.jpg", "type": "landscape", "alt": "غلاف تطبيق ذكّر" }
+      { "src": "images/zhakkir.jpg", "type": "landscape", "alt": "Zhakkir cover" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/zhakkir-v1.0.0/zhakkir-v1.0.0.apk",
     "liveUrl": "",
@@ -147,9 +207,24 @@
       "تقسيم واضح ومنظّم للأبواب والدروس للتعلّم التدريجي"
     ],
     "installNote": "حجم التطبيق 116.7 ميجابايت لأن جميع التسجيلات الصوتية مدمجة بداخله ليعمل أوفلاين — يُفضّل التحميل عبر Wi-Fi.",
+    "en": {
+      "name": "Al-Qaida Al-Madaniyah",
+      "shortName": "Al-Qaida Madaniyah",
+      "tagline": "Interactive Arabic reading lessons with synced word highlighting & audio",
+      "tags": ["Education", "Bundled Audio", "Offline"],
+      "needsAccount": "No account required — all lessons and audio are built in",
+      "description": "An interactive Arabic reading app based on the renowned Al-Qaida Al-Madaniyah curriculum taught in the Two Holy Mosques, featuring synchronized word highlighting and full offline audio.",
+      "features": [
+        "Synced letter and word highlighting while listening to authentic pronunciation",
+        "Complete audio library bundled inside for 100% offline learning",
+        "Calm, clear layout designed for children, beginners, and teachers",
+        "Structured chapters and progressive lessons"
+      ],
+      "installNote": "The 116.7 MB package includes all offline audio recordings — Wi-Fi is recommended for downloading."
+    },
     "image": "posters/alqaida-almadaniyah.jpg",
     "screenshots": [
-      { "src": "posters/alqaida-almadaniyah.jpg", "type": "portrait", "alt": "غلاف القاعدة المدنية الرسمي" }
+      { "src": "posters/alqaida-almadaniyah.jpg", "type": "portrait", "alt": "Al-Qaida Al-Madaniyah official cover" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/alqaida-almadaniyah-v1.0.0/alqaida-almadaniyah-v1.0.0.apk",
     "liveUrl": "",
@@ -178,10 +253,25 @@
       "حجم صغير وخفيف (3.8 ميجابايت) وسريع التصفح"
     ],
     "installNote": "ثبّت الملف (3.8 MB) وابدأ مباشرةً باختيار القدوة أو القالب المناسب ليومك.",
+    "en": {
+      "name": "Yawmiyat Al-Qudwat",
+      "shortName": "Role Model Habits",
+      "tagline": "Daily routines & habits of 105 influential figures with habit tracking",
+      "tags": ["Productivity", "Habits", "Open Source"],
+      "needsAccount": "No account needed — your routines and progress stay on your phone",
+      "description": "Explore the daily habits and routines of 105 inspiring historical and modern figures. Build your own schedule across focus, learning, leadership, and wellness with a clean offline tracker.",
+      "features": [
+        "Curated library of routines from 105 influential figures",
+        "Time-aware suggested next step with built-in timer and daily tracking",
+        "Ready-made templates and personal planner working 100% offline",
+        "Compact 3.8 MB APK with instant navigation"
+      ],
+      "installNote": "Install the 3.8 MB APK and start choosing a routine template immediately."
+    },
     "image": "posters/yawmiyat-alqudwat.jpg",
     "screenshots": [
-      { "src": "screenshots/yawmiyat-mob.jpg", "type": "portrait", "alt": "شاشة تطبيق يوميات القدوات الحقيقية" },
-      { "src": "posters/yawmiyat-alqudwat.jpg", "type": "portrait", "alt": "غلاف يوميات القدوات" }
+      { "src": "screenshots/yawmiyat-mob.jpg", "type": "portrait", "alt": "Yawmiyat Al-Qudwat in-app screen" },
+      { "src": "posters/yawmiyat-alqudwat.jpg", "type": "portrait", "alt": "Yawmiyat Al-Qudwat cover" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/yawmiyat-alqudwat-v1.0.0/yawmiyat-alqudwat-v1.0.0.apk",
     "liveUrl": "",
@@ -210,10 +300,25 @@
       "دعم كامل للغة العربية والإنجليزية مع ضمان الاستبدال"
     ],
     "installNote": "افتح المتجر مباشرة من المتصفح أو حمّل التطبيق الخفيف (17 KB) ليصبح على شاشة جوالك بضغطة واحدة.",
+    "en": {
+      "name": "Foon Store",
+      "shortName": "Foon Store",
+      "tagline": "Digital store for subscriptions, software keys & eSIM cards",
+      "tags": ["E-Commerce", "Instant Delivery", "Lite APK"],
+      "needsAccount": "Browse immediately; create an account to save orders and wallet balance",
+      "description": "A complete digital commerce platform offering 6,300+ digital products, official activation keys, and travel eSIM cards with automated 24/7 delivery and global payment methods including Apple Pay, Visa, PayPal, and Binance Pay.",
+      "features": [
+        "6,300+ digital products with automated 24/7 instant delivery",
+        "Supports Apple Pay, Visa, PayPal, Binance Pay, and Foon Wallet",
+        "Feather-light 17 KB Android app with the exact storefront experience",
+        "Full Arabic & English support with replacement warranty"
+      ],
+      "installNote": "Open the store directly in your browser or install the 17 KB Android app for one-tap access."
+    },
     "image": "screenshots/foon-store-web.jpg",
     "screenshots": [
-      { "src": "screenshots/foon-store-web.jpg", "type": "landscape", "alt": "واجهة متجر Foon Store على الكمبيوتر" },
-      { "src": "screenshots/foon-store-mob.jpg", "type": "portrait", "alt": "واجهة متجر Foon Store على الجوال" }
+      { "src": "screenshots/foon-store-web.jpg", "type": "landscape", "alt": "Foon Store desktop interface" },
+      { "src": "screenshots/foon-store-mob.jpg", "type": "portrait", "alt": "Foon Store mobile interface" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/foon-store-v1.0.0/foon-store-v1.0.0.apk",
     "liveUrl": "https://foonstore.store",
@@ -242,10 +347,25 @@
       "تطبيق أندرويد خفيف جداً (33 KB) يُثبّت في ثانية واحدة"
     ],
     "installNote": "شاهد مباشرة عبر الموقع أو حمّل تطبيق الأندرويد الخفيف (33 KB) لتصفح أسرع بملء الشاشة.",
+    "en": {
+      "name": "Raheeb TV",
+      "shortName": "Raheeb TV",
+      "tagline": "Fast streaming catalog featuring 25,500+ organized titles",
+      "tags": ["Entertainment", "Live Web", "Lite APK"],
+      "needsAccount": "No account needed — browse and watch right away",
+      "description": "A fast, cleanly organized Arabic streaming web platform featuring 25,500+ titles across dubbed cartoons, subtitled films, series, and classics, complete with instant search and favorites.",
+      "features": [
+        "25,500+ titles neatly organized into clear categories",
+        "Instant search and personal favorites list",
+        "Eye-friendly dark cinema interface across mobile and desktop",
+        "Ultra-light 33 KB Android app that installs in a second"
+      ],
+      "installNote": "Watch straight from the web or install the 33 KB full-screen Android app."
+    },
     "image": "screenshots/raheeb-tv-web.jpg",
     "screenshots": [
-      { "src": "screenshots/raheeb-tv-web.jpg", "type": "landscape", "alt": "واجهة منصة رهيب TV" },
-      { "src": "screenshots/raheeb-tv-mob.jpg", "type": "portrait", "alt": "رهيب TV على الجوال" }
+      { "src": "screenshots/raheeb-tv-web.jpg", "type": "landscape", "alt": "Raheeb TV web interface" },
+      { "src": "screenshots/raheeb-tv-mob.jpg", "type": "portrait", "alt": "Raheeb TV mobile interface" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/raheeb-tv-v1.0.0/raheeb-tv-v1.0.0.apk",
     "liveUrl": "https://raheeb-tv.netlify.app/",
@@ -274,10 +394,25 @@
       "متوفر كموقع مباشر وتطبيق أندرويد خفيف (33 KB)"
     ],
     "installNote": "يمكنك تصفح المنصة من المتصفح أو تحميل التطبيق الخفيف (33 KB) لمتابعة الحملات بسهولة.",
+    "en": {
+      "name": "Family Development Foundation",
+      "shortName": "FDF Charity",
+      "tagline": "Trusted charity portal for orphan sponsorship & humanitarian aid",
+      "tags": ["Non-Profit", "Live Web", "Lite APK"],
+      "needsAccount": "No account required for quick donations or browsing campaigns",
+      "description": "Official website and digital giving platform for the Family Development Foundation — supporting orphan sponsorship, families in need, and transparent field documentation with multi-currency donations.",
+      "features": [
+        "Fast multi-currency donation flow (YER, SAR, USD)",
+        "Transparent field and financial documentation for campaigns",
+        "Clean institutional design responsive on every screen",
+        "Available both on the web and as a 33 KB Android app"
+      ],
+      "installNote": "Visit directly in your browser or install the lightweight 33 KB Android app."
+    },
     "image": "screenshots/fdf-yemen-web.jpg",
     "screenshots": [
-      { "src": "screenshots/fdf-yemen-web.jpg", "type": "landscape", "alt": "الموقع الرسمي لمؤسسة التنمية الأسرية" },
-      { "src": "screenshots/fdf-yemen-mob.jpg", "type": "portrait", "alt": "نسخة الجوال لمؤسسة التنمية الأسرية" }
+      { "src": "screenshots/fdf-yemen-web.jpg", "type": "landscape", "alt": "FDF official desktop site" },
+      { "src": "screenshots/fdf-yemen-mob.jpg", "type": "portrait", "alt": "FDF mobile interface" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/fdf-yemen-v1.0.0/fdf-yemen-v1.0.0.apk",
     "liveUrl": "https://fdfyemen.org",
@@ -306,10 +441,25 @@
       "يعمل مباشرة من المتصفح على الجوال والتابلت والكمبيوتر"
     ],
     "installNote": "اضغط «فتح» لتجربة رفيقك المرح مباشرة في المتصفح بدون تحميل.",
+    "en": {
+      "name": "Rafiqak",
+      "shortName": "Rafiqak",
+      "tagline": "Interactive kids companion with Quran corner, stories & mini-games",
+      "tags": ["Kids & Learning", "Interactive", "Live Web"],
+      "needsAccount": "No account required — opens and plays right away",
+      "description": "A cheerful interactive web companion for kids featuring Kareem, complete with a Quran corner, meaningful stories, plant care, mini-games, and playful voice interaction in a safe environment.",
+      "features": [
+        "Friendly Arabic cartoon companion crafted specifically for kids",
+        "Quran corner, daily stories, and fun educational activities",
+        "Simple star reward system that encourages positive habits",
+        "Runs directly in any browser on phones, tablets, and laptops"
+      ],
+      "installNote": "Tap Open to try Rafiqak straight in your browser with no download."
+    },
     "image": "images/rafiqak.jpg",
     "screenshots": [
-      { "src": "screenshots/rafiqak-web.jpg", "type": "landscape", "alt": "واجهة رفيقك المرح الحقيقية" },
-      { "src": "images/rafiqak.jpg", "type": "landscape", "alt": "غلاف رفيقك المرح" }
+      { "src": "screenshots/rafiqak-web.jpg", "type": "landscape", "alt": "Rafiqak live interface" },
+      { "src": "images/rafiqak.jpg", "type": "landscape", "alt": "Rafiqak official artwork" }
     ],
     "androidUrl": "",
     "liveUrl": "https://abdulrhmanpromax.github.io/rafiqak/",
@@ -338,10 +488,25 @@
       "وضع أفقي تلقائي وأداء سلس بـ 60 إطاراً في الثانية"
     ],
     "installNote": "حمّل تطبيق الأندرويد (185 KB) للعب أوفلاين، أو اضغط «الموقع» لتجربته فوراً في المتصفح.",
+    "en": {
+      "name": "Space Drone Mobile VR",
+      "shortName": "Space Drone VR",
+      "tagline": "3D mobile space drone game with touch controls, PS4 Bluetooth & VR BOX",
+      "tags": ["Games & VR", "Offline", "Open Source"],
+      "needsAccount": "No account or internet required — play immediately",
+      "description": "A standalone 3D deep-space drone flight game built for mobile at just 185 KB and working 100% offline. Includes multi-touch joystick, turbo and missiles, PlayStation 4 DualShock 4 Bluetooth support, and stereoscopic VR BOX mode.",
+      "features": [
+        "Multi-touch virtual joystick with climb, turbo, brake, and missile buttons",
+        "Full-screen stereoscopic VR BOX mode and PS4 DualShock 4 Bluetooth support",
+        "Runs 100% offline as a 185 KB Android APK or directly in the browser",
+        "Automatic landscape layout with smooth 60fps performance"
+      ],
+      "installNote": "Download the 185 KB Android APK to play offline, or tap Website to play directly in your browser."
+    },
     "image": "screenshots/space-drone-mob.jpg",
     "screenshots": [
-      { "src": "screenshots/space-drone-mob.jpg", "type": "landscape", "alt": "واجهة التحكم باللمس داخل اللعبة" },
-      { "src": "posters/space-drone-mobile.jpg", "type": "portrait", "alt": "غلاف درون الفضاء VR" }
+      { "src": "screenshots/space-drone-mob.jpg", "type": "landscape", "alt": "Space Drone Mobile touch HUD" },
+      { "src": "posters/space-drone-mobile.jpg", "type": "portrait", "alt": "Space Drone VR cover" }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/space-drone-mobile-v1.0.0/space-drone-mobile-v1.0.0.apk",
     "liveUrl": "https://abdulrhmanpromax.github.io/space-drone-mobile/",
@@ -370,10 +535,25 @@
       "يفتح مباشرة من المتصفح بدون تثبيت"
     ],
     "installNote": "افتح الرابط من اللابتوب وجرّب التحكم بلوحة المفاتيح أو الكاميرا أو يد PS4.",
+    "en": {
+      "name": "AERO-STRIKE FPV VR",
+      "shortName": "AERO-STRIKE VR",
+      "tagline": "3D browser drone simulator with webcam hand tracking, PS4 & VR 360°",
+      "tags": ["Games & VR", "3D", "Live Web"],
+      "needsAccount": "No account required — launches right in your browser",
+      "description": "A 3D browser flight simulator supporting real-time webcam hand-gesture controls, keyboard flight, PS4 DualShock 4 gamepads, and 360° stereoscopic phone VR display.",
+      "features": [
+        "Webcam hand-tracking controls (open hand, fist hover, missile gesture)",
+        "Full PlayStation 4 DualShock 4 and keyboard (WASD + Space) support",
+        "VR 360° stereo mode with Chase, Cockpit, and Cinematic cameras",
+        "Instant browser launch with zero installation"
+      ],
+      "installNote": "Open on a laptop to fly with keyboard, webcam hand gestures, or a PS4 controller."
+    },
     "image": "images/aero-strike-vr.jpg",
     "screenshots": [
-      { "src": "screenshots/drone-web.jpg", "type": "landscape", "alt": "شاشة محاكي AERO-STRIKE الحقيقية" },
-      { "src": "images/aero-strike-vr.jpg", "type": "landscape", "alt": "غلاف AERO-STRIKE VR" }
+      { "src": "screenshots/drone-web.jpg", "type": "landscape", "alt": "AERO-STRIKE live 3D cockpit" },
+      { "src": "images/aero-strike-vr.jpg", "type": "landscape", "alt": "AERO-STRIKE VR cover" }
     ],
     "androidUrl": "",
     "liveUrl": "https://abdulrhmanpromax.github.io/drone/",
