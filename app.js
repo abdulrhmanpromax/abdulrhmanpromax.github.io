@@ -240,14 +240,10 @@
     },
   };
 
-  // Determine initial language (?lang=en / localStorage / default ar)
-  const urlLang = new URLSearchParams(window.location.search).get("lang");
-  let currentLang =
-    urlLang === "en" || urlLang === "ar"
-      ? urlLang
-      : localStorage.getItem("aldharhani-lang") === "en"
-        ? "en"
-        : "ar";
+  // Determine initial language from static page lang (no forced redirect!)
+  const pageLang = window.__SITE_LANG__ || root.lang || "ar";
+  const rootPrefix = window.__ROOT_PREFIX__ || "";
+  let currentLang = pageLang === "en" ? "en" : "ar";
 
   let projects = [];
   let activeFilter = "all";
@@ -278,37 +274,13 @@
   }
 
   function applyLanguage() {
-    root.lang = currentLang;
-    root.dir = currentLang === "ar" ? "rtl" : "ltr";
-    document.title = t("pageTitle");
-    if (langToggle) {
-      langToggle.textContent = currentLang === "ar" ? "EN" : "عربي";
-      langToggle.setAttribute("aria-label", currentLang === "ar" ? "Switch to English" : "التبديل للعربية");
-    }
+    // Keep static HTML lang/dir intact for SEO; only sync dynamic UI hints.
     if (searchInput) searchInput.placeholder = t("searchPlaceholder");
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const val = t(el.dataset.i18n);
-      if (val) el.textContent = val;
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-      const val = t(el.dataset.i18nHtml);
-      if (val) el.innerHTML = val;
-    });
-
     if (projects.length) {
       initShowcase();
       render();
       if (sheet.open && openSheetId) openSheet(openSheetId, true);
     }
-  }
-
-  if (langToggle) {
-    langToggle.addEventListener("click", () => {
-      currentLang = currentLang === "ar" ? "en" : "ar";
-      localStorage.setItem("aldharhani-lang", currentLang);
-      applyLanguage();
-    });
   }
 
   // Theme Toggle
@@ -483,15 +455,21 @@
     }[c]));
   }
 
+  function asset(rel) {
+    if (!rel) return "";
+    if (/^(https?:|data:|\/)/.test(rel)) return rel;
+    return `${rootPrefix}${rel}`;
+  }
+
   // Interactive Live Phone Showcase
   const SHOWCASE_IDS = [
-    { id: "masareefak-ai", shot: "screenshots/masareefak-mob.jpg", mode: "phone" },
-    { id: "yawmiyat-alqudwat", shot: "screenshots/yawmiyat-mob.jpg", mode: "phone" },
-    { id: "foon-store", shot: "screenshots/foon-store-web.jpg", mode: "landscape" },
-    { id: "raheeb-tv", shot: "screenshots/raheeb-tv-web.jpg", mode: "landscape" },
-    { id: "fdf-yemen", shot: "screenshots/fdf-yemen-web.jpg", mode: "landscape" },
-    { id: "space-drone-mobile", shot: "screenshots/space-drone-mob.jpg", mode: "landscape" },
-    { id: "rafiqak", shot: "screenshots/rafiqak-web.jpg", mode: "landscape" },
+    { id: "masareefak-ai", shot: "screenshots/masareefak-mob.webp", mode: "phone" },
+    { id: "yawmiyat-alqudwat", shot: "screenshots/yawmiyat-mob.webp", mode: "phone" },
+    { id: "foon-store", shot: "screenshots/foon-store-web.webp", mode: "landscape" },
+    { id: "raheeb-tv", shot: "screenshots/raheeb-tv-web.webp", mode: "landscape" },
+    { id: "fdf-yemen", shot: "screenshots/fdf-yemen-web.webp", mode: "landscape" },
+    { id: "space-drone-mobile", shot: "screenshots/space-drone-mob.webp", mode: "landscape" },
+    { id: "rafiqak", shot: "screenshots/rafiqak-web.webp", mode: "landscape" },
   ];
 
   function selectShowcase(id, instant = false) {
@@ -507,7 +485,7 @@
       btn.setAttribute("aria-selected", String(active));
     });
 
-    scIcon.src = p.icon;
+    scIcon.src = asset(p.icon);
     scIcon.alt = p.name;
     scTitle.textContent = p.name;
     scTagline.textContent = p.tagline;
@@ -520,12 +498,12 @@
     if (p.liveUrl) {
       btns.push(`<a class="btn-get ${p.androidUrl ? "btn-get-ghost" : "btn-get-solid"}" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("btnOpenWebsite"))}</a>`);
     }
-    btns.push(`<button type="button" class="btn-get btn-get-ghost" data-open="${esc(p.id)}">${esc(t("btnDetails"))}</button>`);
+    btns.push(`<a class="btn-get btn-get-ghost" href="${esc(rootPrefix)}apps/${esc(p.id)}/">${esc(t("btnDetails"))}</a>`);
     scActions.innerHTML = btns.join("");
 
     if (instant) {
       deviceFrame.className = `device-frame ${cfg.mode === "phone" ? "is-phone" : "is-landscape"}`;
-      scScreen.src = cfg.shot;
+      scScreen.src = asset(cfg.shot);
       scScreen.alt = p.name;
       scScreen.style.opacity = "1";
       return;
@@ -534,7 +512,7 @@
     scScreen.style.opacity = "0";
     setTimeout(() => {
       deviceFrame.className = `device-frame ${cfg.mode === "phone" ? "is-phone" : "is-landscape"}`;
-      scScreen.src = cfg.shot;
+      scScreen.src = asset(cfg.shot);
       scScreen.alt = p.name;
       scScreen.style.opacity = "1";
     }, 120);
@@ -548,7 +526,7 @@
       const isActive = cfg.id === activeShowcaseId;
       return `
         <button type="button" class="sc-tab ${isActive ? "is-active" : ""}" role="tab" aria-selected="${isActive}" data-sc="${esc(p.id)}">
-          <img src="${esc(p.icon)}" alt="" width="22" height="22" />
+          <img src="${esc(asset(p.icon))}" alt="" width="22" height="22" />
           <span>${esc(p.shortName || p.name)}</span>
         </button>
       `;
@@ -608,11 +586,17 @@
       actionHtml = `<a class="btn-get" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>${esc(t("btnOpen"))}</a>`;
     }
 
+    const detailUrl = `${rootPrefix}apps/${esc(p.id)}/`;
+    const iconWebp = p.icon.endsWith(".png") ? p.icon.replace(/\.png$/, ".webp") : "";
+    const iconEl = iconWebp
+      ? `<picture><source srcset="${esc(asset(iconWebp))}" type="image/webp" /><img class="app-icon" src="${esc(asset(p.icon))}" alt="${esc(p.name)}" loading="lazy" width="62" height="62" /></picture>`
+      : `<img class="app-icon" src="${esc(asset(p.icon))}" alt="${esc(p.name)}" loading="lazy" width="62" height="62" />`;
+
     return `
-      <article class="app-row interactive-surface" ${preferWeb ? "" : `id="${esc(p.id)}"`} data-open="${esc(p.id)}" role="button" tabindex="0">
-        <img class="app-icon" src="${esc(p.icon)}" alt="${esc(p.name)}" loading="lazy" width="62" height="62" />
+      <article class="app-row interactive-surface" ${preferWeb ? "" : `id="${esc(p.id)}"`} data-open="${esc(p.id)}">
+        <a href="${detailUrl}" class="app-icon-link" data-stop aria-label="${esc(p.name)}">${iconEl}</a>
         <div class="app-info">
-          <h3>${esc(p.shortName || p.name)}</h3>
+          <h3><a href="${detailUrl}" class="app-title-link" data-stop>${esc(p.shortName || p.name)}</a></h3>
           <p class="app-sub">${esc(p.tagline)}</p>
           <div class="app-tags">
             <span class="tag">${esc((p.tags && p.tags[0]) || p.platform)}</span>
@@ -668,7 +652,7 @@
 
     sheetBody.innerHTML = `
       <div class="sheet-head">
-        <img class="sheet-icon" src="${esc(p.icon)}" alt="${esc(p.name)}" />
+        <img class="sheet-icon" src="${esc(asset(p.icon))}" alt="${esc(p.name)}" />
         <div class="sheet-head-info">
           <h2 id="sheet-title">${esc(p.name)}</h2>
           ${secondaryTitle && secondaryTitle !== p.name ? `<span class="sheet-en">${esc(secondaryTitle)}</span>` : ""}
@@ -687,8 +671,8 @@
         <h3>${esc(t("previewTitle"))}</h3>
         <div class="screenshots-strip">
           ${shots.map((s) => `
-            <button type="button" class="shot-frame ${s.type === "landscape" ? "is-landscape" : ""}" data-zoom="${esc(s.src)}" data-zoom-alt="${esc(s.alt || p.name)}">
-              <img src="${esc(s.src)}" alt="${esc(s.alt || p.name)}" />
+            <button type="button" class="shot-frame ${s.type === "landscape" ? "is-landscape" : ""}" data-zoom="${esc(asset(s.src))}" data-zoom-alt="${esc(s.alt || p.name)}">
+              <img src="${esc(asset(s.src))}" alt="${esc(s.alt || p.name)}" />
             </button>
           `).join("")}
         </div>
@@ -786,7 +770,7 @@
   // Apply initial language before fetch completes
   applyLanguage();
 
-  fetch("projects.json")
+  fetch(`${rootPrefix}projects.json`)
     .then((r) => {
       if (!r.ok) throw new Error("Failed to load projects.json");
       return r.json();
