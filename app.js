@@ -1,7 +1,9 @@
 (() => {
   const hero = document.getElementById("studio-hero");
   const parallaxItems = Array.from(document.querySelectorAll("[data-depth]"));
+  const scrollBar = document.getElementById("scroll-progress");
   const showcaseTabs = document.getElementById("showcase-tabs");
+  const showcaseStage = document.getElementById("showcase-stage");
   const scIcon = document.getElementById("sc-icon");
   const scTitle = document.getElementById("sc-title");
   const scTagline = document.getElementById("sc-tagline");
@@ -50,14 +52,22 @@
       available: "متاح للتعاقد والمشاريع الجديدة",
       floatApps: "تطبيقات أندرويد جاهزة",
       floatWeb: "منصات ومواقع مباشرة",
+      floatInteractive: "معاينة حية للواجهات",
       heroTitle: 'أبني تطبيقات عربية <span class="gold-underline">خفيفة وعملية</span> تخدم الناس فعلاً.',
       heroBio: "أنا <strong>عبدالرحمن الذرحاني</strong> — مطوّر تطبيقات جوال ومواقع ويب. أركّز على السرعة، البساطة، والواجهة النظيفة بدون تعقيد أو إعلانات. استكشف أعمالي أدناه أو تواصل معي مباشرة لتنفيذ مشروعك.",
       ctaBrowse: "تصفّح وحمّل التطبيقات",
       ctaWhatsapp: "تواصل واتساب",
       ctaTelegram: "تليجرام",
+      mq1: "تطبيقات أندرويد أصلية",
+      mq2: "عمل 100% بدون إنترنت",
+      mq3: "متاجر إلكترونية ومنصات ويب",
+      mq4: "تجربة نظيفة بدون إعلانات",
+      mq5: "تجارب 3D وواقع افتراضي VR",
+      mq6: "مشاريع مفتوحة المصدر",
       scKicker: "معاينة حية",
       scHeading: "جرّب واجهات التطبيقات قبل التحميل",
       scNote: "اختر أي تطبيق لتشاهد لقطته الحقيقية وتفاصيله مباشرة داخل الإطار",
+      tapZoom: "اضغط للتكبير",
       statProjects: "مشروع منشور",
       statApks: "تطبيق APK مباشر",
       statRaheeb: "عمل في رهيب TV",
@@ -102,7 +112,6 @@
       footWhatsapp: "واتساب",
       footTelegram: "تليجرام",
       footEmail: "البريد",
-      // Dynamic UI labels
       filterTitles: {
         all: "جميع التطبيقات والمشاريع",
         apk: "تطبيقات الأندرويد الجاهزة (APK)",
@@ -142,14 +151,22 @@
       available: "Available for freelance & new projects",
       floatApps: "Ready Android Apps",
       floatWeb: "Live Web Platforms",
+      floatInteractive: "Live UI Showcase",
       heroTitle: 'I build <span class="gold-underline">fast, practical</span> mobile apps and web platforms.',
       heroBio: "I'm <strong>Abdulrahman Al-Dharhani</strong> — a mobile app and web developer focused on speed, simplicity, and clean user experiences with zero clutter or ads. Explore my work below or reach out directly to build your next project.",
       ctaBrowse: "Browse & Download Apps",
       ctaWhatsapp: "WhatsApp",
       ctaTelegram: "Telegram",
+      mq1: "Native Android Apps",
+      mq2: "100% Offline-First",
+      mq3: "E-Commerce & Web Platforms",
+      mq4: "Clean & Zero Ads",
+      mq5: "3D & VR Experiences",
+      mq6: "Open-Source Releases",
       scKicker: "Interactive Preview",
       scHeading: "Preview App Interfaces Before Downloading",
       scNote: "Pick any app to view real in-app screenshots and launch or download it directly",
+      tapZoom: "Click to expand",
       statProjects: "Published Projects",
       statApks: "Direct Android APKs",
       statRaheeb: "Titles on Raheeb TV",
@@ -194,7 +211,6 @@
       footWhatsapp: "WhatsApp",
       footTelegram: "Telegram",
       footEmail: "Email",
-      // Dynamic UI labels
       filterTitles: {
         all: "All Apps & Projects",
         apk: "Ready Android Apps (APK)",
@@ -304,7 +320,11 @@
     sunIcon.hidden = !isDark;
     moonIcon.hidden = isDark;
   }
-  const savedTheme = localStorage.getItem("aldharhani-theme");
+  const urlTheme = new URLSearchParams(window.location.search).get("theme");
+  const savedTheme =
+    urlTheme === "light" || urlTheme === "dark"
+      ? urlTheme
+      : localStorage.getItem("aldharhani-theme");
   if (savedTheme === "light" || savedTheme === "dark") {
     root.setAttribute("data-theme", savedTheme);
   }
@@ -321,15 +341,28 @@
   });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeIcons);
 
-  // Interactive Pointer Spotlight & Subtle 3D Depth Parallax on Hero
+  // Scroll Progress Fallback (for browsers without CSS animation-timeline: scroll())
+  if (scrollBar && !prefersReducedMotion && !(window.CSS?.supports?.("(animation-timeline: scroll()) and (animation-range: 0% 100%)"))) {
+    const updateScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      scrollBar.style.transform = `scaleX(${pct})`;
+    };
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    updateScroll();
+  }
+
+  // Interactive Pointer Spotlight, Glasses Glint & 3D Depth Parallax on Hero
   if (hero && !prefersReducedMotion) {
     hero.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
       const rect = hero.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
+      const pctX = Math.max(0, Math.min(100, (x / rect.width) * 100));
       hero.style.setProperty("--mx", `${x}px`);
       hero.style.setProperty("--my", `${y}px`);
+      hero.style.setProperty("--gx", `${(22 + pctX * 0.56).toFixed(1)}%`);
 
       const nx = (x / rect.width - 0.5) * 2;
       const ny = (y / rect.height - 0.5) * 2;
@@ -339,6 +372,8 @@
         const ty = (ny * depth * 0.55).toFixed(1);
         if (el.classList.contains("stage-word-layer")) {
           el.style.transform = `translate3d(${tx}px, calc(-50% + ${ty}px), 0)`;
+        } else if (el.classList.contains("silhouette-halo")) {
+          el.style.transform = `translate3d(calc(-50% + ${tx}px), ${ty}px, 0)`;
         } else {
           el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
         }
@@ -346,11 +381,52 @@
     });
 
     hero.addEventListener("pointerleave", () => {
+      hero.style.setProperty("--gx", "50%");
       parallaxItems.forEach((el) => {
-        el.style.transform = el.classList.contains("stage-word-layer")
-          ? "translateY(-50%)"
-          : "translate3d(0, 0, 0)";
+        if (el.classList.contains("stage-word-layer")) {
+          el.style.transform = "translateY(-50%)";
+        } else if (el.classList.contains("silhouette-halo")) {
+          el.style.transform = "translateX(-50%)";
+        } else {
+          el.style.transform = "translate3d(0, 0, 0)";
+        }
       });
+    });
+  }
+
+  // Interactive 3D Tilt on Showcase Device Frame
+  if (showcaseStage && deviceFrame && !prefersReducedMotion) {
+    showcaseStage.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = deviceFrame.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+      deviceFrame.style.transform = `rotateY(${(nx * 8).toFixed(1)}deg) rotateX(${(-ny * 6).toFixed(1)}deg) translateY(-2px)`;
+    });
+    showcaseStage.addEventListener("pointerleave", () => {
+      deviceFrame.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+  }
+
+  // Click Showcase Device Frame -> Open Fullscreen Lightbox
+  if (deviceFrame) {
+    deviceFrame.addEventListener("click", () => {
+      if (!scScreen?.src) return;
+      lightboxImg.src = scScreen.src;
+      lightboxImg.alt = scScreen.alt || "";
+      lightbox.showModal();
+    });
+  }
+
+  // Tactile Cursor-Tracking Glow on Interactive Surfaces & Cards
+  if (!prefersReducedMotion) {
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const surface = e.target.closest(".interactive-surface, .app-row");
+      if (!surface) return;
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty("--px", `${(e.clientX - rect.left).toFixed(0)}px`);
+      surface.style.setProperty("--py", `${(e.clientY - rect.top).toFixed(0)}px`);
     });
   }
 
@@ -533,7 +609,7 @@
     }
 
     return `
-      <article class="app-row" ${preferWeb ? "" : `id="${esc(p.id)}"`} data-open="${esc(p.id)}" role="button" tabindex="0">
+      <article class="app-row interactive-surface" ${preferWeb ? "" : `id="${esc(p.id)}"`} data-open="${esc(p.id)}" role="button" tabindex="0">
         <img class="app-icon" src="${esc(p.icon)}" alt="${esc(p.name)}" loading="lazy" width="62" height="62" />
         <div class="app-info">
           <h3>${esc(p.shortName || p.name)}</h3>

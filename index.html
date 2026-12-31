@@ -17,10 +17,13 @@
   <title>عبدالرحمن الذرحاني | مطوّر تطبيقات ومواقع</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Sticky Floating Glass Header -->
   <header class="topbar">
     <div class="container topbar-inner">
@@ -54,44 +57,72 @@
   </header>
 
   <main id="top">
-    <!-- INTERACTIVE STUDIO STAGE HERO (Signature Identity Brought to Life!) -->
+    <!-- INTERACTIVE ARCHITECTURAL SILHOUETTE STAGE HERO -->
     <section id="studio-hero" class="studio-hero" aria-label="عبدالرحمن الذرحاني">
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="hero-arch-crosshairs" aria-hidden="true">
+        <span class="crosshair ch-tl">+</span>
+        <span class="crosshair ch-tr">+</span>
+        <span class="crosshair ch-bl">+</span>
+        <span class="crosshair ch-br">+</span>
+      </div>
 
       <div class="container hero-stage-wrap">
         <!-- Top Brand Row inside Stage -->
         <div class="stage-top-bar">
           <div class="stage-signature">
-            <img src="brand/emblem.png" alt="شعار الذرحاني" width="38" height="38" />
+            <img class="emblem-light" src="brand/emblem.png" alt="شعار الذرحاني" width="40" height="40" />
+            <img class="emblem-dark" src="brand/emblem-dark.png" alt="شعار الذرحاني" width="40" height="40" />
             <div class="stage-wordmark">
               <span class="wm-top">ABDULRAHMAN</span>
               <span class="wm-bot">AL-DHARHANI</span>
             </div>
           </div>
 
-          <span class="avail-pill">
-            <span class="avail-dot" aria-hidden="true"></span>
-            <span data-i18n="available">متاح للتعاقد والمشاريع الجديدة</span>
-          </span>
+          <div class="stage-status-group">
+            <span class="studio-coords" aria-hidden="true">APPS · WEB · SYSTEMS</span>
+            <span class="avail-pill">
+              <span class="avail-dot" aria-hidden="true"></span>
+              <span data-i18n="available">متاح للتعاقد والمشاريع الجديدة</span>
+            </span>
+          </div>
         </div>
 
-        <!-- Layered Parallax Portrait + Giant Reflective Wordmark -->
+        <!-- Layered Parallax Silhouette + Interactive Optical Glasses + Giant Reflective Wordmark -->
         <div class="stage-visual" id="parallax-stage">
+          <!-- Sculpted Studio Rim-Light Halo (makes silhouette pop dramatically in both light & dark modes) -->
+          <div class="silhouette-halo" data-depth="-8" aria-hidden="true">
+            <span class="halo-ring"></span>
+          </div>
+
           <div class="stage-word-layer" data-depth="-18" aria-hidden="true">
             <span class="giant-word">AL-DHARHANI</span>
             <span class="giant-word giant-reflect">AL-DHARHANI</span>
           </div>
 
-          <img
-            class="stage-cutout"
-            src="brand/portrait-cutout.png"
-            alt="عبدالرحمن الذرحاني — مطوّر تطبيقات جوال ومواقع ويب"
-            data-depth="14"
-            width="640"
-            height="900"
-            loading="eager"
-          />
+          <div class="silhouette-rig" data-depth="14">
+            <img
+              class="stage-cutout"
+              src="brand/portrait-cutout.png"
+              alt="عبدالرحمن الذرحاني — مطوّر تطبيقات جوال ومواقع ويب"
+              width="626"
+              height="550"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <!-- Dark-mode luminous lenses boost -->
+            <img
+              class="glasses-luminous"
+              src="brand/glasses-mask.png"
+              alt=""
+              aria-hidden="true"
+              width="626"
+              height="550"
+            />
+            <!-- Pointer-reactive optical glint masked strictly to the two glasses lenses -->
+            <span class="glasses-glint" aria-hidden="true"></span>
+          </div>
 
           <!-- Floating Tactile Craft Tags (Desktop & Tablet) -->
           <button type="button" class="float-tag ft-right" data-depth="24" data-jump="#apps">
@@ -102,6 +133,11 @@
           <button type="button" class="float-tag ft-left" data-depth="28" data-jump="#platforms">
             <span class="ft-num">7</span>
             <span data-i18n="floatWeb">منصات ومواقع مباشرة</span>
+          </button>
+
+          <button type="button" class="float-tag ft-top-left" data-depth="20" data-jump="#showcase">
+            <span class="ft-pulse" aria-hidden="true"></span>
+            <span data-i18n="floatInteractive">معاينة حية للواجهات</span>
           </button>
         </div>
 
@@ -123,6 +159,40 @@
       </div>
     </section>
 
+    <!-- KINETIC STUDIO CAPABILITIES TICKER -->
+    <div class="craft-marquee" aria-label="التخصصات والمهارات">
+      <div class="marquee-track" id="marquee-track">
+        <div class="marquee-group" data-marquee-group>
+          <span data-i18n="mq1">تطبيقات أندرويد أصلية</span>
+          <i aria-hidden="true">◆</i>
+          <span data-i18n="mq2">عمل 100% بدون إنترنت</span>
+          <i aria-hidden="true">◆</i>
+          <span data-i18n="mq3">متاجر إلكترونية ومنصات ويب</span>
+          <i aria-hidden="true">◆</i>
+          <span data-i18n="mq4">تجربة نظيفة بدون إعلانات</span>
+          <i aria-hidden="true">◆</i>
+          <span data-i18n="mq5">تجارب 3D وواقع افتراضي VR</span>
+          <i aria-hidden="true">◆</i>
+          <span data-i18n="mq6">مشاريع مفتوحة المصدر</span>
+          <i aria-hidden="true">◆</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true" data-marquee-group>
+          <span data-i18n="mq1">تطبيقات أندرويد أصلية</span>
+          <i>◆</i>
+          <span data-i18n="mq2">عمل 100% بدون إنترنت</span>
+          <i>◆</i>
+          <span data-i18n="mq3">متاجر إلكترونية ومنصات ويب</span>
+          <i>◆</i>
+          <span data-i18n="mq4">تجربة نظيفة بدون إعلانات</span>
+          <i>◆</i>
+          <span data-i18n="mq5">تجارب 3D وواقع افتراضي VR</span>
+          <i>◆</i>
+          <span data-i18n="mq6">مشاريع مفتوحة المصدر</span>
+          <i>◆</i>
+        </div>
+      </div>
+    </div>
+
     <div class="container page-sections">
       <!-- INTERACTIVE LIVE PHONE PREVIEW STAGE -->
       <section id="showcase" class="sec reveal" aria-label="معاينة تفاعلية لتطبيقاتي">
@@ -134,7 +204,7 @@
           <p class="sec-note" data-i18n="scNote">اختر أي تطبيق لتشاهد لقطته الحقيقية وتفاصيله مباشرة داخل الإطار</p>
         </div>
 
-        <div class="showcase-card">
+        <div class="showcase-card interactive-surface">
           <div class="showcase-controls">
             <div id="showcase-tabs" class="showcase-tabs" role="tablist" aria-label="اختر تطبيقاً للمعاينة"></div>
 
@@ -151,11 +221,13 @@
             </div>
           </div>
 
-          <div class="showcase-stage">
-            <div id="device-frame" class="device-frame is-phone">
-              <div class="device-notch" aria-hidden="true"></div>
+          <div class="showcase-stage" id="showcase-stage">
+            <button type="button" id="device-frame" class="device-frame is-phone" aria-label="تكبير لقطة التطبيق">
+              <span class="device-notch" aria-hidden="true"></span>
+              <span class="device-glare" aria-hidden="true"></span>
               <img id="sc-screen" src="screenshots/masareefak-mob.jpg" alt="لقطة حقيقية من التطبيق" />
-            </div>
+              <span class="device-zoom-hint" data-i18n="tapZoom">اضغط للتكبير</span>
+            </button>
           </div>
         </div>
       </section>
@@ -163,7 +235,7 @@
       <!-- INTERACTIVE EDITORIAL BENTO (Stats & Services) -->
       <section class="sec reveal" aria-label="أرقام وتخصصات">
         <div class="bento-grid">
-          <div class="bento-card bento-stats">
+          <div class="bento-card bento-stats interactive-surface">
             <div class="stat-item">
               <strong class="counter" data-target="12">12</strong>
               <span data-i18n="statProjects">مشروع منشور</span>
@@ -182,7 +254,7 @@
             </div>
           </div>
 
-          <div class="bento-card bento-services">
+          <div class="bento-card bento-services interactive-surface">
             <span class="sec-kicker" data-i18n="srvKicker">ماذا أقدّم لك؟</span>
             <h3 data-i18n="srvTitle">خدمات التطوير المتاحة للتعاقد</h3>
             <ul class="service-list">
@@ -275,7 +347,7 @@
 
       <!-- CONTACT & HIRE ME STUDIO CARD -->
       <section id="contact" class="sec reveal" aria-label="تواصل مع عبدالرحمن الذرحاني">
-        <div class="contact-studio">
+        <div class="contact-studio interactive-surface">
           <div class="contact-hero-row">
             <div class="contact-person">
               <img class="contact-avatar" src="brand/portrait.jpg" alt="عبدالرحمن الذرحاني" width="76" height="76" />
@@ -285,21 +357,22 @@
                 <p data-i18n="contactBio">سواء كنت تحتاج تطبيق أندرويد، متجراً إلكترونياً، أو موقعاً تعريفياً سريعاً — راسلني مباشرة وسأرد عليك في أقرب وقت.</p>
               </div>
             </div>
-            <img class="contact-wordmark" src="brand/wordmark.png" alt="ABDULRAHMAN AL-DHARHANI" />
+            <img class="contact-wordmark wordmark-light" src="brand/wordmark.png" alt="ABDULRAHMAN AL-DHARHANI" />
+            <img class="contact-wordmark wordmark-dark" src="brand/wordmark-dark.png" alt="ABDULRAHMAN AL-DHARHANI" />
           </div>
 
           <div class="contact-grid">
-            <a href="https://wa.me/17734667132" target="_blank" rel="noopener noreferrer" class="c-tile">
+            <a href="https://wa.me/17734667132" target="_blank" rel="noopener noreferrer" class="c-tile interactive-surface">
               <span data-i18n="labelWhatsapp">واتساب مباشر</span>
               <strong dir="ltr">+1 (773) 466-7132</strong>
             </a>
 
-            <a href="https://t.me/TTT_TRR" target="_blank" rel="noopener noreferrer" class="c-tile">
+            <a href="https://t.me/TTT_TRR" target="_blank" rel="noopener noreferrer" class="c-tile interactive-surface">
               <span data-i18n="labelTelegram">تليجرام</span>
               <strong dir="ltr">@TTT_TRR</strong>
             </a>
 
-            <div class="c-tile c-tile-email">
+            <div class="c-tile c-tile-email interactive-surface">
               <a href="mailto:aldharhani.dev@gmail.com">
                 <span data-i18n="labelEmail">البريد الإلكتروني</span>
                 <strong dir="ltr">aldharhani.dev@gmail.com</strong>
@@ -307,7 +380,7 @@
               <button type="button" class="copy-btn" data-copy="aldharhani.dev@gmail.com" data-i18n="copyBtn">نسخ</button>
             </div>
 
-            <a href="https://github.com/abdulrhmanpromax" target="_blank" rel="noopener noreferrer" class="c-tile">
+            <a href="https://github.com/abdulrhmanpromax" target="_blank" rel="noopener noreferrer" class="c-tile interactive-surface">
               <span data-i18n="labelGithub">حساب GitHub</span>
               <strong dir="ltr">github.com/abdulrhmanpromax</strong>
             </a>
@@ -320,7 +393,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="brand/emblem.png" alt="شعار الذرحاني" width="26" height="26" />
+        <img class="emblem-light" src="brand/emblem.png" alt="شعار الذرحاني" width="26" height="26" />
+        <img class="emblem-dark" src="brand/emblem-dark.png" alt="شعار الذرحاني" width="26" height="26" />
         <span>© <span id="year">2026</span> <span data-i18n="brandName">عبدالرحمن الذرحاني</span></span>
       </div>
       <div class="footer-links">
