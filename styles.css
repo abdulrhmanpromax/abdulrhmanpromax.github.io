@@ -665,6 +665,7 @@ body {
   font-family: inherit;
   font-size: 0.83rem;
   font-weight: 600;
+  text-decoration: none;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   transition: transform 220ms ease-out, border-color 150ms ease, box-shadow 180ms ease;
@@ -1758,6 +1759,122 @@ body {
   font-weight: 700;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   z-index: 95;
+}
+
+/* ============================================================
+   SKIP LINK, BREADCRUMBS & SUBPAGE DETAIL LAYOUT
+============================================================ */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-text);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: top 140ms ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.app-icon-link {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 22.5%;
+  text-decoration: none;
+}
+
+.app-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-title-link:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subpage-main {
+  padding-top: 1.4rem;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.app-detail-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2.2rem);
+}
+
+.app-detail-card h1 {
+  margin: 0.15rem 0 0.25rem;
+  font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.05rem);
+  line-height: 1.22;
+}
+
+.detail-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-hero-info {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.detail-tagline {
+  margin: 0.35rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.topbar-links a[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface-alt);
+  font-weight: 700;
 }
 
 /* ============================================================
