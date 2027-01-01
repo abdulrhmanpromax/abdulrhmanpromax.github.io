@@ -4,7 +4,7 @@ import {
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=61';
+} from './textures.js?v=63';
 
 const ROAD_WIDTHS = {
   motorway: 15,
@@ -256,16 +256,16 @@ export class SanaaWorld {
       g.setAttribute('uv', new THREE.Float32BufferAttribute(uvArr, 2));
       g.setIndex(idxArr);
       g.computeVertexNormals();
-      const m = new THREE.Mesh(
-        g,
-        new THREE.MeshStandardMaterial({
-          map,
-          roughness: 0.86,
-          metalness: 0.05,
-          polygonOffset: true,
-          polygonOffsetFactor: -1,
-        })
-      );
+      const material = new THREE.MeshStandardMaterial({
+        map,
+        roughness: 0.86,
+        metalness: 0.05,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+      });
+      this.roadMaterials = this.roadMaterials || [];
+      this.roadMaterials.push(material);
+      const m = new THREE.Mesh(g, material);
       m.receiveShadow = true;
       this.scene.add(m);
     };
@@ -574,6 +574,68 @@ export class SanaaWorld {
     band.position.y = 11.6;
     gate.add(band);
     g.add(gate);
+
+    // mihrab niche with a gold calligraphy band, and the wooden minbar beside it
+    const mihrab = new THREE.Group();
+    mihrab.position.set(0, 0, -D / 2 + 2.2);
+    const niche = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 5.6, 16, 1, true, 0, Math.PI), plaster);
+    niche.rotation.y = Math.PI / 2;
+    niche.rotation.x = Math.PI;
+    niche.position.y = 2.8;
+    mihrab.add(niche);
+    const nicheBack = new THREE.Mesh(new THREE.BoxGeometry(4.4, 5.6, 0.4), plaster);
+    nicheBack.position.y = 2.8;
+    mihrab.add(nicheBack);
+    const archBand = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.22, 8, 20, Math.PI), gold);
+    archBand.position.y = 5.4;
+    archBand.rotation.z = Math.PI;
+    mihrab.add(archBand);
+    for (const s2 of [-1, 1]) {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 5.6, 10), gypsum);
+      col.position.set(s2 * 2.4, 2.8, 0.1);
+      mihrab.add(col);
+    }
+    g.add(mihrab);
+
+    const minbar = new THREE.Group();
+    minbar.position.set(7.5, 0, -D / 2 + 3);
+    for (let step = 0; step < 7; step++) {
+      const st = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.42, 0.9), wood);
+      st.position.set(0, 0.21 + step * 0.42, -step * 0.9);
+      st.castShadow = true;
+      minbar.add(st);
+    }
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.1, 1.6), wood);
+    seat.position.set(0, 3.4, -6.4);
+    minbar.add(seat);
+    g.add(minbar);
+
+    // hanging brass lamps over the prayer hall
+    const brass = new THREE.MeshStandardMaterial({ color: '#b8860b', roughness: 0.35, metalness: 0.7 });
+    for (let i = -3; i <= 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const lz = -D / 2 + 6 + j * 8;
+        const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 3.2, 4), brass);
+        cord.position.set(i * 6, 6.6, lz);
+        g.add(cord);
+        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8),
+          new THREE.MeshStandardMaterial({ color: '#fde68a', emissive: '#f59e0b', emissiveIntensity: 1.6 }));
+        lamp.position.set(i * 6, 4.9, lz);
+        g.add(lamp);
+      }
+    }
+
+    // qamariya fanlight band along the outer walls
+    const qamariya = new THREE.MeshStandardMaterial({ color: '#7fb3c8', emissive: '#3b82f6', emissiveIntensity: 0.25, roughness: 0.4 });
+    for (let qx = -W / 2 + 6; qx <= W / 2 - 6; qx += 7) {
+      for (const [qz, rot] of [[D / 2 - 0.75, 0], [-D / 2 + 0.75, Math.PI]]) {
+        const win = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.25, 12, 1, false, 0, Math.PI), qamariya);
+        win.rotation.x = Math.PI / 2;
+        win.rotation.z = rot;
+        win.position.set(qx, 7.4, qz);
+        g.add(win);
+      }
+    }
 
     // courtyard fountain (Qubbat al-Saqqaya) and lamps
     const fountain = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.6, 0.8, 18), plaster);
@@ -1114,6 +1176,17 @@ export class SanaaWorld {
 
       this.scene.add(group);
       this._addCollider(anchor.x, anchor.z, 11.6, 11.6);
+    }
+  }
+
+  /** Wet tarmac after rain: darker, glossier, catching the sky. */
+  setWetness(w) {
+    if (!this.roadMaterials) return;
+    for (const m of this.roadMaterials) {
+      m.roughness = 0.86 - 0.5 * w;
+      m.metalness = 0.05 + 0.35 * w;
+      m.color.setRGB(1 - 0.22 * w, 1 - 0.22 * w, 1 - 0.2 * w);
+      m.needsUpdate = false;
     }
   }
 

@@ -150,6 +150,20 @@ html, body {
   color: #f8fafc;
 }
 
+.weather-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-glass);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
 .speed-card {
   display: flex;
   align-items: baseline;
