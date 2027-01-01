@@ -938,5 +938,121 @@
     "liveUrl": "https://abdulrhmanpromax.github.io/sanaa-open-world/",
     "githubUrl": "https://github.com/abdulrhmanpromax/sanaa-open-world",
     "repoVisibility": "public"
+  },
+  {
+    "id": "5one",
+    "icon": "icons/5one.png",
+    "name": "5ONE — متجر المهارات الإبداعية",
+    "enName": "5ONE Creative Skills Store",
+    "shortName": "5ONE",
+    "tagline": "متجر مهارات موشن جاهزة لإعلانات الريلز بسعر 9.99 ر.س وتسليم فوري",
+    "category": "web",
+    "tags": [
+      "متجر رقمي",
+      "موشن",
+      "ريلز"
+    ],
+    "platform": "Web Store",
+    "version": "1.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "لا يحتاج حساباً — شراء مباشر ودفع آمن",
+    "description": "متجر مستقل للمهارات الإبداعية الموجّهة لصنّاع المحتوى وأصحاب المتاجر: حزم مهارات منظّمة لإنتاج إعلانات الريلز والموشن، كل حزمة مع فيديو عرض فعلي ودليل تفعيل كامل. سعر موحّد 9.99 ريال سعودي لكل مهارة، دفع مباشر عبر Apple Pay وفيزا وماستركارد وباي بال وGoogle Pay، وتسليم فوري بعد الشراء.",
+    "features": [
+      "موشن برو 60: استوديو إنتاج من 16 ملفاً بدقة Ultra-HD و60 إطاراً في الثانية مع سكربت ودليل صوت وريندر",
+      "موشن الكولاج: نظام إخراج وكولاج تحريري لإعلانات الريلز (9:16) بلوحة ألوان عربية وبنية PAS + Proof",
+      "فيديو عرض فعلي لكل مهارة قبل الشراء، ودليل تفعيل يشرح كل خطوة",
+      "سعر موحّد 9.99 ر.س وتحميل فوري بعد الدفع"
+    ],
+    "installNote": "اختر المهارة من المتجر، ادفع مباشرة، ويصلك التحميل فوراً.",
+    "en": {
+      "name": "5ONE Creative Skills Store",
+      "shortName": "5ONE",
+      "tagline": "Motion skill packs for Reels ads — 9.99 SAR each, instant delivery",
+      "tags": [
+        "Digital Store",
+        "Motion",
+        "Reels"
+      ],
+      "needsAccount": "No account required — direct checkout",
+      "description": "An independent store for creative skill packs aimed at content creators and store owners: structured motion and Reels production kits, each with a real preview video and a full activation guide. Flat price of 9.99 SAR per skill, direct payment via Apple Pay, Visa, Mastercard, PayPal and Google Pay, with instant delivery.",
+      "features": [
+        "Motion Pro 60: a 16-file production studio in Ultra-HD at 60fps with script, audio guide and render guide",
+        "Motion Collage: an editorial collage system for 9:16 Reels ads with an Arabic palette and PAS + Proof structure",
+        "A real preview video for every skill before purchase, plus a step-by-step activation guide",
+        "Flat 9.99 SAR price with instant download after payment"
+      ],
+      "installNote": "Pick a skill, pay directly, and the download arrives instantly."
+    },
+    "image": "images/5one.jpg",
+    "screenshots": [
+      {
+        "src": "images/5one.jpg",
+        "type": "landscape",
+        "alt": "5ONE store homepage"
+      }
+    ],
+    "androidUrl": "",
+    "liveUrl": "https://5one.store",
+    "githubUrl": "",
+    "repoVisibility": "private"
+  },
+  {
+    "id": "book",
+    "icon": "icons/book.png",
+    "name": "أسرار الاشتراكات الرقمية — كتاب 2027",
+    "enName": "Foon Store Digital Subscriptions Playbook",
+    "shortName": "أسرار الاشتراكات الرقمية",
+    "tagline": "دليل عملي من 31 صفحة وسبعة أبواب لبناء متجر اشتراكات رقمي",
+    "category": "web",
+    "tags": [
+      "كتاب",
+      "تجارة رقمية",
+      "اشتراكات"
+    ],
+    "platform": "PDF / كتاب رقمي",
+    "version": "الإصدار الأول 2027",
+    "apkSize": "3.2 MB",
+    "apkFileName": "foon-store-subscriptions-book-2027.pdf",
+    "needsAccount": "لا يحتاج حساباً — تحميل مباشر",
+    "description": "كتاب رقمي من 31 صفحة وسبعة أبواب يشرح بناء متجر اشتراكات رقمي من الصفر: التجارة الرقمية والتأسيس، تفعيل الاشتراكات والبرامج، الموردون ومواقع الجملة، دعم الحسابات والتوثيق، الحماية وفك الحظر، الألعاب والأرقام والأدوات، والتسويق ومضاعفة المبيعات — بأرقام وأسعار من السوق نفسه ونماذج جاهزة للنسخ.",
+    "features": [
+      "سبعة أبواب من التأسيس إلى مضاعفة المبيعات",
+      "أرقام وأسعار ومصادر من السوق نفسه، لا كلام نظري",
+      "نماذج جاهزة للنسخ: قالب وصف منتج، رسائل تسليم، وصيغ مخاطبة المشاهير",
+      "خطوات قابلة للتنفيذ في نفس اليوم وخطة واضحة لأول أسبوع"
+    ],
+    "installNote": "اضغط «تحميل» لتنزيل الكتاب بصيغة PDF مباشرة.",
+    "en": {
+      "name": "Foon Store Digital Subscriptions Playbook 2027",
+      "shortName": "Digital Subscriptions Playbook",
+      "tagline": "A 31-page, seven-chapter practical guide to building a digital subscriptions store",
+      "tags": [
+        "Book",
+        "Digital Commerce",
+        "Subscriptions"
+      ],
+      "needsAccount": "No account required — direct download",
+      "description": "A 31-page digital book in seven chapters on building a digital subscriptions store from scratch: digital commerce foundations, activating subscriptions and software, suppliers and wholesale sources, account support and verification, protection and unblocking, games, numbers and tools, and marketing that multiplies sales — with real market numbers and ready-to-copy templates.",
+      "features": [
+        "Seven chapters from setup to multiplying sales",
+        "Real market numbers, prices and sources instead of theory",
+        "Ready-to-copy templates: product description, delivery messages, influencer outreach",
+        "Same-day executable steps and a clear first-week plan"
+      ],
+      "installNote": "Tap Download to get the PDF directly."
+    },
+    "image": "images/book-cover.jpg",
+    "screenshots": [
+      {
+        "src": "images/book-cover.jpg",
+        "type": "portrait",
+        "alt": "Book cover"
+      }
+    ],
+    "androidUrl": "",
+    "liveUrl": "https://abdulrhmanpromax.github.io/apps/book/",
+    "githubUrl": "",
+    "repoVisibility": "private"
   }
 ]
