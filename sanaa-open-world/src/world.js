@@ -329,7 +329,7 @@ export class SanaaWorld {
 
     for (const road of this.roadSegments) {
       const width = road.halfWidth * 2;
-      if (width < 6) continue;
+      if (width < 8.5) continue;   // pavements on the avenues, not every alley
       const pts = road.pts;
       const pavWidth = width >= 12 ? 2.6 : 1.8;
       for (let i = 0; i < pts.length - 1; i++) {

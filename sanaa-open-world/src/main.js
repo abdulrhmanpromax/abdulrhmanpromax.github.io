@@ -164,7 +164,7 @@ async function start() {
 
   const sunLight = new THREE.DirectionalLight('#fff8ea', 2.4);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(isMobile ? 1536 : 2048, isMobile ? 1536 : 2048);
+  sunLight.shadow.mapSize.set(1024, 1024);
   sunLight.shadow.camera.near = 1;
   sunLight.shadow.camera.far = 420;
   const d = 62;   // tight shadow frustum that follows the player: crisp, grounded shadows
