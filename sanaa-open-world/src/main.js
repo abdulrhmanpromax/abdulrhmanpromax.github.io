@@ -145,11 +145,12 @@ async function start() {
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     glRenderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
   } catch { glRenderer = ''; }
+  const liteParam = /(?:\?|&)lite=1/.test(location.search);
   const softwareGL = /swiftshader|llvmpipe|software|softpipe/i.test(glRenderer);
-  const lowQuality = softwareGL;
-  renderer.setPixelRatio(softwareGL ? 1 : Math.min(window.devicePixelRatio, isMobile ? 1.6 : 2));
+  const lowQuality = softwareGL || liteParam || (navigator.hardwareConcurrency || 8) <= 3;
+  renderer.setPixelRatio(lowQuality ? 1 : Math.min(window.devicePixelRatio, isMobile ? 1.6 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = !softwareGL;
+  renderer.shadowMap.enabled = !lowQuality;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -506,6 +507,7 @@ async function start() {
   // adaptive quality: if the device cannot keep up, shed the expensive effects once
   let perfFrames = 0, perfTime = 0, degraded = false;
   const clock = new THREE.Clock();
+  let firstFrameAt = 0;
   const promptEl = document.getElementById('action-prompt');
   const actionText = document.getElementById('action-text');
   const speedVal = document.getElementById('speed-val');
@@ -606,7 +608,22 @@ async function start() {
     areaLabel.textContent = label;
 
     minimap.render(activePos, activeYaw, vehicles, m);
+    const frameStart = performance.now();
     renderer.render(scene, camera);
+    if (!firstFrameAt) {
+      firstFrameAt = performance.now();
+      const cost = firstFrameAt - frameStart;
+      if (cost > 900) {
+        // the device cannot draw this scene in real time: shed everything expensive once
+        renderer.shadowMap.enabled = false;
+        renderer.setPixelRatio(0.8);
+        scene.traverse((o) => {
+          if (o.isInstancedMesh && o.count > 400) o.count = Math.floor(o.count * 0.45);
+        });
+        pedestrians.npcs.forEach((n, i) => { if (i % 2) n.rig.root.visible = false; });
+        console.log('[perf] lite mode after slow first frame', Math.round(cost), 'ms');
+      }
+    }
 
     if (!degraded && !softwareGL) {
       perfFrames++;
