@@ -239,6 +239,10 @@ async function start() {
     ...landmarkMissions,
     ...worldData.pois.slice(0, 8).map((p) => ({ title: `زيارة ${p.n}`, x: p.x, z: p.z })),
   ];
+  const greatMosque = (world.landmarks || []).find((l) => l.kind === 'great-mosque');
+  if (greatMosque) {
+    missions.unshift({ title: 'زيارة الجامع الكبير (الأموي)', x: greatMosque.x, z: greatMosque.z + 34 });
+  }
   let missionIdx = 0;
 
   const beacon = new THREE.Mesh(
@@ -420,6 +424,16 @@ async function start() {
       showToast(`تم الانتقال إلى ${a.name}`);
     };
   });
+
+  const gmBtn = document.getElementById('btn-greatmosque');
+  if (gmBtn) gmBtn.onclick = () => {
+    if (!greatMosque) return;
+    const tx = greatMosque.x, tz = greatMosque.z + 60;
+    if (player.inVehicle) { player.inVehicle.setPosition(tx, tz); player.inVehicle.speed = 0; }
+    else player.setPosition(tx, tz);
+    toggleMenu();
+    showToast('الجامع الكبير (الأموي)');
+  };
 
   document.querySelectorAll('[data-time]').forEach((btn) => {
     btn.onclick = () => {

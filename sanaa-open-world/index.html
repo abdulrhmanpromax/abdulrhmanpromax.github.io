@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>صنعاء — عالم مفتوح 3D في المتصفح</title>
+  <title>صنعاء سيتي — Sanaa City | عالم مفتوح في صنعاء الحقيقية</title>
+  <link rel="icon" type="image/png" href="assets/brand/icon.png" />
+  <link rel="apple-touch-icon" href="assets/brand/icon.png" />
+  <meta name="description" content="صنعاء سيتي — لعبة قيادة ثلاثية الأبعاد في شوارع صنعاء الحقيقية، تعمل في المتصفح." />
+  <meta property="og:image" content="assets/brand/cover.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -16,29 +20,14 @@
       }
     }
   </script>
-
-    <link rel="canonical" href="https://abdulrhmanpromax.github.io/sanaa-open-world/" />
-    <meta name="description" content="مدينة صنعاء القديمة كاملة في المتصفح: 455 شارعاً و3800 مبنى من OpenStreetMap، بتقنية Three.js وبدون خادم. تجربة من عبدالرحمن الذرحاني." />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="عبدالرحمن الذرحاني" />
-    <meta property="og:title" content="صنعاء — عالم مفتوح 3D في المتصفح" />
-    <meta property="og:description" content="مدينة صنعاء القديمة كاملة في المتصفح: 455 شارعاً و3800 مبنى من OpenStreetMap، بتقنية Three.js وبدون خادم. تجربة من عبدالرحمن الذرحاني." />
-    <meta property="og:url" content="https://abdulrhmanpromax.github.io/sanaa-open-world/" />
-    <meta property="og:image" content="https://abdulrhmanpromax.github.io/icons/sanaa-open-world.svg" />
-    <meta property="og:locale" content="ar_SA" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="صنعاء — عالم مفتوح 3D في المتصفح" />
-    <meta name="twitter:description" content="مدينة صنعاء القديمة كاملة في المتصفح: 455 شارعاً و3800 مبنى من OpenStreetMap، بتقنية Three.js وبدون خادم. تجربة من عبدالرحمن الذرحاني." />
-    <meta name="twitter:image" content="https://abdulrhmanpromax.github.io/icons/sanaa-open-world.svg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://abdulrhmanpromax.github.io/sanaa-open-world/#app","name":"صنعاء — عالم مفتوح 3D","alternateName":"Sanaa Open World","url":"https://abdulrhmanpromax.github.io/sanaa-open-world/","description":"مدينة صنعاء القديمة كاملة في المتصفح: 455 شارعاً و3800 مبنى من OpenStreetMap، بتقنية Three.js وبدون خادم. تجربة من عبدالرحمن الذرحاني.","image":"https://abdulrhmanpromax.github.io/icons/sanaa-open-world.svg","inLanguage":"ar","applicationCategory":"GameApplication","operatingSystem":"Web","author":{"@id":"https://abdulrhmanpromax.github.io/#person"},"creator":{"@id":"https://abdulrhmanpromax.github.io/#person"},"isPartOf":{"@type":"WebSite","@id":"https://abdulrhmanpromax.github.io/#website","url":"https://abdulrhmanpromax.github.io/","name":"عبدالرحمن الذرحاني"}},{"@type":"BreadcrumbList","@id":"https://abdulrhmanpromax.github.io/sanaa-open-world/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://abdulrhmanpromax.github.io/"},{"@type":"ListItem","position":2,"name":"صنعاء — عالم مفتوح 3D","item":"https://abdulrhmanpromax.github.io/sanaa-open-world/"}]}]}</script>
-  </head>
+</head>
 <body>
   <div id="canvas-container"></div>
 
   <!-- Loading Overlay -->
   <div id="loading-screen">
     <div class="loader-card">
-      <h1>صنعاء — عالم مفتوح</h1>
+      <h1>صنعاء سيتي</h1>
       <p id="loading-status">جاري تحميل خريطة جولة آية وجولة النصر...</p>
       <div class="progress-bar"><div id="loading-fill"></div></div>
       <span class="loader-meta">OpenStreetMap · Copernicus/SRTM DEM · WebGL 2</span>
@@ -112,7 +101,7 @@
   <!-- Pause / Fast Travel Modal -->
   <div id="menu-modal" class="modal hidden">
     <div class="modal-card">
-      <h2>صنعاء — عالم مفتوح</h2>
+      <h2>صنعاء سيتي — Sanaa City</h2>
       <p class="modal-sub">المساحة الحقيقية: 3.0 كم × 2.9 كم · 12,000 مبنى حقيقي · 1,168 طريق · جولة آية إلى حي سعوان</p>
       <div class="menu-section">
         <label>انتقال سريع</label>
@@ -122,6 +111,7 @@
           <button class="menu-btn" data-tp="حي سعوان">حي سعوان</button>
           <button class="menu-btn" data-tp="حي شعوب - الغوارس">حي شعوب</button>
           <button class="menu-btn" data-tp="شارع النصر - الغرب">شارع النصر (الغرب)</button>
+          <button class="menu-btn" id="btn-greatmosque">الجامع الكبير (الأموي)</button>
         </div>
       </div>
       <div class="menu-section">

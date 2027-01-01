@@ -321,7 +321,7 @@ kbd {
 }
 
 .modal-card {
-  background-image: linear-gradient(180deg, rgba(12,15,22,0.90) 0%, rgba(12,15,22,0.96) 55%, rgba(12,15,22,0.99) 100%), url('assets/photos/menu.jpg');
+  background-image: linear-gradient(180deg, rgba(12,15,22,0.90) 0%, rgba(12,15,22,0.96) 55%, rgba(12,15,22,0.99) 100%), url('assets/brand/cover.jpg');
   background-size: cover;
   background-position: center 30%;
   width: min(92vw, 440px);
