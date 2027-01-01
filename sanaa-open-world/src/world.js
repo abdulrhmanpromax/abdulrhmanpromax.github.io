@@ -1,10 +1,11 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import {
   createAsphaltTexture,
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=64';
+} from './textures.js?v=65';
 
 const ROAD_WIDTHS = {
   motorway: 15,
@@ -654,6 +655,7 @@ export class SanaaWorld {
       g.add(lamp);
     }
 
+    this._mergeStatic(g);
     this.scene.add(g);
     this._addCollider(x, z - D / 4, W / 2, D / 4);
     this.landmarks.push({ name: 'الجامع الكبير (الأموي)', kind: 'great-mosque', x, z });
@@ -742,6 +744,7 @@ export class SanaaWorld {
       sign.position.set(0, 6.6, 6.3);
       g.add(sign);
 
+      this._mergeStatic(g);
       this.scene.add(g);
       this._addCollider(x, z, 9, 7);
       used.push({ x, z });
@@ -771,6 +774,7 @@ export class SanaaWorld {
         pump.position.set(px, 0.95, pz);
         g.add(pump);
       }
+      this._mergeStatic(g);
       this.scene.add(g);
       this._addCollider(x, z, 7.4, 5);
       used.push({ x, z });
@@ -808,6 +812,7 @@ export class SanaaWorld {
       );
       sign.position.set(0, 7.6, 7.2);
       g.add(sign);
+      this._mergeStatic(g);
       this.scene.add(g);
       this._addCollider(x, z, 9.2, 7.2);
       used.push({ x, z });
@@ -844,6 +849,7 @@ export class SanaaWorld {
         crate.position.set(i * 2.4, 0.25, 6.2);
         g.add(crate);
       }
+      this._mergeStatic(g);
       this.scene.add(g);
       this._addCollider(x, z, 6.6, 5.1);
       used.push({ x, z });
@@ -861,6 +867,52 @@ export class SanaaWorld {
       else if (isMarket(poi) && markets < 6) { buildMarketHall(poi.x, poi.z, poi.n); markets++; }
     }
     console.log(`[world] landmarks: ${mosques} mosques, ${fuels} fuel, ${hospitals} hospitals, ${markets} markets`);
+  }
+
+  /**
+   * Collapses a group of static meshes into one mesh per material.
+   * A landmark made of 200 little boxes then costs a handful of draw calls instead of 200,
+   * which is the difference between a phone dropping frames and holding 60 FPS.
+   */
+  _mergeStatic(group) {
+    const buckets = new Map();
+    const victims = [];
+    group.updateMatrixWorld(true);
+    group.traverse((o) => {
+      if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
+      if (!o.geometry || !o.geometry.attributes.position) return;
+      const key = o.material.uuid;
+      if (!buckets.has(key)) buckets.set(key, { material: o.material, geos: [] });
+      const g = o.geometry.clone();
+      g.applyMatrix4(o.matrixWorld);
+      if (!g.attributes.uv) {
+        const count = g.attributes.position.count;
+        g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
+      }
+      if (!g.attributes.normal) g.computeVertexNormals();
+      if (g.index) g.toNonIndexed ? null : null;
+      buckets.get(key).geos.push(g);
+      victims.push(o);
+    });
+    if (!buckets.size) return;
+    for (const v of victims) {
+      if (v.parent) v.parent.remove(v);
+    }
+    const inv = new THREE.Matrix4().copy(group.matrixWorld).invert();
+    for (const { material, geos } of buckets.values()) {
+      let merged = null;
+      try {
+        merged = mergeGeometries(geos.map((g) => (g.index ? g.toNonIndexed() : g)), false);
+      } catch (e) {
+        merged = null;
+      }
+      if (!merged) continue;
+      merged.applyMatrix4(inv);
+      const mesh = new THREE.Mesh(merged, material);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+    }
   }
 
   _addCollider(x, z, hw, hd) {
