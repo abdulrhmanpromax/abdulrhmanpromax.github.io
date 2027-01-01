@@ -139,9 +139,17 @@ async function start() {
     throw new GraphicsError('webgl-context', err);
   }
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.6 : 2));
+  let glRenderer = '';
+  try {
+    const gl = renderer.getContext();
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    glRenderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+  } catch { glRenderer = ''; }
+  const softwareGL = /swiftshader|llvmpipe|software|softpipe/i.test(glRenderer);
+  const lowQuality = softwareGL;
+  renderer.setPixelRatio(softwareGL ? 1 : Math.min(window.devicePixelRatio, isMobile ? 1.6 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !softwareGL;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -178,7 +186,7 @@ async function start() {
   scene.add(sunLight.target);
 
   // Build World + 3,800 Real Buildings
-  const world = new SanaaWorld(scene, worldData);
+  const world = new SanaaWorld(scene, worldData, { quality: lowQuality ? 'low' : 'high' });
 
   const findAnchor = (name) => worldData.anchors.find((a) => a.name === name) || worldData.anchors[0];
   const aya = findAnchor('جولة آية');
@@ -470,6 +478,8 @@ async function start() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
+  // adaptive quality: if the device cannot keep up, shed the expensive effects once
+  let perfFrames = 0, perfTime = 0, degraded = false;
   const clock = new THREE.Clock();
   const promptEl = document.getElementById('action-prompt');
   const actionText = document.getElementById('action-text');
@@ -572,6 +582,21 @@ async function start() {
 
     minimap.render(activePos, activeYaw, vehicles, m);
     renderer.render(scene, camera);
+
+    if (!degraded && !softwareGL) {
+      perfFrames++;
+      perfTime += dt;
+      if (perfTime > 4) {
+        if (perfFrames / perfTime < 24) {
+          renderer.shadowMap.enabled = false;
+          renderer.setPixelRatio(1);
+          degraded = true;
+          showToast('تم تخفيف الإضاءة للحفاظ على سرعة اللعب');
+        }
+        perfFrames = 0;
+        perfTime = 0;
+      }
+    }
   }
 
   animate();

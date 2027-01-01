@@ -23,9 +23,10 @@ const ROAD_WIDTHS = {
 };
 
 export class SanaaWorld {
-  constructor(scene, data) {
+  constructor(scene, data, options = {}) {
     this.scene = scene;
     this.data = data;
+    this.quality = options.quality || 'high';   // 'low' trims geometry for software GL / weak phones
     this.width = data.meta.width_m;
     this.height = data.meta.height_m;
     this.halfW = this.width / 2;
@@ -49,7 +50,7 @@ export class SanaaWorld {
     this.buildHorizonMountains();
     this.buildRoads();
     this.buildRoadIndex();
-    this.buildSidewalks();
+    if (this.quality !== 'low') this.buildSidewalks();
     this.buildRealMicrosoftBuildings();
     this.buildStreetLifeAndProps();
     this.buildLandmarks();
@@ -595,7 +596,8 @@ export class SanaaWorld {
     const roofMat = new THREE.MeshStandardMaterial({ color: '#9c8a74', roughness: 0.95 });
     const tankMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.4, metalness: 0.2 });
 
-    const msBuildings = this.data.ms_buildings || [];
+    let msBuildings = this.data.ms_buildings || [];
+    if (this.quality === 'low') msBuildings = msBuildings.filter((_, i) => i % 2 === 0);
     const unitBox = new THREE.BoxGeometry(1, 1, 1);
     const tankGeo = new THREE.CylinderGeometry(0.65, 0.65, 1.35, 8);
     const dummy = new THREE.Object3D();
@@ -646,7 +648,7 @@ export class SanaaWorld {
     const baseMat = new THREE.MeshStandardMaterial({ color: '#7d6a56', roughness: 0.95 });
     const all = [];
     for (const b of buckets.flat()) all.push(b);
-    if (all.length) {
+    if (all.length && this.quality !== 'low') {
       const parapet = new THREE.InstancedMesh(unitBox, parapetMat, all.length);
       const base = new THREE.InstancedMesh(unitBox, baseMat, all.length);
       parapet.castShadow = true;
