@@ -641,6 +641,7 @@ async function start() {
     }
   }
 
+  window.__sanaa = { player, world, scene, camera, renderer, pedestrians, vehicles };
   animate();
 }
 
