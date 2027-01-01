@@ -5,9 +5,13 @@
     "name": "مصاريفك برو",
     "enName": "Masarifak Pro",
     "shortName": "مصاريفك برو",
-    "tagline": "إدارة المصاريف ورسائل البنوك السعودية بدون إنترنت",
+    "tagline": "تتبع المصاريف الشخصية ورسائل البنوك بدون إنترنت",
     "category": "mobile",
-    "tags": ["مالية", "أندرويد", "بدون إنترنت"],
+    "tags": [
+      "مالية",
+      "أندرويد",
+      "بدون إنترنت"
+    ],
     "platform": "Android",
     "version": "1.0.0",
     "apkSize": "54.0 MB",
@@ -24,8 +28,12 @@
     "en": {
       "name": "Masarifak Pro",
       "shortName": "Masarifak Pro",
-      "tagline": "Offline personal finance & Saudi bank SMS expense tracker",
-      "tags": ["Finance", "Android", "Offline"],
+      "tagline": "Offline personal expense & bank SMS tracker",
+      "tags": [
+        "Finance",
+        "Android",
+        "Offline"
+      ],
       "needsAccount": "No account required — all data stays privately on your device",
       "description": "A native Android app for tracking personal expenses and multiple wallets in Saudi Riyals. Automatically parses Saudi bank SMS alerts and categorizes transactions offline using a built-in dictionary of 65+ local merchants, plus a practical guide to canceling recurring subscriptions.",
       "features": [
@@ -38,8 +46,16 @@
     },
     "image": "screenshots/masareefak-web.jpg",
     "screenshots": [
-      { "src": "posters/masareefak.jpg", "type": "portrait", "alt": "Masarifak cover" },
-      { "src": "screenshots/masareefak-mob.jpg", "type": "portrait", "alt": "Balance and expenses screen" }
+      {
+        "src": "posters/masareefak.jpg",
+        "type": "portrait",
+        "alt": "Masarifak cover"
+      },
+      {
+        "src": "screenshots/masareefak-mob.jpg",
+        "type": "portrait",
+        "alt": "Balance and expenses screen"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-v1.0.0/masareefak-v1.0.0.apk",
     "liveUrl": "",
@@ -54,7 +70,11 @@
     "shortName": "مصاريفك",
     "tagline": "تطبيق خفيف (177 KB) يعمل 100% بدون إنترنت",
     "category": "mobile",
-    "tags": ["مالية", "خفيف أوفلاين", "مفتوح المصدر"],
+    "tags": [
+      "مالية",
+      "خفيف أوفلاين",
+      "مفتوح المصدر"
+    ],
     "platform": "Android / Web",
     "version": "1.0.0",
     "apkSize": "177 KB",
@@ -72,7 +92,11 @@
       "name": "Masareefak Lite",
       "shortName": "Masareefak",
       "tagline": "Ultra-lightweight (177 KB) 100% offline expense tracker",
-      "tags": ["Finance", "Offline Lite", "Open Source"],
+      "tags": [
+        "Finance",
+        "Offline Lite",
+        "Open Source"
+      ],
       "needsAccount": "No account needed — start with sample data or your own right away",
       "description": "An ultra-fast, lightweight version of Masareefak weighing just 177 KB. Works 100% offline without even requesting internet permission. Track your balance, income, safe daily spending limit, and savings rate cleanly on Android or straight from the web.",
       "features": [
@@ -85,8 +109,16 @@
     },
     "image": "screenshots/masareefak-web.jpg",
     "screenshots": [
-      { "src": "screenshots/masareefak-mob.jpg", "type": "portrait", "alt": "Masareefak home dashboard" },
-      { "src": "posters/masareefak.jpg", "type": "portrait", "alt": "Masareefak cover" }
+      {
+        "src": "screenshots/masareefak-mob.jpg",
+        "type": "portrait",
+        "alt": "Masareefak home dashboard"
+      },
+      {
+        "src": "posters/masareefak.jpg",
+        "type": "portrait",
+        "alt": "Masareefak cover"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/masareefak-offline-v1.0.0/masareefak-offline-v1.0.0.apk",
     "liveUrl": "https://abdulrhmanpromax.github.io/masareefak/",
@@ -101,7 +133,11 @@
     "shortName": "القرآن الكريم",
     "tagline": "قراءة متواصلة بدون إنترنت بخط مصحف المدينة النبوية",
     "category": "mobile",
-    "tags": ["إسلامي", "بدون إنترنت", "مفتوح المصدر"],
+    "tags": [
+      "إسلامي",
+      "بدون إنترنت",
+      "مفتوح المصدر"
+    ],
     "platform": "Android",
     "version": "3.5",
     "apkSize": "3.7 MB",
@@ -119,7 +155,11 @@
       "name": "Quran Karim",
       "shortName": "Quran Karim",
       "tagline": "Distraction-free offline Quran reading in Uthmanic Hafs script",
-      "tags": ["Islamic", "Offline", "Open Source"],
+      "tags": [
+        "Islamic",
+        "Offline",
+        "Open Source"
+      ],
       "needsAccount": "No account or internet required — open and read immediately",
       "description": "A clean, fast native Android app for continuous, eye-friendly Quran reading completely offline with zero ads, rendered in the authentic King Fahd Complex Uthmanic Hafs script.",
       "features": [
@@ -132,7 +172,11 @@
     },
     "image": "images/quran-karim.jpg",
     "screenshots": [
-      { "src": "images/quran-karim.jpg", "type": "landscape", "alt": "Quran Karim app" }
+      {
+        "src": "images/quran-karim.jpg",
+        "type": "landscape",
+        "alt": "Quran Karim app"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk",
     "liveUrl": "",
@@ -147,7 +191,11 @@
     "shortName": "ذكّر",
     "tagline": "منبّه صوتي ونصي لأذكار الصباح والمساء والتذكير الدوري",
     "category": "mobile",
-    "tags": ["إسلامي", "أندرويد", "مفتوح المصدر"],
+    "tags": [
+      "إسلامي",
+      "أندرويد",
+      "مفتوح المصدر"
+    ],
     "platform": "Android",
     "version": "1.0.0",
     "apkSize": "17.8 MB",
@@ -165,7 +213,11 @@
       "name": "Zhakkir",
       "shortName": "Zhakkir",
       "tagline": "Audio & text reminder for morning, evening, and periodic Azkar",
-      "tags": ["Islamic", "Android", "Open Source"],
+      "tags": [
+        "Islamic",
+        "Android",
+        "Open Source"
+      ],
       "needsAccount": "No account needed — reminders start once you set your schedule",
       "description": "A lightweight audio and text reminder for morning and evening Azkar plus customizable periodic remembrance, crafted with a battery-friendly charcoal dark theme.",
       "features": [
@@ -178,7 +230,11 @@
     },
     "image": "images/zhakkir.jpg",
     "screenshots": [
-      { "src": "images/zhakkir.jpg", "type": "landscape", "alt": "Zhakkir cover" }
+      {
+        "src": "images/zhakkir.jpg",
+        "type": "landscape",
+        "alt": "Zhakkir cover"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/zhakkir-v1.0.0/zhakkir-v1.0.0.apk",
     "liveUrl": "",
@@ -193,7 +249,11 @@
     "shortName": "القاعدة المدنية",
     "tagline": "تعليم القراءة العربية التفاعلي بالصوت وتظليل الكلمات",
     "category": "mobile",
-    "tags": ["تعليمي", "صوتيات مدمجة", "بدون إنترنت"],
+    "tags": [
+      "تعليمي",
+      "صوتيات مدمجة",
+      "بدون إنترنت"
+    ],
     "platform": "Android",
     "version": "1.0.0",
     "apkSize": "116.7 MB",
@@ -211,7 +271,11 @@
       "name": "Al-Qaida Al-Madaniyah",
       "shortName": "Al-Qaida Madaniyah",
       "tagline": "Interactive Arabic reading lessons with synced word highlighting & audio",
-      "tags": ["Education", "Bundled Audio", "Offline"],
+      "tags": [
+        "Education",
+        "Bundled Audio",
+        "Offline"
+      ],
       "needsAccount": "No account required — all lessons and audio are built in",
       "description": "An interactive Arabic reading app based on the renowned Al-Qaida Al-Madaniyah curriculum taught in the Two Holy Mosques, featuring synchronized word highlighting and full offline audio.",
       "features": [
@@ -224,7 +288,11 @@
     },
     "image": "posters/alqaida-almadaniyah.jpg",
     "screenshots": [
-      { "src": "posters/alqaida-almadaniyah.jpg", "type": "portrait", "alt": "Al-Qaida Al-Madaniyah official cover" }
+      {
+        "src": "posters/alqaida-almadaniyah.jpg",
+        "type": "portrait",
+        "alt": "Al-Qaida Al-Madaniyah official cover"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/alqaida-almadaniyah-v1.0.0/alqaida-almadaniyah-v1.0.0.apk",
     "liveUrl": "",
@@ -239,7 +307,11 @@
     "shortName": "يوميات القدوات",
     "tagline": "عادات وروتين 105 شخصية مؤثرة مع متتبع يومي",
     "category": "mobile",
-    "tags": ["إنتاجية", "عادات", "مفتوح المصدر"],
+    "tags": [
+      "إنتاجية",
+      "عادات",
+      "مفتوح المصدر"
+    ],
     "platform": "Android",
     "version": "1.0.0",
     "apkSize": "3.8 MB",
@@ -257,7 +329,11 @@
       "name": "Yawmiyat Al-Qudwat",
       "shortName": "Role Model Habits",
       "tagline": "Daily routines & habits of 105 influential figures with habit tracking",
-      "tags": ["Productivity", "Habits", "Open Source"],
+      "tags": [
+        "Productivity",
+        "Habits",
+        "Open Source"
+      ],
       "needsAccount": "No account needed — your routines and progress stay on your phone",
       "description": "Explore the daily habits and routines of 105 inspiring historical and modern figures. Build your own schedule across focus, learning, leadership, and wellness with a clean offline tracker.",
       "features": [
@@ -270,60 +346,21 @@
     },
     "image": "posters/yawmiyat-alqudwat.jpg",
     "screenshots": [
-      { "src": "screenshots/yawmiyat-mob.jpg", "type": "portrait", "alt": "Yawmiyat Al-Qudwat in-app screen" },
-      { "src": "posters/yawmiyat-alqudwat.jpg", "type": "portrait", "alt": "Yawmiyat Al-Qudwat cover" }
+      {
+        "src": "screenshots/yawmiyat-mob.jpg",
+        "type": "portrait",
+        "alt": "Yawmiyat Al-Qudwat in-app screen"
+      },
+      {
+        "src": "posters/yawmiyat-alqudwat.jpg",
+        "type": "portrait",
+        "alt": "Yawmiyat Al-Qudwat cover"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/yawmiyat-alqudwat-v1.0.0/yawmiyat-alqudwat-v1.0.0.apk",
     "liveUrl": "",
     "githubUrl": "https://github.com/abdulrhmanpromax/yawmiyat-alqudwat",
     "repoVisibility": "public"
-  },
-  {
-    "id": "foon-store",
-    "icon": "icons/foon-store.png",
-    "name": "فون ستور",
-    "enName": "Foon Store",
-    "shortName": "Foon Store",
-    "tagline": "متجر رقمي للاشتراكات والأكواد وبطاقات eSIM",
-    "category": "web",
-    "tags": ["متجر إلكتروني", "تسليم فوري", "تطبيق خفيف"],
-    "platform": "Web & Android",
-    "version": "1.0.0",
-    "apkSize": "17 KB",
-    "apkFileName": "foon-store-v1.0.0.apk",
-    "needsAccount": "يمكنك التصفح فوراً، وإنشاء حساب لحفظ مشترياتك ورصيد المحفظة",
-    "description": "متجر رقمي متكامل يضم أكثر من 6,300 منتج وخدمة رقمية (اشتراكات، أكواد أصلية، وبطاقات eSIM) بتسليم فوري على مدار الساعة، وبوابات دفع متعددة تشمل Apple Pay و Visa و PayPal و Binance Pay.",
-    "features": [
-      "أكثر من 6,300 منتج رقمي بتسليم آلي فوري 24/7",
-      "دفع مرن عبر Apple Pay، Visa، PayPal، Binance Pay، ومحفظة فون",
-      "تطبيق أندرويد فائق الخفة (17 KB) بنفس واجهة المتجر الرسمية",
-      "دعم كامل للغة العربية والإنجليزية مع ضمان الاستبدال"
-    ],
-    "installNote": "افتح المتجر مباشرة من المتصفح أو حمّل التطبيق الخفيف (17 KB) ليصبح على شاشة جوالك بضغطة واحدة.",
-    "en": {
-      "name": "Foon Store",
-      "shortName": "Foon Store",
-      "tagline": "Digital store for subscriptions, software keys & eSIM cards",
-      "tags": ["E-Commerce", "Instant Delivery", "Lite APK"],
-      "needsAccount": "Browse immediately; create an account to save orders and wallet balance",
-      "description": "A complete digital commerce platform offering 6,300+ digital products, official activation keys, and travel eSIM cards with automated 24/7 delivery and global payment methods including Apple Pay, Visa, PayPal, and Binance Pay.",
-      "features": [
-        "6,300+ digital products with automated 24/7 instant delivery",
-        "Supports Apple Pay, Visa, PayPal, Binance Pay, and Foon Wallet",
-        "Feather-light 17 KB Android app with the exact storefront experience",
-        "Full Arabic & English support with replacement warranty"
-      ],
-      "installNote": "Open the store directly in your browser or install the 17 KB Android app for one-tap access."
-    },
-    "image": "screenshots/foon-store-web.jpg",
-    "screenshots": [
-      { "src": "screenshots/foon-store-web.jpg", "type": "landscape", "alt": "Foon Store desktop interface" },
-      { "src": "screenshots/foon-store-mob.jpg", "type": "portrait", "alt": "Foon Store mobile interface" }
-    ],
-    "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/foon-store-v1.0.0/foon-store-v1.0.0.apk",
-    "liveUrl": "https://foonstore.store",
-    "githubUrl": "",
-    "repoVisibility": "private"
   },
   {
     "id": "raheeb-tv",
@@ -333,7 +370,11 @@
     "shortName": "رهيب TV",
     "tagline": "منصة بث ومشاهدة تضم أكثر من 25 ألف عمل",
     "category": "web",
-    "tags": ["ترفيه", "موقع مباشر", "تطبيق خفيف"],
+    "tags": [
+      "ترفيه",
+      "موقع مباشر",
+      "تطبيق خفيف"
+    ],
     "platform": "Web & Android",
     "version": "1.0.0",
     "apkSize": "33 KB",
@@ -351,7 +392,11 @@
       "name": "Raheeb TV",
       "shortName": "Raheeb TV",
       "tagline": "Fast streaming catalog featuring 25,500+ organized titles",
-      "tags": ["Entertainment", "Live Web", "Lite APK"],
+      "tags": [
+        "Entertainment",
+        "Live Web",
+        "Lite APK"
+      ],
       "needsAccount": "No account needed — browse and watch right away",
       "description": "A fast, cleanly organized Arabic streaming web platform featuring 25,500+ titles across dubbed cartoons, subtitled films, series, and classics, complete with instant search and favorites.",
       "features": [
@@ -364,8 +409,16 @@
     },
     "image": "screenshots/raheeb-tv-web.jpg",
     "screenshots": [
-      { "src": "screenshots/raheeb-tv-web.jpg", "type": "landscape", "alt": "Raheeb TV web interface" },
-      { "src": "screenshots/raheeb-tv-mob.jpg", "type": "portrait", "alt": "Raheeb TV mobile interface" }
+      {
+        "src": "screenshots/raheeb-tv-web.jpg",
+        "type": "landscape",
+        "alt": "Raheeb TV web interface"
+      },
+      {
+        "src": "screenshots/raheeb-tv-mob.jpg",
+        "type": "portrait",
+        "alt": "Raheeb TV mobile interface"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/raheeb-tv-v1.0.0/raheeb-tv-v1.0.0.apk",
     "liveUrl": "https://raheeb-tv.netlify.app/",
@@ -375,44 +428,58 @@
   {
     "id": "fdf-yemen",
     "icon": "icons/fdf-yemen.png",
-    "name": "مؤسسة التنمية الأسرية الخيرية",
+    "name": "مؤسسة التنمية الأسرية",
     "enName": "Family Development Foundation",
     "shortName": "التنمية الأسرية",
-    "tagline": "منصة خيرية موثوقة لكفالة الأيتام والمبادرات الإنسانية",
+    "tagline": "واجهة ويب معلوماتية وتوثيق للمبادرات المجتمعية",
     "category": "web",
-    "tags": ["خيري", "موقع مباشر", "تطبيق خفيف"],
+    "tags": [
+      "مجتمعي",
+      "واجهة ويب",
+      "تطبيق خفيف"
+    ],
     "platform": "Web & Android",
     "version": "1.0.0",
     "apkSize": "33 KB",
     "apkFileName": "fdf-yemen-v1.0.0.apk",
-    "needsAccount": "لا يلزم إنشاء حساب للتبرع السريع أو تصفح المشاريع",
-    "description": "الموقع الرسمي والمتجر الخيري لمؤسسة التنمية الأسرية الخيرية — منصة إنسانية شفافة لكفالة الأيتام، رعاية الأرامل والأسر المتعففة، وتوثيق الأعمال الميدانية مع تبرع سريع بعملات متعددة.",
+    "needsAccount": "لا يتطلب إنشاء حساب لتصفح المعلومات والمبادرات",
+    "description": "موقع تعريفي وواجهة ويب مجتمعية لمؤسسة التنمية الأسرية، يعرض المبادرات الإنسانية والتقارير الميدانية بواجهة عربية واضحة ومتجاوبة مع تطبيق أندرويد خفيف (33 KB).",
     "features": [
-      "تبرع سريع في ثوانٍ مع دعم الريال اليمني والسعودي والدولار",
-      "توثيق ميداني ومالي شفاف للحملات ومشاريع كفالة الأيتام",
-      "تصميم مؤسسي واضح وسهل الاستخدام على جميع الشاشات",
-      "متوفر كموقع مباشر وتطبيق أندرويد خفيف (33 KB)"
+      "عرض منظم للمبادرات والتقارير المجتمعية",
+      "تصميم عربي متجاوب وواضح على الجوال والكمبيوتر",
+      "واجهة سريعة وخفيفة مع تطبيق أندرويد بحجم 33 KB"
     ],
-    "installNote": "يمكنك تصفح المنصة من المتصفح أو تحميل التطبيق الخفيف (33 KB) لمتابعة الحملات بسهولة.",
+    "installNote": "تصفح الموقع مباشرة في المتصفح أو ثبّت التطبيق الخفيف (33 KB).",
     "en": {
-      "name": "Family Development Foundation",
-      "shortName": "FDF Charity",
-      "tagline": "Trusted charity portal for orphan sponsorship & humanitarian aid",
-      "tags": ["Non-Profit", "Live Web", "Lite APK"],
-      "needsAccount": "No account required for quick donations or browsing campaigns",
-      "description": "Official website and digital giving platform for the Family Development Foundation — supporting orphan sponsorship, families in need, and transparent field documentation with multi-currency donations.",
-      "features": [
-        "Fast multi-currency donation flow (YER, SAR, USD)",
-        "Transparent field and financial documentation for campaigns",
-        "Clean institutional design responsive on every screen",
-        "Available both on the web and as a 33 KB Android app"
+      "name": "Family Development Foundation Portal",
+      "shortName": "FDF Portal",
+      "tagline": "Community web portal & informational interface",
+      "tags": [
+        "Community",
+        "Web UI",
+        "Lite APK"
       ],
-      "installNote": "Visit directly in your browser or install the lightweight 33 KB Android app."
+      "needsAccount": "No account required to browse public information",
+      "description": "An informational community web portal built for the Family Development Foundation to present humanitarian initiatives and field reports cleanly across mobile and desktop, paired with a lightweight 33 KB Android wrapper.",
+      "features": [
+        "Structured presentation of community initiatives and reports",
+        "Clean, responsive Arabic interface across mobile and desktop",
+        "Fast static layout paired with a lightweight 33 KB Android app"
+      ],
+      "installNote": "Browse directly in your browser or install the 33 KB Android wrapper."
     },
     "image": "screenshots/fdf-yemen-web.jpg",
     "screenshots": [
-      { "src": "screenshots/fdf-yemen-web.jpg", "type": "landscape", "alt": "FDF official desktop site" },
-      { "src": "screenshots/fdf-yemen-mob.jpg", "type": "portrait", "alt": "FDF mobile interface" }
+      {
+        "src": "screenshots/fdf-yemen-web.jpg",
+        "type": "landscape",
+        "alt": "FDF official desktop site"
+      },
+      {
+        "src": "screenshots/fdf-yemen-mob.jpg",
+        "type": "portrait",
+        "alt": "FDF mobile interface"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/fdf-yemen-v1.0.0/fdf-yemen-v1.0.0.apk",
     "liveUrl": "https://fdfyemen.org",
@@ -427,7 +494,11 @@
     "shortName": "رفيقك المرح",
     "tagline": "رفيق تفاعلي للأطفال مع ركن القرآن والقصص والألعاب",
     "category": "web",
-    "tags": ["أطفال وتعليم", "تفاعلي", "موقع مباشر"],
+    "tags": [
+      "أطفال وتعليم",
+      "تفاعلي",
+      "موقع مباشر"
+    ],
     "platform": "Web App",
     "version": "1.0",
     "apkSize": "",
@@ -445,7 +516,11 @@
       "name": "Rafiqak",
       "shortName": "Rafiqak",
       "tagline": "Interactive kids companion with Quran corner, stories & mini-games",
-      "tags": ["Kids & Learning", "Interactive", "Live Web"],
+      "tags": [
+        "Kids & Learning",
+        "Interactive",
+        "Live Web"
+      ],
       "needsAccount": "No account required — opens and plays right away",
       "description": "A cheerful interactive web companion for kids featuring Kareem, complete with a Quran corner, meaningful stories, plant care, mini-games, and playful voice interaction in a safe environment.",
       "features": [
@@ -458,8 +533,16 @@
     },
     "image": "images/rafiqak.jpg",
     "screenshots": [
-      { "src": "screenshots/rafiqak-web.jpg", "type": "landscape", "alt": "Rafiqak live interface" },
-      { "src": "images/rafiqak.jpg", "type": "landscape", "alt": "Rafiqak official artwork" }
+      {
+        "src": "screenshots/rafiqak-web.jpg",
+        "type": "landscape",
+        "alt": "Rafiqak live interface"
+      },
+      {
+        "src": "images/rafiqak.jpg",
+        "type": "landscape",
+        "alt": "Rafiqak official artwork"
+      }
     ],
     "androidUrl": "",
     "liveUrl": "https://abdulrhmanpromax.github.io/rafiqak/",
@@ -474,7 +557,11 @@
     "shortName": "درون الفضاء VR",
     "tagline": "لعبة طيران ثلاثية الأبعاد للجوال بلمس ويد PS4 ونظارة VR",
     "category": "mobile",
-    "tags": ["ألعاب و VR", "بدون إنترنت", "مفتوح المصدر"],
+    "tags": [
+      "ألعاب و VR",
+      "بدون إنترنت",
+      "مفتوح المصدر"
+    ],
     "platform": "Android / Web VR",
     "version": "1.0.0",
     "apkSize": "185 KB",
@@ -492,7 +579,11 @@
       "name": "Space Drone Mobile VR",
       "shortName": "Space Drone VR",
       "tagline": "3D mobile space drone game with touch controls, PS4 Bluetooth & VR BOX",
-      "tags": ["Games & VR", "Offline", "Open Source"],
+      "tags": [
+        "Games & VR",
+        "Offline",
+        "Open Source"
+      ],
       "needsAccount": "No account or internet required — play immediately",
       "description": "A standalone 3D deep-space drone flight game built for mobile at just 185 KB and working 100% offline. Includes multi-touch joystick, turbo and missiles, PlayStation 4 DualShock 4 Bluetooth support, and stereoscopic VR BOX mode.",
       "features": [
@@ -505,8 +596,16 @@
     },
     "image": "screenshots/space-drone-mob.jpg",
     "screenshots": [
-      { "src": "screenshots/space-drone-mob.jpg", "type": "landscape", "alt": "Space Drone Mobile touch HUD" },
-      { "src": "posters/space-drone-mobile.jpg", "type": "portrait", "alt": "Space Drone VR cover" }
+      {
+        "src": "screenshots/space-drone-mob.jpg",
+        "type": "landscape",
+        "alt": "Space Drone Mobile touch HUD"
+      },
+      {
+        "src": "posters/space-drone-mobile.jpg",
+        "type": "portrait",
+        "alt": "Space Drone VR cover"
+      }
     ],
     "androidUrl": "https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/space-drone-mobile-v1.0.0/space-drone-mobile-v1.0.0.apk",
     "liveUrl": "https://abdulrhmanpromax.github.io/space-drone-mobile/",
@@ -521,7 +620,11 @@
     "shortName": "AERO-STRIKE VR",
     "tagline": "محاكي درون فضائي للكمبيوتر باليد ويد PS4 ونظارة VR 360°",
     "category": "web",
-    "tags": ["ألعاب و VR", "3D", "موقع مباشر"],
+    "tags": [
+      "ألعاب و VR",
+      "3D",
+      "موقع مباشر"
+    ],
     "platform": "Web 3D / VR",
     "version": "1.0",
     "apkSize": "",
@@ -539,7 +642,11 @@
       "name": "AERO-STRIKE FPV VR",
       "shortName": "AERO-STRIKE VR",
       "tagline": "3D browser drone simulator with webcam hand tracking, PS4 & VR 360°",
-      "tags": ["Games & VR", "3D", "Live Web"],
+      "tags": [
+        "Games & VR",
+        "3D",
+        "Live Web"
+      ],
       "needsAccount": "No account required — launches right in your browser",
       "description": "A 3D browser flight simulator supporting real-time webcam hand-gesture controls, keyboard flight, PS4 DualShock 4 gamepads, and 360° stereoscopic phone VR display.",
       "features": [
@@ -552,12 +659,284 @@
     },
     "image": "images/aero-strike-vr.jpg",
     "screenshots": [
-      { "src": "screenshots/drone-web.jpg", "type": "landscape", "alt": "AERO-STRIKE live 3D cockpit" },
-      { "src": "images/aero-strike-vr.jpg", "type": "landscape", "alt": "AERO-STRIKE VR cover" }
+      {
+        "src": "screenshots/drone-web.jpg",
+        "type": "landscape",
+        "alt": "AERO-STRIKE live 3D cockpit"
+      },
+      {
+        "src": "images/aero-strike-vr.jpg",
+        "type": "landscape",
+        "alt": "AERO-STRIKE VR cover"
+      }
     ],
     "androidUrl": "",
     "liveUrl": "https://abdulrhmanpromax.github.io/drone/",
     "githubUrl": "",
     "repoVisibility": "private"
+  },
+  {
+    "id": "noirflow",
+    "icon": "icons/noirflow.png",
+    "name": "NoirFlow — الوضع الليلي الذكي",
+    "enName": "NoirFlow",
+    "shortName": "NoirFlow",
+    "tagline": "إضافة متصفح مفتوحة المصدر للوضع الليلي التكيفي بدون وميض",
+    "category": "extensions",
+    "tags": [
+      "إضافة متصفح",
+      "مفتوح المصدر",
+      "خصوصية"
+    ],
+    "platform": "Firefox / Chrome / Safari",
+    "version": "1.0.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "لا يحتاج حساب — بدون أي تتبع أو خوادم خارجية",
+    "description": "إضافة متصفح مفتوحة المصدر (رخصة MIT) توفر وضعاً ليلياً تكيفياً بدون وميض أبيض لجميع المتصفحات: Firefox (منشورة ومراجعة من موزيلا)، Chrome، Edge، Brave، وSafari. تدعم العربية والإنجليزية مع خصوصية كاملة.",
+    "features": [
+      "وضع ليلي تكيفي بدون وميض أبيض عند فتح الصفحات",
+      "منشورة ومراجعة على متجر إضافات Mozilla Firefox",
+      "تدعم Chrome وEdge وBrave وSafari (macOS) وFirefox",
+      "بدون أي تتبع أو إعلانات ومفتوحة المصدر برخصة MIT"
+    ],
+    "installNote": "يمكنك تثبيتها مباشرة على Firefox من صفحة إضافات موزيلا، أو تحميل حزمة المتصفح من GitHub Releases.",
+    "en": {
+      "name": "NoirFlow",
+      "shortName": "NoirFlow",
+      "tagline": "Zero-flash adaptive dark mode extension for every browser",
+      "tags": [
+        "Browser Extension",
+        "Open Source",
+        "Privacy"
+      ],
+      "needsAccount": "No account needed — zero telemetry, zero servers",
+      "description": "An open-source (MIT) browser extension delivering zero-flash adaptive dark mode for Firefox (reviewed & published on addons.mozilla.org), Chrome, Edge, Brave, and Safari. Bilingual EN/AR with complete privacy.",
+      "features": [
+        "Zero-flash adaptive dark mode that prevents bright loading flickers",
+        "Published and reviewed on Mozilla Firefox Add-ons",
+        "Supports Firefox, Chrome, Edge, Brave, and Safari (macOS)",
+        "Zero telemetry, no ads, MIT open-source license"
+      ],
+      "installNote": "Install directly on Firefox from addons.mozilla.org or grab the browser package from GitHub Releases."
+    },
+    "image": "images/noirflow.jpg",
+    "screenshots": [
+      {
+        "src": "images/noirflow.jpg",
+        "type": "landscape",
+        "alt": "NoirFlow adaptive dark mode extension banner"
+      }
+    ],
+    "androidUrl": "",
+    "liveUrl": "https://addons.mozilla.org/firefox/addon/noirflow/",
+    "githubUrl": "https://github.com/abdulrhmanpromax/NoirFlow",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "clipflow",
+    "icon": "icons/clipflow.png",
+    "name": "ClipFlow — مدير الحافظة الذكي",
+    "enName": "ClipFlow",
+    "shortName": "ClipFlow",
+    "tagline": "مدير حافظة ومقتطفات محلي 100% مع بحث عربي ودرع خصوصية",
+    "category": "extensions",
+    "tags": [
+      "إضافة متصفح",
+      "محلي بالكامل",
+      "مفتوح المصدر"
+    ],
+    "platform": "Chrome / Firefox / Safari",
+    "version": "1.0.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "لا يحتاج حساب — جميع المقتطفات تُحفظ محلياً فقط",
+    "description": "إضافة متصفح مفتوحة المصدر (رخصة MIT) لحفظ النصوص المنسوخة والمقتطفات محلياً 100% دون خوادم خارجية. تتميز بمنع التكرار، نافذة لصق فوري، درع خصوصية لإخفاء كلمات المرور ومفاتيح API، وبحث عربي ذكي.",
+    "features": [
+      "التقاط تلقائي ذكي ومنع تكرار النصوص مع نافذة لصق فوري (Ctrl/Cmd+Shift+V)",
+      "درع خصوصية محلي يكتشف كلمات المرور ومفاتيح API ويخفيها تلقائياً",
+      "بحث عربي متقدم يوحّد الحروف ويتجاهل التشكيل والتطويل",
+      "نسخ احتياطي مشفر اختيارياً (AES-GCM) وبدون أي خوادم خارجية"
+    ],
+    "installNote": "حمّل حزمة المتصفح (Chromium أو Firefox) من صفحة الإصدارات على GitHub أو ابنِ نسخة Safari محلياً.",
+    "en": {
+      "name": "ClipFlow",
+      "shortName": "ClipFlow",
+      "tagline": "Local-first clipboard manager & snippet vault with Arabic search",
+      "tags": [
+        "Browser Extension",
+        "Local-First",
+        "Open Source"
+      ],
+      "needsAccount": "No account needed — all clips remain strictly local",
+      "description": "An open-source (MIT), zero-server clipboard manager and snippet vault for Chrome, Firefox, and Safari. Includes smart capture, deduplication, quick-paste overlay, privacy guard for secrets, and Arabic-aware search.",
+      "features": [
+        "Smart capture, deduplication, and Shadow DOM quick-paste overlay",
+        "Local Privacy Guard detecting passwords, OTPs, and API keys",
+        "Arabic-aware search with diacritics and letter normalization",
+        "Optional password-encrypted JSON export (AES-GCM + PBKDF2)"
+      ],
+      "installNote": "Download the Chromium or Firefox package from GitHub Releases or build the Safari target locally."
+    },
+    "image": "icons/clipflow.png",
+    "screenshots": [],
+    "androidUrl": "",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/abdulrhmanpromax/ClipFlow",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "mediaflow",
+    "icon": "icons/mediaflow.svg",
+    "name": "MediaFlow — أداة حفظ الوسائط",
+    "enName": "MediaFlow",
+    "shortName": "MediaFlow",
+    "tagline": "إضافة مجانية بدون تتبع لعدة متصفحات من مستودع واحد",
+    "category": "extensions",
+    "tags": [
+      "إضافة متصفح",
+      "مفتوح المصدر",
+      "خصوصية"
+    ],
+    "platform": "Chrome / Edge / Firefox / Safari",
+    "version": "1.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "لا يحتاج حساب — بدون أي تتبع أو خوادم",
+    "description": "إضافة متصفح مفتوحة المصدر (رخصة MIT) وخالية من التتبع مبنية من مستودع موحّد (Monorepo) لدعم Chrome وEdge وFirefox وSafari، مع ملفات توافق مستقلة لكل متصفح.",
+    "features": [
+      "مستودع موحّد يبني نسخ Chrome وEdge وFirefox وSafari",
+      "خالية تماماً من التتبع والإعلانات والخدمات الخارجية",
+      "تتوافق مع معايير Manifest V3 الحديثة للمتصفحات"
+    ],
+    "installNote": "المشروع متاح للبناء من المصدر عبر GitHub بأمر واحد: npm install && npm run build:all.",
+    "en": {
+      "name": "MediaFlow",
+      "shortName": "MediaFlow",
+      "tagline": "Zero-telemetry cross-browser media downloader monorepo",
+      "tags": [
+        "Browser Extension",
+        "Open Source",
+        "Privacy"
+      ],
+      "needsAccount": "No account needed — zero telemetry or tracking",
+      "description": "A zero-telemetry, MIT-licensed cross-browser extension monorepo targeting Chrome, Edge, Firefox (AMO MV3), and Safari (macOS & iOS) from a single clean codebase.",
+      "features": [
+        "Unified monorepo targeting Chrome, Edge, Firefox, and Safari",
+        "Zero telemetry, no ads, and no external tracking servers",
+        "Built to modern Manifest V3 browser standards"
+      ],
+      "installNote": "Available on GitHub to build locally with: npm install && npm run build:all."
+    },
+    "image": "icons/mediaflow.svg",
+    "screenshots": [],
+    "androidUrl": "",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/abdulrhmanpromax/MediaFlow",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "haram-3d",
+    "icon": "icons/haram-3d.svg",
+    "name": "المسجد النبوي 3D",
+    "enName": "Al-Masjid an-Nabawi 3D",
+    "shortName": "المسجد النبوي 3D",
+    "tagline": "تجربة تجوّل ثلاثية الأبعاد للمسجد النبوي في المتصفح بصوت مكاني",
+    "category": "web",
+    "tags": [
+      "3D",
+      "تجربة برمجية",
+      "مفتوح المصدر"
+    ],
+    "platform": "Web 3D (Three.js)",
+    "version": "1.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "مشروع شخصي مفتوح المصدر يعمل محلياً دون حساب",
+    "description": "تجربة شخصية مستقلة ومفتوحة المصدر (Three.js & Vite) لزيارة ثلاثية الأبعاد للمسجد النبوي بمنظور الشخص الأول، مبنية بأبعاد تقريبية للمسجد مع أذان المدينة المنورة وصوت مكاني ثلاثي الأبعاد وقراءة قرآن وتلاوات.",
+    "features": [
+      "تجول بمنظور الشخص الأول من الساحة الخارجية عبر باب الملك فهد إلى الأروقة",
+      "صوت مكاني ثلاثي الأبعاد مع أذان المدينة وتلاوات مدمجة للشيخ علي الحذيفي",
+      "واجهة عربية RTL ودعم اللمس على الجوال ولوحة المفاتيح على الكمبيوتر",
+      "كود مفتوح المصدر برخصة MIT (مشروع شخصي مستقل غير رسمي)"
+    ],
+    "installNote": "يمكنك تشغيل المشروع محلياً من الكود المصدري على GitHub (Three.js + Vite).",
+    "en": {
+      "name": "Al-Masjid an-Nabawi 3D",
+      "shortName": "Prophet's Mosque 3D",
+      "tagline": "First-person 3D browser visit with spatial audio & Madinah Adhan",
+      "tags": [
+        "3D",
+        "Web Experiment",
+        "Open Source"
+      ],
+      "needsAccount": "Independent open-source project running locally with no account",
+      "description": "An independent, open-source personal project (Three.js & Vite) offering a first-person 3D walk through Al-Masjid an-Nabawi with spatial audio, the Madinah Adhan, convolution reverb, and interactive Quran reading.",
+      "features": [
+        "First-person exploration from the courtyard through King Fahd Gate",
+        "3D positional audio featuring the Madinah Adhan and bundled recitations",
+        "Arabic RTL UI with mobile touch controls and desktop keyboard support",
+        "MIT open-source codebase (independent, unofficial personal project)"
+      ],
+      "installNote": "Clone and run locally from GitHub using Three.js and Vite."
+    },
+    "image": "icons/haram-3d.svg",
+    "screenshots": [],
+    "androidUrl": "",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/abdulrhmanpromax/haram-3d",
+    "repoVisibility": "public"
+  },
+  {
+    "id": "sanaa-open-world",
+    "icon": "icons/sanaa-open-world.svg",
+    "name": "صنعاء — عالم مفتوح 3D",
+    "enName": "Sanaa Open World",
+    "shortName": "صنعاء 3D",
+    "tagline": "لعبة قيادة عالم مفتوح على خريطة حقيقية لمدينة صنعاء في المتصفح",
+    "category": "web",
+    "tags": [
+      "ألعاب و 3D",
+      "خرائط حقيقية",
+      "مفتوح المصدر"
+    ],
+    "platform": "WebGL 2 / Three.js",
+    "version": "1.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "يعمل بالكامل دون خادم ودون حساب",
+    "description": "تجربة برمجية مفتوحة المصدر (Three.js & WebGL 2) لقيادة واستكشاف عالم مفتوح في المتصفح مبني على بيانات حقيقية لمدينة صنعاء: 455 شارعاً من OpenStreetMap و3,800 مبنى وتضاريس ارتفاعات حقيقية بحجم بيانات 219 KB فقط.",
+    "features": [
+      "مساحة قابلة للاستكشاف 1.77 × 2.34 كم من جولة آية حتى جولة النصر",
+      "455 طريقاً حقيقياً و3,800 مبنى مستخرجة من بيانات OpenStreetMap المفتوحة",
+      "ملف خريطة مضغوط بحجم 219 KB فقط بدون خادم أو بث خرائط",
+      "قيادة مركبات أو مشي مع حركة مرور وتضاريس حقيقية"
+    ],
+    "installNote": "المشروع مفتوح المصدر على GitHub (رخصة MIT) ويمكن تشغيله كملفات ثابتة محلياً.",
+    "en": {
+      "name": "Sanaa Open World",
+      "shortName": "Sanaa 3D",
+      "tagline": "3D browser driving game built on real Sanaa OpenStreetMap data",
+      "tags": [
+        "3D & Games",
+        "Open Data",
+        "Open Source"
+      ],
+      "needsAccount": "Runs client-side with zero backend and zero account",
+      "description": "An open-source (MIT) WebGL 2 and Three.js driving game in the browser built on real Sanaa map data: 455 OpenStreetMap roads, 3,800 real building footprints, and DEM terrain packed into a 219 KB world file.",
+      "features": [
+        "1.77 km × 2.34 km real playable area of Sanaa",
+        "455 real roads and 3,800 real buildings from open datasets",
+        "Compact 219 KB static world.json with zero backend or map tiles",
+        "Drive or walk with ambient traffic and real elevation terrain"
+      ],
+      "installNote": "Open-source on GitHub (MIT) — runs locally as a static folder."
+    },
+    "image": "icons/sanaa-open-world.svg",
+    "screenshots": [],
+    "androidUrl": "",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/abdulrhmanpromax/sanaa-open-world",
+    "repoVisibility": "public"
   }
 ]

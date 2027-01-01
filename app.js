@@ -26,7 +26,6 @@
   const lightboxImg = document.getElementById("lightbox-img");
   const toast = document.getElementById("toast");
   const themeToggle = document.getElementById("theme-toggle");
-  const langToggle = document.getElementById("lang-toggle");
   const sunIcon = document.getElementById("theme-icon-sun");
   const moonIcon = document.getElementById("theme-icon-moon");
 
@@ -35,215 +34,72 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
+  const pageLang = window.__SITE_LANG__ || root.lang || "ar";
+  const rootPrefix = window.__ROOT_PREFIX__ || "";
+  const currentLang = pageLang === "en" ? "en" : "ar";
 
-  // ============================================================
-  // BILINGUAL DICTIONARY (AR / EN)
-  // ============================================================
   const I18N = {
     ar: {
-      pageTitle: "عبدالرحمن الذرحاني | مطوّر تطبيقات ومواقع",
-      brandName: "عبدالرحمن الذرحاني",
-      navPreview: "معاينة حية",
-      navApps: "التطبيقات",
-      navWeb: "المواقع",
-      navGuide: "دليل الاستخدام",
-      navContact: "تواصل معي",
-      navHire: "اطلب مشروعك",
-      available: "متاح للتعاقد والمشاريع الجديدة",
-      floatApps: "تطبيقات أندرويد جاهزة",
-      floatWeb: "منصات ومواقع مباشرة",
-      floatInteractive: "معاينة حية للواجهات",
-      heroTitle: 'أبني تطبيقات عربية <span class="gold-underline">خفيفة وعملية</span> تخدم الناس فعلاً.',
-      heroBio: "أنا <strong>عبدالرحمن الذرحاني</strong> — مطوّر تطبيقات جوال ومواقع ويب. أركّز على السرعة، البساطة، والواجهة النظيفة بدون تعقيد أو إعلانات. استكشف أعمالي أدناه أو تواصل معي مباشرة لتنفيذ مشروعك.",
-      ctaBrowse: "تصفّح وحمّل التطبيقات",
-      ctaWhatsapp: "تواصل واتساب",
-      ctaTelegram: "تليجرام",
-      mq1: "تطبيقات أندرويد أصلية",
-      mq2: "عمل 100% بدون إنترنت",
-      mq3: "متاجر إلكترونية ومنصات ويب",
-      mq4: "تجربة نظيفة بدون إعلانات",
-      mq5: "تجارب 3D وواقع افتراضي VR",
-      mq6: "مشاريع مفتوحة المصدر",
-      scKicker: "معاينة حية",
-      scHeading: "جرّب واجهات التطبيقات قبل التحميل",
-      scNote: "اختر أي تطبيق لتشاهد لقطته الحقيقية وتفاصيله مباشرة داخل الإطار",
-      tapZoom: "اضغط للتكبير",
-      statProjects: "مشروع منشور",
-      statApks: "تطبيق APK مباشر",
-      statRaheeb: "عمل في رهيب TV",
-      statFoon: "منتج في Foon Store",
-      srvKicker: "ماذا أقدّم لك؟",
-      srvTitle: "خدمات التطوير المتاحة للتعاقد",
-      srv1: "<strong>تطبيقات أندرويد خفيفة وسريعة</strong> — تعمل أوفلاين أو مرتبطة بخدماتك بدون بطء.",
-      srv2: "<strong>متاجر إلكترونية ومنصات ويب</strong> — بوابات دفع، لوحات تحكم، وهوية بصرية كاملة.",
-      srv3: "<strong>تحويل موقعك إلى تطبيق APK</strong> — بأحجام صغيرة جداً (أقل من 50 KB) وبنفس واجهة موقعك.",
-      srv4: "<strong>تصميم واجهات عربية متجاوبة</strong> — تجربة نظيفة ومريحة على الجوال واللابتوب.",
-      appsKicker: "متجر التطبيقات",
-      searchPlaceholder: "ابحث عن تطبيق أو موقع...",
-      catAll: "الكل",
-      catApk: "تطبيقات الأندرويد",
-      catWeb: "المواقع والمنصات",
-      catIslamic: "إسلامية وتعليمية",
-      catVr: "الألعاب و VR",
-      emptyText: "لا توجد نتائج مطابقة لبحثك.",
-      resetBtn: "عرض الكل",
-      platKicker: "على الويب مباشرة",
-      platHeading: "المنصات والمواقع المباشرة",
-      platNote: "تعمل فوراً في المتصفح وتتوفر كتطبيقات أندرويد خفيفة",
-      guideKicker: "كل شيء بوضوح",
-      guideHeading: "دليل التحميل والاستخدام",
-      guideNote: "اضغط على أي سؤال للتفاصيل",
-      faq1q: "كيف أحمّل وأثبّت أي تطبيق أندرويد من الموقع؟",
-      faq1a: "اضغط على زر <strong>«تحميل»</strong> بجانب التطبيق المطلوب ليبدأ تنزيل ملف APK مباشرة على جوالك بدون أي إعلانات أو روابط وسيطة. بعد اكتمال التحميل اضغط على الملف لتثبيته.",
-      faq2q: "ماذا يحدث بعد التحميل عند أول تثبيت؟",
-      faq2a: "في المرة الأولى فقط سيظهر تنبيه من نظام أندرويد يطلب السماح لمتصفحك بخيار <strong>«تثبيت التطبيقات من هذا المصدر»</strong>. فعّل الخيار لمرة واحدة ثم اضغط <strong>تثبيت</strong> وسيفتح التطبيق فوراً.",
-      faq3q: "هل أحتاج إلى إنشاء حساب لاستخدام التطبيقات؟",
-      faq3a: "تطبيقات <strong>القرآن الكريم، ذكّر، القاعدة المدنية، مصاريفك، يوميات القدوات، ودرون الفضاء</strong> تعمل فوراً بدون حساب وبدون إنترنت. أما المتاجر مثل <strong>Foon Store</strong> فيمكنك فيها إنشاء حساب مجاني لحفظ مشترياتك ورصيد المحفظة.",
-      faq4q: "كيف تُحفظ بياناتي، وكيف أحدّث أو أحذف التطبيق؟",
-      faq4a: "في التطبيقات الأوفلاين تُحفظ جميع بياناتك محلياً على جهازك فقط ولا تُرسل لأي جهة. وعند توفر نسخة أحدث حمّلها من نفس الصفحة لتحديث التطبيق، كما يمكنك إلغاء تثبيته في أي وقت بشكل طبيعي من هاتفك.",
-      contactKicker: "تواصل مباشر للتعاقد",
-      contactHeading: "جاهز نبني مشروعك القادم؟",
-      contactBio: "سواء كنت تحتاج تطبيق أندرويد، متجراً إلكترونياً، أو موقعاً تعريفياً سريعاً — راسلني مباشرة وسأرد عليك في أقرب وقت.",
-      labelWhatsapp: "واتساب مباشر",
-      labelTelegram: "تليجرام",
-      labelEmail: "البريد الإلكتروني",
-      labelGithub: "حساب GitHub",
-      copyBtn: "نسخ",
-      footWhatsapp: "واتساب",
-      footTelegram: "تليجرام",
-      footEmail: "البريد",
+      searchPlaceholder: "ابحث عن تطبيق أو إضافة أو مشروع...",
       filterTitles: {
         all: "جميع التطبيقات والمشاريع",
-        apk: "تطبيقات الأندرويد الجاهزة (APK)",
-        web: "المنصات والمواقع المباشرة",
+        apk: "تطبيقات الأندرويد (APK)",
+        extensions: "إضافات المتصفحات مفتوحة المصدر",
+        web: "مشاريع الويب وتجارب 3D",
         islamic: "التطبيقات الإسلامية والتعليمية",
-        vr: "ألعاب الدرون والواقع الافتراضي",
+        opensource: "المشاريع مفتوحة المصدر (GitHub)",
       },
       btnDownload: "تحميل",
       btnDownloadApk: "تحميل APK",
       btnOpen: "فتح",
       btnWebsite: "الموقع",
-      btnOpenWebsite: "فتح الموقع",
+      btnOpenWebsite: "فتح الرابط",
       btnGithub: "الكود على GitHub",
       btnShare: "مشاركة",
-      btnDetails: "كل الصور والتفاصيل",
+      btnDetails: "عرض التفاصيل",
       tagOpenSource: "مفتوح المصدر",
       sizeWeb: "ويب",
       specSize: "الحجم",
       specVersion: "الإصدار",
       specPlatform: "المنصة",
-      previewTitle: "معاينة من داخل التطبيق",
-      aboutTitle: "عن التطبيق",
-      installTitle: "طريقة التحميل والتشغيل",
+      previewTitle: "معاينة من داخل المشروع",
+      aboutTitle: "عن المشروع",
+      installTitle: "طريقة التشغيل والتجربة",
       privacyTitle: "الحساب والخصوصية",
       copiedToast: "تم النسخ بنجاح",
-      loadError: "تعذّر تحميل قائمة التطبيقات.",
+      loadError: "تعذّر تحميل قائمة المشاريع.",
     },
     en: {
-      pageTitle: "Abdulrahman Al-Dharhani | App & Web Developer",
-      brandName: "Abdulrahman Al-Dharhani",
-      navPreview: "Live Preview",
-      navApps: "Apps",
-      navWeb: "Websites",
-      navGuide: "Guide",
-      navContact: "Contact",
-      navHire: "Hire Me",
-      available: "Available for freelance & new projects",
-      floatApps: "Ready Android Apps",
-      floatWeb: "Live Web Platforms",
-      floatInteractive: "Live UI Showcase",
-      heroTitle: 'I build <span class="gold-underline">fast, practical</span> mobile apps and web platforms.',
-      heroBio: "I'm <strong>Abdulrahman Al-Dharhani</strong> — a mobile app and web developer focused on speed, simplicity, and clean user experiences with zero clutter or ads. Explore my work below or reach out directly to build your next project.",
-      ctaBrowse: "Browse & Download Apps",
-      ctaWhatsapp: "WhatsApp",
-      ctaTelegram: "Telegram",
-      mq1: "Native Android Apps",
-      mq2: "100% Offline-First",
-      mq3: "E-Commerce & Web Platforms",
-      mq4: "Clean & Zero Ads",
-      mq5: "3D & VR Experiences",
-      mq6: "Open-Source Releases",
-      scKicker: "Interactive Preview",
-      scHeading: "Preview App Interfaces Before Downloading",
-      scNote: "Pick any app to view real in-app screenshots and launch or download it directly",
-      tapZoom: "Click to expand",
-      statProjects: "Published Projects",
-      statApks: "Direct Android APKs",
-      statRaheeb: "Titles on Raheeb TV",
-      statFoon: "Products on Foon Store",
-      srvKicker: "What I Offer",
-      srvTitle: "Development Services Available for Hire",
-      srv1: "<strong>Fast, Lightweight Android Apps</strong> — offline-first or cloud-connected without bloat.",
-      srv2: "<strong>E-Commerce Stores & Web Platforms</strong> — payment gateways, dashboards, and full brand identity.",
-      srv3: "<strong>Turn Your Website into a Lite APK</strong> — under 50 KB with your exact storefront interface.",
-      srv4: "<strong>Responsive Bilingual UI Design</strong> — crisp Arabic & English experiences across mobile and desktop.",
-      appsKicker: "App Store",
-      searchPlaceholder: "Search apps or websites...",
-      catAll: "All",
-      catApk: "Android APKs",
-      catWeb: "Web & Platforms",
-      catIslamic: "Islamic & Education",
-      catVr: "Games & VR",
-      emptyText: "No projects match your search.",
-      resetBtn: "Show All",
-      platKicker: "Live on the Web",
-      platHeading: "Live Websites & Platforms",
-      platNote: "Open instantly in your browser or install as ultra-light Android apps",
-      guideKicker: "Clear & Simple",
-      guideHeading: "Download & Usage Guide",
-      guideNote: "Tap any question for details",
-      faq1q: "How do I download and install an Android app from this site?",
-      faq1a: "Tap <strong>Download</strong> next to any app to start a direct APK download with zero ads or redirect pages. Once finished, open the file to install it.",
-      faq2q: "What happens after downloading on first install?",
-      faq2a: "The first time only, Android will ask you to allow <strong>Install from this source</strong> for your browser. Enable it once, tap <strong>Install</strong>, and the app opens right away.",
-      faq3q: "Do I need an account to use these apps?",
-      faq3a: "<strong>Quran Karim, Zhakkir, Al-Qaida Al-Madaniyah, Masareefak, Role Model Habits, and Space Drone VR</strong> work immediately with no account and no internet. Stores like <strong>Foon Store</strong> let you create a free account to keep your orders and wallet balance.",
-      faq4q: "How is my data stored, and how do I update or uninstall?",
-      faq4a: "Offline apps store all data strictly on your own device and never send it anywhere. Whenever a newer release is published, simply download it here to update, and you can uninstall anytime like any regular Android app.",
-      contactKicker: "Direct Contact",
-      contactHeading: "Ready to Build Your Next Project?",
-      contactBio: "Whether you need a native Android app, an online store, or a fast custom website — message me directly and I'll reply promptly.",
-      labelWhatsapp: "Direct WhatsApp",
-      labelTelegram: "Telegram",
-      labelEmail: "Email",
-      labelGithub: "GitHub Profile",
-      copyBtn: "Copy",
-      footWhatsapp: "WhatsApp",
-      footTelegram: "Telegram",
-      footEmail: "Email",
+      searchPlaceholder: "Search apps, extensions, or repos...",
       filterTitles: {
-        all: "All Apps & Projects",
-        apk: "Ready Android Apps (APK)",
-        web: "Live Websites & Platforms",
-        islamic: "Islamic & Educational Apps",
-        vr: "Drone Games & VR",
+        all: "All Apps & Open-Source Projects",
+        apk: "Android Apps (APK)",
+        extensions: "Open-Source Browser Extensions",
+        web: "Web Projects & 3D Experiments",
+        islamic: "Islamic & Learning Apps",
+        opensource: "Open-Source Repositories (GitHub)",
       },
       btnDownload: "Get",
       btnDownloadApk: "Download APK",
       btnOpen: "Open",
       btnWebsite: "Site",
-      btnOpenWebsite: "Open Website",
+      btnOpenWebsite: "Open Link",
       btnGithub: "View on GitHub",
       btnShare: "Share",
-      btnDetails: "Screenshots & Details",
+      btnDetails: "View Details",
       tagOpenSource: "Open Source",
       sizeWeb: "Web",
       specSize: "Size",
       specVersion: "Version",
       specPlatform: "Platform",
-      previewTitle: "In-App Preview",
+      previewTitle: "Project Preview",
       aboutTitle: "About",
-      installTitle: "How to Download & Run",
+      installTitle: "How to Try It",
       privacyTitle: "Account & Privacy",
       copiedToast: "Copied to clipboard",
       loadError: "Unable to load projects right now.",
     },
   };
-
-  // Determine initial language from static page lang (no forced redirect!)
-  const pageLang = window.__SITE_LANG__ || root.lang || "ar";
-  const rootPrefix = window.__ROOT_PREFIX__ || "";
-  let currentLang = pageLang === "en" ? "en" : "ar";
 
   let projects = [];
   let activeFilter = "all";
@@ -252,8 +108,16 @@
   let openSheetId = null;
   let toastTimer = null;
 
-  function t(key) {
-    return I18N[currentLang][key] ?? I18N.ar[key] ?? "";
+  const t = (key) => I18N[currentLang][key] ?? I18N.ar[key] ?? "";
+
+  function asset(rel) {
+    if (!rel) return "";
+    if (/^(https?:|data:|\/)/.test(rel)) return rel;
+    return `${rootPrefix}${rel}`;
+  }
+
+  function iconWebp(iconPath) {
+    return iconPath && iconPath.endsWith(".png") ? iconPath.replace(/\.png$/, ".webp") : iconPath;
   }
 
   function loc(p) {
@@ -273,24 +137,14 @@
     return p;
   }
 
-  function applyLanguage() {
-    // Keep static HTML lang/dir intact for SEO; only sync dynamic UI hints.
-    if (searchInput) searchInput.placeholder = t("searchPlaceholder");
-    if (projects.length) {
-      initShowcase();
-      render();
-      if (sheet.open && openSheetId) openSheet(openSheetId, true);
-    }
-  }
-
   // Theme Toggle
   function syncThemeIcons() {
     const manual = root.getAttribute("data-theme");
     const isDark = manual
       ? manual === "dark"
       : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    sunIcon.hidden = !isDark;
-    moonIcon.hidden = isDark;
+    if (sunIcon) sunIcon.hidden = !isDark;
+    if (moonIcon) moonIcon.hidden = isDark;
   }
   const urlTheme = new URLSearchParams(window.location.search).get("theme");
   const savedTheme =
@@ -301,19 +155,21 @@
     root.setAttribute("data-theme", savedTheme);
   }
   syncThemeIcons();
-  themeToggle.addEventListener("click", () => {
-    const manual = root.getAttribute("data-theme");
-    const isDark = manual
-      ? manual === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const next = isDark ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("aldharhani-theme", next);
-    syncThemeIcons();
-  });
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const manual = root.getAttribute("data-theme");
+      const isDark = manual
+        ? manual === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("aldharhani-theme", next);
+      syncThemeIcons();
+    });
+  }
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeIcons);
 
-  // Scroll Progress Fallback (for browsers without CSS animation-timeline: scroll())
+  // Scroll Progress Fallback
   if (scrollBar && !prefersReducedMotion && !(window.CSS?.supports?.("(animation-timeline: scroll()) and (animation-range: 0% 100%)"))) {
     const updateScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -324,7 +180,7 @@
     updateScroll();
   }
 
-  // Interactive Pointer Spotlight, Glasses Glint & 3D Depth Parallax on Hero
+  // Hero Parallax & Glasses Optical Glint
   if (hero && !prefersReducedMotion) {
     hero.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
@@ -355,18 +211,14 @@
     hero.addEventListener("pointerleave", () => {
       hero.style.setProperty("--gx", "50%");
       parallaxItems.forEach((el) => {
-        if (el.classList.contains("stage-word-layer")) {
-          el.style.transform = "translateY(-50%)";
-        } else if (el.classList.contains("silhouette-halo")) {
-          el.style.transform = "translateX(-50%)";
-        } else {
-          el.style.transform = "translate3d(0, 0, 0)";
-        }
+        if (el.classList.contains("stage-word-layer")) el.style.transform = "translateY(-50%)";
+        else if (el.classList.contains("silhouette-halo")) el.style.transform = "translateX(-50%)";
+        else el.style.transform = "translate3d(0, 0, 0)";
       });
     });
   }
 
-  // Interactive 3D Tilt on Showcase Device Frame
+  // Interactive 3D Tilt on Showcase Frame
   if (showcaseStage && deviceFrame && !prefersReducedMotion) {
     showcaseStage.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
@@ -380,8 +232,7 @@
     });
   }
 
-  // Click Showcase Device Frame -> Open Fullscreen Lightbox
-  if (deviceFrame) {
+  if (deviceFrame && lightbox && lightboxImg) {
     deviceFrame.addEventListener("click", () => {
       if (!scScreen?.src) return;
       lightboxImg.src = scScreen.src;
@@ -390,7 +241,6 @@
     });
   }
 
-  // Tactile Cursor-Tracking Glow on Interactive Surfaces & Cards
   if (!prefersReducedMotion) {
     document.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
@@ -402,7 +252,7 @@
     });
   }
 
-  // Scroll Reveal + Animated Counters
+  // Scroll Reveal & Counters
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const io = new IntersectionObserver((entries) => {
@@ -426,13 +276,12 @@
         const el = entry.target;
         const target = Number(el.dataset.target || 0);
         const suffix = el.dataset.suffix || "";
-        const duration = 900;
+        const duration = 800;
         const start = performance.now();
         function tick(now) {
           const p = Math.min(1, (now - start) / duration);
           const eased = 1 - Math.pow(1 - p, 3);
-          const val = Math.round(target * eased);
-          el.textContent = val.toLocaleString("en-US") + suffix;
+          el.textContent = Math.round(target * eased).toLocaleString("en-US") + suffix;
           if (p < 1) requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
@@ -443,29 +292,21 @@
   }
 
   function showToast(msg) {
+    if (!toast) return;
     toast.textContent = msg;
     toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
   }
 
-  function esc(str = "") {
-    return String(str).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    }[c]));
-  }
+  const esc = (str = "") =>
+    String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  function asset(rel) {
-    if (!rel) return "";
-    if (/^(https?:|data:|\/)/.test(rel)) return rel;
-    return `${rootPrefix}${rel}`;
-  }
-
-  // Interactive Live Phone Showcase
+  // Interactive Showcase (Strictly non-commercial projects)
   const SHOWCASE_IDS = [
     { id: "masareefak-ai", shot: "screenshots/masareefak-mob.webp", mode: "phone" },
     { id: "yawmiyat-alqudwat", shot: "screenshots/yawmiyat-mob.webp", mode: "phone" },
-    { id: "foon-store", shot: "screenshots/foon-store-web.webp", mode: "landscape" },
+    { id: "noirflow", shot: "images/noirflow.webp", mode: "landscape" },
     { id: "raheeb-tv", shot: "screenshots/raheeb-tv-web.webp", mode: "landscape" },
     { id: "fdf-yemen", shot: "screenshots/fdf-yemen-web.webp", mode: "landscape" },
     { id: "space-drone-mobile", shot: "screenshots/space-drone-mob.webp", mode: "landscape" },
@@ -473,6 +314,7 @@
   ];
 
   function selectShowcase(id, instant = false) {
+    if (!showcaseTabs || !scIcon || !scTitle || !scTagline || !scDesc || !scActions || !scScreen || !deviceFrame) return;
     const cfg = SHOWCASE_IDS.find((x) => x.id === id) || SHOWCASE_IDS[0];
     const raw = projects.find((x) => x.id === cfg.id);
     if (!raw) return;
@@ -485,7 +327,7 @@
       btn.setAttribute("aria-selected", String(active));
     });
 
-    scIcon.src = asset(p.icon);
+    scIcon.src = asset(iconWebp(p.icon));
     scIcon.alt = p.name;
     scTitle.textContent = p.name;
     scTagline.textContent = p.tagline;
@@ -519,6 +361,7 @@
   }
 
   function initShowcase() {
+    if (!showcaseTabs) return;
     showcaseTabs.innerHTML = SHOWCASE_IDS.map((cfg) => {
       const raw = projects.find((x) => x.id === cfg.id);
       if (!raw) return "";
@@ -526,7 +369,7 @@
       const isActive = cfg.id === activeShowcaseId;
       return `
         <button type="button" class="sc-tab ${isActive ? "is-active" : ""}" role="tab" aria-selected="${isActive}" data-sc="${esc(p.id)}">
-          <img src="${esc(asset(p.icon))}" alt="" width="22" height="22" />
+          <img src="${esc(asset(iconWebp(p.icon)))}" alt="" width="22" height="22" />
           <span>${esc(p.shortName || p.name)}</span>
         </button>
       `;
@@ -534,19 +377,14 @@
     selectShowcase(activeShowcaseId, true);
   }
 
-  function isVrProject(p) {
-    return ["space-drone-mobile", "aero-strike-vr"].includes(p.id);
-  }
-
-  function isIslamicProject(p) {
-    return ["quran-karim", "zhakkir", "alqaida-almadaniyah", "yawmiyat-alqudwat"].includes(p.id);
-  }
+  const isIslamic = (p) => ["quran-karim", "zhakkir", "alqaida-almadaniyah", "yawmiyat-alqudwat", "haram-3d"].includes(p.id);
 
   function matchesFilter(p) {
     if (activeFilter === "apk" && !p.androidUrl) return false;
-    if (activeFilter === "web" && !p.liveUrl) return false;
-    if (activeFilter === "vr" && !isVrProject(p)) return false;
-    if (activeFilter === "islamic" && !isIslamicProject(p)) return false;
+    if (activeFilter === "extensions" && p.category !== "extensions") return false;
+    if (activeFilter === "web" && !(p.liveUrl || p.category === "web")) return false;
+    if (activeFilter === "islamic" && !isIslamic(p)) return false;
+    if (activeFilter === "opensource" && p.repoVisibility !== "public") return false;
 
     if (searchQuery) {
       const en = p.en || {};
@@ -563,7 +401,8 @@
     const p = loc(raw);
     const hasApk = Boolean(p.androidUrl);
     const hasWeb = Boolean(p.liveUrl);
-    const sizeText = p.apkSize ? p.apkSize : (hasWeb ? t("sizeWeb") : "");
+    const hasGh = p.repoVisibility === "public" && Boolean(p.githubUrl);
+    const sizeText = p.apkSize ? p.apkSize : (hasWeb ? t("sizeWeb") : (hasGh ? "GitHub" : ""));
 
     let actionHtml = "";
     if (hasApk && hasWeb) {
@@ -584,12 +423,14 @@
       actionHtml = `<a class="btn-get" href="${esc(p.androidUrl)}" download data-stop>${esc(t("btnDownload"))}</a>`;
     } else if (hasWeb) {
       actionHtml = `<a class="btn-get" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>${esc(t("btnOpen"))}</a>`;
+    } else if (hasGh) {
+      actionHtml = `<a class="btn-get btn-get-ghost" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer" data-stop>GitHub</a>`;
     }
 
     const detailUrl = `${rootPrefix}apps/${esc(p.id)}/`;
-    const iconWebp = p.icon.endsWith(".png") ? p.icon.replace(/\.png$/, ".webp") : "";
-    const iconEl = iconWebp
-      ? `<picture><source srcset="${esc(asset(iconWebp))}" type="image/webp" /><img class="app-icon" src="${esc(asset(p.icon))}" alt="${esc(p.name)}" loading="lazy" width="62" height="62" /></picture>`
+    const iw = p.icon.endsWith(".png") ? p.icon.replace(/\.png$/, ".webp") : "";
+    const iconEl = iw
+      ? `<picture><source srcset="${esc(asset(iw))}" type="image/webp" /><img class="app-icon" src="${esc(asset(p.icon))}" alt="${esc(p.name)}" loading="lazy" width="62" height="62" /></picture>`
       : `<img class="app-icon" src="${esc(asset(p.icon))}" alt="${esc(p.name)}" loading="lazy" width="62" height="62" />`;
 
     return `
@@ -600,7 +441,7 @@
           <p class="app-sub">${esc(p.tagline)}</p>
           <div class="app-tags">
             <span class="tag">${esc((p.tags && p.tags[0]) || p.platform)}</span>
-            ${p.repoVisibility === "public" ? `<span class="tag">${esc(t("tagOpenSource"))}</span>` : ""}
+            ${hasGh ? `<span class="tag">${esc(t("tagOpenSource"))}</span>` : ""}
           </div>
         </div>
         <div class="app-actions">
@@ -612,15 +453,16 @@
   }
 
   function renderPlatforms() {
+    if (!platformsSection || !platformsList) return;
     const show = activeFilter === "all" && !searchQuery;
     platformsSection.hidden = !show;
     if (!show) return;
-    const order = ["raheeb-tv", "foon-store", "fdf-yemen", "masareefak-ai", "rafiqak", "space-drone-mobile", "aero-strike-vr"];
-    const items = order.map((id) => projects.find((p) => p.id === id)).filter((p) => p && p.liveUrl);
+    const items = projects.filter((p) => p.liveUrl || p.category === "web" || p.category === "extensions");
     platformsList.innerHTML = items.map((p) => renderRow(p, true)).join("");
   }
 
   function render() {
+    if (!appsList || !listTitle || !emptyState) return;
     const filtered = projects.filter(matchesFilter);
     listTitle.textContent = I18N[currentLang].filterTitles[activeFilter] || I18N[currentLang].filterTitles.all;
     appsList.innerHTML = filtered.map((p) => renderRow(p, activeFilter === "web")).join("");
@@ -629,6 +471,7 @@
   }
 
   function openSheet(id, keepOpen = false) {
+    if (!sheet || !sheetBody) return;
     const raw = projects.find((x) => x.id === id);
     if (!raw) return;
     const p = loc(raw);
@@ -644,11 +487,14 @@
     if (p.githubUrl && p.repoVisibility === "public") {
       btns.push(`<a class="btn-get btn-get-ghost" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("btnGithub"))}</a>`);
     }
-    const shareUrl = `${window.location.origin}${window.location.pathname}${currentLang === "en" ? "?lang=en" : ""}#${p.id}`;
+    const shareUrl = `${window.location.origin}/apps/${p.id}/`;
     btns.push(`<button type="button" class="btn-get btn-get-ghost" data-copy="${esc(shareUrl)}">${esc(t("btnShare"))}</button>`);
 
-    const shots = (p.screenshots && p.screenshots.length) ? p.screenshots : [{ src: p.image, type: "landscape", alt: p.name }];
+    const shots = p.screenshots && p.screenshots.length ? p.screenshots : [];
     const secondaryTitle = currentLang === "ar" ? p.enName : raw.name;
+    const previewHtml = shots.length
+      ? `<div class="screenshots-block"><h3>${esc(t("previewTitle"))}</h3><div class="screenshots-strip">${shots.map((s) => `<button type="button" class="shot-frame ${s.type === "landscape" ? "is-landscape" : ""}" data-zoom="${esc(asset(s.src))}" data-zoom-alt="${esc(s.alt || p.name)}"><img src="${esc(asset(s.src))}" alt="${esc(s.alt || p.name)}" /></button>`).join("")}</div></div>`
+      : "";
 
     sheetBody.innerHTML = `
       <div class="sheet-head">
@@ -667,21 +513,12 @@
         <div class="spec-cell"><span>${esc(t("specPlatform"))}</span><strong>${esc(p.platform)}</strong></div>
       </div>
 
-      <div class="screenshots-block">
-        <h3>${esc(t("previewTitle"))}</h3>
-        <div class="screenshots-strip">
-          ${shots.map((s) => `
-            <button type="button" class="shot-frame ${s.type === "landscape" ? "is-landscape" : ""}" data-zoom="${esc(asset(s.src))}" data-zoom-alt="${esc(s.alt || p.name)}">
-              <img src="${esc(asset(s.src))}" alt="${esc(s.alt || p.name)}" />
-            </button>
-          `).join("")}
-        </div>
-      </div>
+      ${previewHtml}
 
       <div class="sheet-section">
         <h3>${esc(t("aboutTitle"))}</h3>
         <p>${esc(p.description)}</p>
-        ${(p.features && p.features.length) ? `<ul class="sheet-features">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+        ${p.features && p.features.length ? `<ul class="sheet-features">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       </div>
 
       <div class="sheet-info-grid">
@@ -693,7 +530,6 @@
     if (!keepOpen && !sheet.open) sheet.showModal();
   }
 
-  // Events
   pills.forEach((pill) => {
     pill.addEventListener("click", () => {
       activeFilter = pill.dataset.filter;
@@ -706,69 +542,59 @@
     });
   });
 
-  searchInput.addEventListener("input", () => {
-    searchQuery = searchInput.value.trim().toLowerCase();
-    render();
-  });
-
-  resetBtn.addEventListener("click", () => {
-    activeFilter = "all";
-    searchQuery = "";
-    searchInput.value = "";
-    pills.forEach((x) => {
-      const active = x.dataset.filter === "all";
-      x.classList.toggle("is-active", active);
-      x.setAttribute("aria-selected", String(active));
+  if (searchInput) {
+    searchInput.placeholder = t("searchPlaceholder");
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      render();
     });
-    render();
-  });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeFilter = "all";
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
+      pills.forEach((x) => {
+        const active = x.dataset.filter === "all";
+        x.classList.toggle("is-active", active);
+        x.setAttribute("aria-selected", String(active));
+      });
+      render();
+    });
+  }
 
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-stop]")) return;
-
-    const jumpBtn = e.target.closest("[data-jump]");
-    if (jumpBtn) {
-      document.querySelector(jumpBtn.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
 
     const scTab = e.target.closest("[data-sc]");
     if (scTab) {
       selectShowcase(scTab.dataset.sc);
       return;
     }
-
     const copyBtn = e.target.closest("[data-copy]");
     if (copyBtn) {
       navigator.clipboard?.writeText(copyBtn.dataset.copy).then(() => showToast(t("copiedToast")));
       return;
     }
-
     const zoomBtn = e.target.closest("[data-zoom]");
-    if (zoomBtn) {
+    if (zoomBtn && lightbox && lightboxImg) {
       lightboxImg.src = zoomBtn.dataset.zoom;
       lightboxImg.alt = zoomBtn.dataset.zoomAlt || "";
       lightbox.showModal();
       return;
     }
-
     const openEl = e.target.closest("[data-open]");
     if (openEl) openSheet(openEl.dataset.open);
   });
 
-  document.addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-open]")) {
-      e.preventDefault();
-      openSheet(e.target.dataset.open);
-    }
-  });
-
-  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
-  sheet.addEventListener("close", () => { openSheetId = null; });
-  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
-
-  // Apply initial language before fetch completes
-  applyLanguage();
+  if (sheet) {
+    sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+    sheet.addEventListener("close", () => { openSheetId = null; });
+  }
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+  }
 
   fetch(`${rootPrefix}projects.json`)
     .then((r) => {
@@ -780,12 +606,10 @@
       initShowcase();
       render();
       const hashId = window.location.hash.slice(1);
-      if (hashId && projects.some((p) => p.id === hashId)) {
-        openSheet(hashId);
-      }
+      if (hashId && projects.some((p) => p.id === hashId)) openSheet(hashId);
     })
     .catch((err) => {
       console.error(err);
-      appsList.innerHTML = `<p class="sec-note">${esc(t("loadError"))}</p>`;
+      if (appsList) appsList.innerHTML = `<p class="sec-note">${esc(t("loadError"))}</p>`;
     });
 })();
