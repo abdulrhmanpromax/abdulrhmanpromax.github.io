@@ -1054,5 +1054,63 @@
     "liveUrl": "https://abdulrhmanpromax.github.io/apps/book/",
     "githubUrl": "",
     "repoVisibility": "private"
+  },
+  {
+    "id": "aqyal",
+    "icon": "icons/aqyal.png",
+    "name": "أقيال — AQYAL",
+    "enName": "AQYAL — Yemeni Heritage Streetwear",
+    "shortName": "أقيال AQYAL",
+    "tagline": "علامة ستريت وير بإرث يمني — تيشيرت شعار الوعل بـ149 ر.س",
+    "category": "web",
+    "tags": [
+      "ستريت وير",
+      "علامة تجارية",
+      "متجر رقمي"
+    ],
+    "platform": "Web Store (Tamm)",
+    "version": "1.0",
+    "apkSize": "",
+    "apkFileName": "",
+    "needsAccount": "لا يحتاج حساباً — شراء مباشر من المتجر",
+    "description": "علامة ستريت وير بإرث يمني، تبني هويتها على الوعل اليمني وتبيع قطعاً محدودة عبر متجر رقمي على منصة تمّ. القطعة الأولى تيشيرت شبه أوفرسايز بطبعة الوعل على قماش أبيض بـ149 ريال سعودي، مع اختيار المقاس والدفع والشحن من داخل المتجر.",
+    "features": [
+      "هوية مبنية على الإرث اليمني: رأس وعل بتفاصيل حمراء",
+      "تيشيرت شبه أوفرسايز بطبعة الوعل على قماش أبيض — 149 ر.س",
+      "متجر رقمي على منصة تمّ مع اختيار المقاس والدفع والشحن",
+      "قطعة واحدة بهوية واضحة بدل الطبعات العامة المكررة"
+    ],
+    "installNote": "افتح المتجر، اختر المقاس، وأكمل الدفع مباشرة.",
+    "en": {
+      "name": "AQYAL — Yemeni Heritage Streetwear",
+      "shortName": "AQYAL",
+      "tagline": "Yemeni heritage streetwear — ibex-logo tee at 149 SAR",
+      "tags": [
+        "Streetwear",
+        "Brand",
+        "Digital Store"
+      ],
+      "needsAccount": "No account required — direct checkout",
+      "description": "A streetwear label rooted in Yemeni heritage, built around the ibex and selling limited pieces through a digital store on the Tamm platform. The first piece is a semi-oversize white tee with the ibex print at 149 SAR, with size selection, payment and shipping handled inside the store.",
+      "features": [
+        "Identity built on Yemeni heritage: an ibex head with red detailing",
+        "Semi-oversize white tee with the ibex print — 149 SAR",
+        "Digital store on Tamm with size selection, payment and shipping",
+        "One piece with a clear identity instead of generic prints"
+      ],
+      "installNote": "Open the store, pick your size, and check out directly."
+    },
+    "image": "images/aqyal.jpg",
+    "screenshots": [
+      {
+        "src": "images/aqyal.jpg",
+        "type": "landscape",
+        "alt": "AQYAL store page"
+      }
+    ],
+    "androidUrl": "",
+    "liveUrl": "https://aqyal.tamm.store",
+    "githubUrl": "",
+    "repoVisibility": "private"
   }
 ]
