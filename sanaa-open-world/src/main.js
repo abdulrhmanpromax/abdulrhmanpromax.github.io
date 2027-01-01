@@ -117,7 +117,13 @@ async function start() {
   fillEl.style.width = '68%';
   statusEl.textContent = 'جاري بناء 3,800 مبنى وشوارع صنعاء والشخصيات...';
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  if (!hasWebGL()) throw new GraphicsError('webgl-missing');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  } catch (err) {
+    throw new GraphicsError('webgl-context', err);
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
@@ -125,6 +131,13 @@ async function start() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   document.getElementById('canvas-container').appendChild(renderer.domElement);
+  renderer.domElement.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    showGraphicsError('context-lost');
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    hideGraphicsError();
+  });
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.3, 1850);
@@ -339,7 +352,11 @@ async function start() {
   document.getElementById('btn-audio').onclick = toggleAudio;
   document.getElementById('btn-menu').onclick = toggleMenu;
   document.getElementById('btn-resume').onclick = toggleMenu;
-  document.getElementById('attribution-text').textContent = worldData.meta.attribution;
+  const attributionEl = document.getElementById('attribution-text');
+  attributionEl.setAttribute('dir', 'auto');
+  attributionEl.innerHTML = String(worldData.meta.attribution || '')
+    .replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch])
+    .replace(/[A-Za-z][A-Za-z0-9 .,:;()\-_/@&+'"]*/g, (run) => `<bdi dir="ltr">${run}</bdi>`);
 
   document.querySelectorAll('[data-tp]').forEach((btn) => {
     btn.onclick = () => {
@@ -391,7 +408,8 @@ async function start() {
     const rect = joyPad.getBoundingClientRect();
     const dx = clientX - (rect.left + rect.width / 2);
     const dy = clientY - (rect.top + rect.height / 2);
-    const maxR = rect.width * 0.38;
+    const knobSize = joyKnob.offsetWidth || 46;
+    const maxR = Math.max(18, rect.width / 2 - knobSize / 2 - 4);
     const dist = Math.hypot(dx, dy);
     const clamped = Math.min(dist, maxR);
     const angle = Math.atan2(dy, dx);
@@ -418,6 +436,7 @@ async function start() {
 
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
+    camera.fov = camera.aspect < 1.1 ? 72 : 62;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
@@ -476,7 +495,8 @@ async function start() {
       promptEl.classList.add('hidden');
     } else {
       audio.updateEngine(false, 0);
-      const camDist = 5.0;
+      const narrow = window.innerWidth / Math.max(1, window.innerHeight) < 1.1;
+      const camDist = 5.0 * (narrow ? 1.45 : 1);
       const camX = activePos.x + Math.sin(cameraYaw) * Math.cos(cameraPitch) * camDist;
       const camZ = activePos.z + Math.cos(cameraYaw) * Math.cos(cameraPitch) * camDist;
       const camY = Math.max(world.getElevation(camX, camZ) + 1.0, activePos.y + 1.7 + Math.sin(cameraPitch) * camDist);
@@ -522,5 +542,80 @@ async function start() {
 
 start().catch((err) => {
   console.error(err);
-  document.getElementById('loading-status').textContent = 'حدث خطأ أثناء تحميل الخريطة — افتح اللعبة عبر سيرفر محلي.';
+  showGraphicsError(err && err.graphicsKind ? err.graphicsKind : 'load', err);
 });
+
+/* ---------- graphics failure state ---------- */
+class GraphicsError extends Error {
+  constructor(graphicsKind, cause) {
+    super(`graphics:${graphicsKind}`);
+    this.graphicsKind = graphicsKind;
+    this.cause = cause;
+  }
+}
+
+function hasWebGL() {
+  try {
+    const probe = document.createElement('canvas');
+    return Boolean(window.WebGLRenderingContext && (probe.getContext('webgl2') || probe.getContext('webgl')));
+  } catch {
+    return false;
+  }
+}
+
+const GRAPHICS_COPY = {
+  'webgl-missing': {
+    title: 'الرسوميات ثلاثية الأبعاد غير متاحة',
+    body: 'هذا المتصفح لا يستطيع تشغيل WebGL. حدّث المتصفح أو استخدم Chrome أو Safari حديثاً، وتأكد من تشغيل تسريع الرسوميات (Hardware Acceleration) ثم أعد المحاولة.',
+    retry: 'إعادة المحاولة',
+  },
+  'webgl-context': {
+    title: 'تعذّر تشغيل المشهد ثلاثي الأبعاد',
+    body: 'أُنشئت الصفحة لكن المتصفح رفض إنشاء سياق WebGL. جرّب إغلاق تبويبات أخرى لتوفير ذاكرة الرسوميات، وتأكد من تسريع الرسوميات، ثم أعد المحاولة.',
+    retry: 'إعادة المحاولة',
+  },
+  'context-lost': {
+    title: 'انقطع اتصال الرسوميات',
+    body: 'فقد المتصفح سياق WebGL أثناء اللعب (ضغط على الذاكرة غالباً). جارٍ محاولة الاستعادة تلقائياً…',
+    retry: 'إعادة تحميل اللعبة',
+  },
+  load: {
+    title: 'تعذّر تحميل بيانات صنعاء',
+    body: 'فشل تحميل ملف الخريطة. تحقّق من الاتصال بالإنترنت ثم أعد المحاولة.',
+    retry: 'إعادة المحاولة',
+  },
+};
+
+let graphicsErrorEl = null;
+let graphicsRestoreTimer = null;
+
+function showGraphicsError(kind, err) {
+  const copy = GRAPHICS_COPY[kind] || GRAPHICS_COPY.load;
+  document.getElementById('loading-screen')?.classList.add('hidden');
+  if (!graphicsErrorEl) {
+    graphicsErrorEl = document.createElement('div');
+    graphicsErrorEl.id = 'graphics-error';
+    graphicsErrorEl.setAttribute('role', 'alertdialog');
+    graphicsErrorEl.style.cssText = 'position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at center,#1c2331 0%,#080b12 100%);font-family:inherit;color:#f8fafc;text-align:center';
+    graphicsErrorEl.innerHTML = '<div style="width:min(92vw,420px);background:#141923;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.5)"><h2 id="gfx-title" style="color:#eab308;font-size:1.25rem;margin:0 0 10px"></h2><p id="gfx-body" style="font-size:.92rem;line-height:1.75;color:#cbd5e1;margin:0 0 16px"></p><button id="gfx-retry" type="button" style="padding:11px 22px;border:none;border-radius:12px;background:#eab308;color:#0f172a;font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer"></button><p id="gfx-detail" style="font-size:.7rem;color:#64748b;margin:14px 0 0;word-break:break-word"></p></div>';
+    document.body.appendChild(graphicsErrorEl);
+    graphicsErrorEl.querySelector('#gfx-retry').addEventListener('click', () => window.location.reload());
+  }
+  graphicsErrorEl.classList.remove('hidden');
+  graphicsErrorEl.querySelector('#gfx-title').textContent = copy.title;
+  graphicsErrorEl.querySelector('#gfx-body').textContent = copy.body;
+  graphicsErrorEl.querySelector('#gfx-retry').textContent = copy.retry;
+  graphicsErrorEl.querySelector('#gfx-detail').textContent = err && err.message ? err.message : '';
+  if (kind === 'context-lost') {
+    clearTimeout(graphicsRestoreTimer);
+    graphicsRestoreTimer = setTimeout(() => {
+      const detail = graphicsErrorEl?.querySelector('#gfx-detail');
+      if (detail) detail.textContent = 'لم تُستعد الجلسة تلقائياً. اضغط إعادة تحميل اللعبة للمتابعة.';
+    }, 8000);
+  }
+}
+
+function hideGraphicsError() {
+  clearTimeout(graphicsRestoreTimer);
+  graphicsErrorEl?.classList.add('hidden');
+}

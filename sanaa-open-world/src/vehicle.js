@@ -20,6 +20,25 @@ function makeWheel(radius = 0.42, width = 0.28) {
 }
 
 /** Realistic Yemeni Vehicles: Shas Pickup, Sana'a Taxi, Dabab Minibus, and Motorcycle */
+let _softShadowTex = null;
+/** Soft radial contact shadow texture so vehicles never show a hard rectangle. */
+function softShadowMaterial() {
+  if (!_softShadowTex) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
+    g.addColorStop(0, 'rgba(0,0,0,0.55)');
+    g.addColorStop(0.5, 'rgba(0,0,0,0.34)');
+    g.addColorStop(0.82, 'rgba(0,0,0,0.12)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    _softShadowTex = new THREE.CanvasTexture(c);
+  }
+  return new THREE.MeshBasicMaterial({ map: _softShadowTex, transparent: true, depthWrite: false, opacity: 0.95 });
+}
+
 export class Vehicle {
   constructor(scene, world, type, x, z, yaw = 0) {
     this.world = world;
@@ -49,11 +68,11 @@ export class Vehicle {
 
     // Soft dark contact shadow under every vehicle
     const shadowPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(type === 'moto' ? 1.0 : 2.5, type === 'moto' ? 2.1 : 5.2),
-      new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.42, depthWrite: false })
+      new THREE.PlaneGeometry(type === 'moto' ? 1.9 : 4.2, type === 'moto' ? 3.0 : 7.0),
+      softShadowMaterial()
     );
     shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.position.y = 0.06;
+    shadowPlane.position.y = 0.07;
     this.group.add(shadowPlane);
 
     this.setPosition(x, z, yaw);
