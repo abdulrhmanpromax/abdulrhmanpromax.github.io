@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { SanaaWorld } from './world.js?v=42';
-import { Player } from './player.js?v=42';
-import { Vehicle } from './vehicle.js?v=42';
-import { TrafficSystem } from './traffic.js?v=42';
-import { PedestrianSystem } from './characters.js?v=42';
-import { Minimap } from './minimap.js?v=42';
-import { GameAudio } from './audio.js?v=42';
-import { AssetLoader } from './assets.js?v=42';
+import { SanaaWorld } from './world.js?v=61';
+import { Player } from './player.js?v=61';
+import { Vehicle } from './vehicle.js?v=61';
+import { TrafficSystem } from './traffic.js?v=61';
+import { PedestrianSystem } from './characters.js?v=61';
+import { Minimap } from './minimap.js?v=61';
+import { GameAudio } from './audio.js?v=61';
+import { AssetLoader } from './assets.js?v=61';
 
 const TIME_PRESETS = {
   morning: {
@@ -516,6 +516,7 @@ async function start() {
 
   function animate() {
     requestAnimationFrame(animate);
+    if (window.__sanaaPaused) { clock.getDelta(); return; }
     const dt = Math.min(0.05, clock.getDelta());
 
     player.update(dt, input, cameraYaw);
