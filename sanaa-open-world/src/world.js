@@ -5,7 +5,7 @@ import {
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=65';
+} from './textures.js?v=66';
 
 const ROAD_WIDTHS = {
   motorway: 15,
@@ -876,42 +876,45 @@ export class SanaaWorld {
    */
   _mergeStatic(group) {
     const buckets = new Map();
-    const victims = [];
     group.updateMatrixWorld(true);
     group.traverse((o) => {
       if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
-      if (!o.geometry || !o.geometry.attributes.position) return;
+      if (!o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
       const key = o.material.uuid;
-      if (!buckets.has(key)) buckets.set(key, { material: o.material, geos: [] });
-      const g = o.geometry.clone();
-      g.applyMatrix4(o.matrixWorld);
-      if (!g.attributes.uv) {
-        const count = g.attributes.position.count;
-        g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
-      }
-      if (!g.attributes.normal) g.computeVertexNormals();
-      if (g.index) g.toNonIndexed ? null : null;
-      buckets.get(key).geos.push(g);
-      victims.push(o);
+      if (!buckets.has(key)) buckets.set(key, { material: o.material, items: [] });
+      buckets.get(key).items.push(o);
     });
     if (!buckets.size) return;
-    for (const v of victims) {
-      if (v.parent) v.parent.remove(v);
-    }
     const inv = new THREE.Matrix4().copy(group.matrixWorld).invert();
-    for (const { material, geos } of buckets.values()) {
+
+    for (const { material, items } of buckets.values()) {
+      if (items.length < 2) continue;
+      const geos = [];
+      for (const mesh of items) {
+        const g = mesh.geometry.clone();
+        g.applyMatrix4(mesh.matrixWorld);
+        if (!g.attributes.uv) {
+          const count = g.attributes.position.count;
+          g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
+        }
+        if (!g.attributes.normal) g.computeVertexNormals();
+        geos.push(g.index ? g.toNonIndexed() : g);
+      }
       let merged = null;
       try {
-        merged = mergeGeometries(geos.map((g) => (g.index ? g.toNonIndexed() : g)), false);
+        merged = mergeGeometries(geos, false);
       } catch (e) {
         merged = null;
       }
-      if (!merged) continue;
+      if (!merged) continue;   // leave the originals in place rather than losing geometry
       merged.applyMatrix4(inv);
       const mesh = new THREE.Mesh(merged, material);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       group.add(mesh);
+      for (const original of items) {
+        if (original.parent) original.parent.remove(original);
+      }
     }
   }
 
