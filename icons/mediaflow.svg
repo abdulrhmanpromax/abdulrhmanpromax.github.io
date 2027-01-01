@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="mf-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="mf-shine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#mf-bg)"/>
+  <rect x="16" y="16" width="480" height="240" rx="112" fill="url(#mf-shine)"/>
+  <!-- Subtle flowing wave arcs -->
+  <path d="M96 348 C156 300, 212 396, 256 396 C300 396, 356 300, 416 348"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="26" stroke-linecap="round"/>
+  <!-- Stylized downward flow arrow -->
+  <path d="M256 112 L256 294" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round"/>
+  <path d="M168 214 L256 306 L344 214" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom bar -->
+  <rect x="148" y="362" width="216" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+</svg>

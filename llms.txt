@@ -1,35 +1,38 @@
 # عبدالرحمن الذرحاني | Abdulrahman Al-Dharhani
 
-> Official personal site and software directory for Abdulrahman Al-Dharhani (`abdulrhmanpromax`), an Android and web developer building fast offline-first mobile apps, responsive web platforms, and open-source software.
+> Non-commercial personal developer portfolio for Abdulrahman Al-Dharhani (`abdulrhmanpromax`), sharing Android apps, browser extensions, 3D web experiments, and open-source software.
 
 ## Identity
 - Arabic Name: عبدالرحمن الذرحاني
 - English Name: Abdulrahman Al-Dharhani
-- Username: abdulrhmanpromax
-- Official Website (Arabic): https://abdulrhmanpromax.github.io/
-- Official Website (English): https://abdulrhmanpromax.github.io/en/
+- Handle: abdulrhmanpromax
+- Site (Arabic): https://abdulrhmanpromax.github.io/
+- Site (English): https://abdulrhmanpromax.github.io/en/
 - About: https://abdulrhmanpromax.github.io/about/ | https://abdulrhmanpromax.github.io/en/about/
 - GitHub: https://github.com/abdulrhmanpromax
-- Telegram: https://t.me/TTT_TRR
 
-## Published Apps & Projects
-- [مصاريفك برو (Masarifak Pro)](https://abdulrhmanpromax.github.io/apps/masareefak-android/): إدارة المصاريف ورسائل البنوك السعودية بدون إنترنت
+## Projects & Open-Source Repositories (16)
+- [مصاريفك برو (Masarifak Pro)](https://abdulrhmanpromax.github.io/apps/masareefak-android/): تتبع المصاريف الشخصية ورسائل البنوك بدون إنترنت
 - [مصاريفك — النسخة الخفيفة (Masareefak Lite)](https://abdulrhmanpromax.github.io/apps/masareefak-ai/): تطبيق خفيف (177 KB) يعمل 100% بدون إنترنت
 - [القرآن الكريم (Quran Karim)](https://abdulrhmanpromax.github.io/apps/quran-karim/): قراءة متواصلة بدون إنترنت بخط مصحف المدينة النبوية
 - [ذكّر (Zhakkir)](https://abdulrhmanpromax.github.io/apps/zhakkir/): منبّه صوتي ونصي لأذكار الصباح والمساء والتذكير الدوري
 - [القاعدة المدنية (Al-Qaida Al-Madaniyah)](https://abdulrhmanpromax.github.io/apps/alqaida-almadaniyah/): تعليم القراءة العربية التفاعلي بالصوت وتظليل الكلمات
 - [يوميات القدوات (Yawmiyat Al-Qudwat)](https://abdulrhmanpromax.github.io/apps/yawmiyat-alqudwat/): عادات وروتين 105 شخصية مؤثرة مع متتبع يومي
-- [فون ستور (Foon Store)](https://abdulrhmanpromax.github.io/apps/foon-store/): متجر رقمي للاشتراكات والأكواد وبطاقات eSIM
 - [رهيب TV (Raheeb TV)](https://abdulrhmanpromax.github.io/apps/raheeb-tv/): منصة بث ومشاهدة تضم أكثر من 25 ألف عمل
-- [مؤسسة التنمية الأسرية الخيرية (Family Development Foundation)](https://abdulrhmanpromax.github.io/apps/fdf-yemen/): منصة خيرية موثوقة لكفالة الأيتام والمبادرات الإنسانية
+- [مؤسسة التنمية الأسرية (Family Development Foundation)](https://abdulrhmanpromax.github.io/apps/fdf-yemen/): واجهة ويب معلوماتية وتوثيق للمبادرات المجتمعية
 - [رفيقك المرح (Rafiqak)](https://abdulrhmanpromax.github.io/apps/rafiqak/): رفيق تفاعلي للأطفال مع ركن القرآن والقصص والألعاب
 - [درون الفضاء VR (Space Drone Mobile)](https://abdulrhmanpromax.github.io/apps/space-drone-mobile/): لعبة طيران ثلاثية الأبعاد للجوال بلمس ويد PS4 ونظارة VR
 - [محاكي AERO-STRIKE VR (AERO-STRIKE FPV VR)](https://abdulrhmanpromax.github.io/apps/aero-strike-vr/): محاكي درون فضائي للكمبيوتر باليد ويد PS4 ونظارة VR 360°
+- [NoirFlow — الوضع الليلي الذكي (NoirFlow)](https://abdulrhmanpromax.github.io/apps/noirflow/): إضافة متصفح مفتوحة المصدر للوضع الليلي التكيفي بدون وميض
+- [ClipFlow — مدير الحافظة الذكي (ClipFlow)](https://abdulrhmanpromax.github.io/apps/clipflow/): مدير حافظة ومقتطفات محلي 100% مع بحث عربي ودرع خصوصية
+- [MediaFlow — أداة حفظ الوسائط (MediaFlow)](https://abdulrhmanpromax.github.io/apps/mediaflow/): إضافة مجانية بدون تتبع لعدة متصفحات من مستودع واحد
+- [المسجد النبوي 3D (Al-Masjid an-Nabawi 3D)](https://abdulrhmanpromax.github.io/apps/haram-3d/): تجربة تجوّل ثلاثية الأبعاد للمسجد النبوي في المتصفح بصوت مكاني
+- [صنعاء — عالم مفتوح 3D (Sanaa Open World)](https://abdulrhmanpromax.github.io/apps/sanaa-open-world/): لعبة قيادة عالم مفتوح على خريطة حقيقية لمدينة صنعاء في المتصفح
 
 ## Directory Pages
-- [All Apps](https://abdulrhmanpromax.github.io/apps/)
-- [Live Websites & Platforms](https://abdulrhmanpromax.github.io/websites/)
-- [Projects & Open Source](https://abdulrhmanpromax.github.io/projects/)
-- [Guides](https://abdulrhmanpromax.github.io/blog/)
-- [Contact](https://abdulrhmanpromax.github.io/contact/)
+- [App Library](https://abdulrhmanpromax.github.io/apps/)
+- [Web, 3D & Extensions](https://abdulrhmanpromax.github.io/websites/)
+- [All Projects](https://abdulrhmanpromax.github.io/projects/)
+- [Technical Notes](https://abdulrhmanpromax.github.io/blog/)
+- [Feedback & Suggestions](https://abdulrhmanpromax.github.io/contact/)
 - [Privacy Policy](https://abdulrhmanpromax.github.io/privacy/)
