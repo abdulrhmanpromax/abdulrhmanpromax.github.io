@@ -127,8 +127,8 @@ export class SanaaWorld {
 
   /** Real Sana'a skyline (free-licensed photograph) wrapped around the horizon. */
   buildSkylineBackdrop() {
-    const radius = Math.max(this.width, this.height) * 0.78;
-    const height = 340;
+    const radius = Math.max(this.width, this.height) * 0.80;
+    const height = 150;
     const geo = new THREE.CylinderGeometry(radius, radius, height, 72, 1, true);
     const tex = this.skylineTexture.clone();
     tex.wrapS = THREE.RepeatWrapping;
@@ -138,14 +138,13 @@ export class SanaaWorld {
     const mat = new THREE.MeshBasicMaterial({
       map: tex,
       side: THREE.BackSide,
-      transparent: true,
-      opacity: 0.98,
+      transparent: false,
       depthWrite: false,
-      fog: false,
-      toneMapped: false,
+      fog: true,
+      toneMapped: true,
     });
     const ring = new THREE.Mesh(geo, mat);
-    ring.position.y = height * 0.42;
+    ring.position.y = height * 0.34;
     ring.renderOrder = -1;
     this.scene.add(ring);
     this.skylineRing = ring;
