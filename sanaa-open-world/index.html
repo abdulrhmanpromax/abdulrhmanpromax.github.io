@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>صنعاء عالم مفتوح — جولة آية إلى جولة النصر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen">
+    <div class="loader-card">
+      <h1>صنعاء — عالم مفتوح</h1>
+      <p id="loading-status">جاري تحميل خريطة جولة آية وجولة النصر...</p>
+      <div class="progress-bar"><div id="loading-fill"></div></div>
+      <span class="loader-meta">OpenStreetMap · Copernicus/SRTM DEM · WebGL 2</span>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <!-- Top Right: Minimap (visual left in RTL or top-right) -->
+    <div class="hud-top-left">
+      <div class="minimap-wrap">
+        <canvas id="minimap" width="164" height="164"></canvas>
+        <div class="minimap-north">ش</div>
+      </div>
+      <div class="area-pill" id="area-label">جولة آية</div>
+      <div class="speed-card hidden" id="speed-card">
+        <span class="speed-val" id="speed-val">0</span>
+        <span class="speed-unit">كم/س</span>
+        <span class="vehicle-tag" id="vehicle-tag">شاص</span>
+      </div>
+    </div>
+
+    <!-- Top Center: Mission & Waypoint -->
+    <div class="hud-top-center">
+      <div class="mission-card" id="mission-card">
+        <div class="mission-label" id="mission-title">مهمة التوصيل</div>
+        <div class="mission-target">
+          <span id="mission-dest">توجه إلى جولة النصر</span>
+          <span class="mission-dist" id="mission-dist">0 م</span>
+        </div>
+      </div>
+      <div class="toast hidden" id="toast"></div>
+    </div>
+
+    <!-- Top Right Controls -->
+    <div class="hud-top-right">
+      <button class="icon-btn" id="btn-time" title="تغيير الوقت (T)">☀️</button>
+      <button class="icon-btn" id="btn-cam" title="تغيير الكاميرا (C)">🎥</button>
+      <button class="icon-btn" id="btn-audio" title="الصوت (M)">🔊</button>
+      <button class="icon-btn" id="btn-menu" title="القائمة والانتقال السريع (P)">☰</button>
+    </div>
+
+    <!-- Action Prompt (Enter/Exit Vehicle) -->
+    <div class="action-prompt hidden" id="action-prompt">
+      <kbd>E</kbd> <span id="action-text">اركب المركبة</span>
+    </div>
+
+    <!-- Bottom Controls Bar (Desktop) -->
+    <div class="controls-bar" id="controls-bar">
+      <span><kbd>WASD</kbd> حركة / قيادة</span>
+      <span><kbd>Shift</kbd> جري / تيربو</span>
+      <span><kbd>E</kbd> ركوب / نزول</span>
+      <span><kbd>C</kbd> الكاميرا</span>
+      <span><kbd>T</kbd> الوقت</span>
+      <span><kbd>H</kbd> بوري</span>
+    </div>
+
+    <!-- Touch Controls (Mobile only) -->
+    <div class="touch-controls" id="touch-controls">
+      <div class="touch-pad" id="touch-joystick">
+        <div class="touch-knob" id="touch-knob"></div>
+      </div>
+      <div class="touch-actions">
+        <button class="touch-btn primary" id="touch-interact">E ركوب</button>
+        <button class="touch-btn" id="touch-sprint">جري</button>
+        <button class="touch-btn" id="touch-horn">بوري</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause / Fast Travel Modal -->
+  <div id="menu-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>صنعاء — عالم مفتوح</h2>
+      <p class="modal-sub">المساحة الحقيقية: 1.77 كم × 2.34 كم · 3,800 مبنى حقيقي · 455 طريق</p>
+      <div class="menu-section">
+        <label>انتقال سريع</label>
+        <div class="menu-grid">
+          <button class="menu-btn" data-tp="0">جولة النصر</button>
+          <button class="menu-btn" data-tp="1">جولة آية</button>
+          <button class="menu-btn" data-tp="2">شارع النصر (الغرب)</button>
+        </div>
+      </div>
+      <div class="menu-section">
+        <label>الوقت والإضاءة</label>
+        <div class="menu-grid">
+          <button class="menu-btn" data-time="morning">صباح</button>
+          <button class="menu-btn" data-time="golden">عصر ذهبي</button>
+          <button class="menu-btn" data-time="sunset">غروب</button>
+          <button class="menu-btn" data-time="night">ليل</button>
+        </div>
+      </div>
+      <div class="menu-section">
+        <label>استدعاء مركبة يمنية أمامك</label>
+        <div class="menu-grid">
+          <button class="menu-btn" data-spawn="pickup">شاص يمني</button>
+          <button class="menu-btn" data-spawn="taxi">تاكسي صنعاء</button>
+          <button class="menu-btn" data-spawn="dabab">دباب يمني</button>
+          <button class="menu-btn" data-spawn="moto">موتور</button>
+        </div>
+      </div>
+      <div class="menu-section">
+        <label>الزي اليمني للشخصية</label>
+        <div class="menu-grid">
+          <button class="menu-btn" data-outfit="thobe_coat">ثوب + كوت + جنبية</button>
+          <button class="menu-btn" data-outfit="maawis">معوز + عصابة</button>
+        </div>
+      </div>
+      <p class="attribution" id="attribution-text"></p>
+      <button class="menu-close" id="btn-resume">متابعة اللعب</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
