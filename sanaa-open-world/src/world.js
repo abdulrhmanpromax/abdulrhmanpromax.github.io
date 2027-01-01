@@ -5,7 +5,7 @@ import {
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=67';
+} from './textures.js?v=68';
 
 const ROAD_WIDTHS = {
   motorway: 15,
@@ -1108,8 +1108,8 @@ export class SanaaWorld {
         treePositions.length
       );
       const crownInst = new THREE.InstancedMesh(
-        new THREE.IcosahedronGeometry(2.1, 1),
-        new THREE.MeshStandardMaterial({ color: '#2f5e2c', roughness: 0.9 }),
+        new THREE.IcosahedronGeometry(1.9, 1),
+        new THREE.MeshStandardMaterial({ color: '#3f5f33', roughness: 0.95 }),
         treePositions.length
       );
       crownInst.castShadow = true;

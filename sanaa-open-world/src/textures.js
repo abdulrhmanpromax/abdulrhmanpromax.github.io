@@ -43,12 +43,10 @@ export function createAsphaltTexture(hasDoubleLine = true) {
   ctx.fillRect(460, 0, 52, 512);
 
   if (hasDoubleLine) {
-    // Yellow-and-black Yemeni painted curb edges
-    for (let y = 0; y < 512; y += 32) {
-      ctx.fillStyle = (y / 32) % 2 === 0 ? '#eab308' : '#18181b';
-      ctx.fillRect(0, y, 10, 32);
-      ctx.fillRect(502, y, 10, 32);
-    }
+    // subtle worn edge line (the raised pavements carry the real kerb)
+    ctx.fillStyle = 'rgba(226,232,240,0.20)';
+    ctx.fillRect(0, 0, 4, 512);
+    ctx.fillRect(508, 0, 4, 512);
     // Double yellow center line
     ctx.fillStyle = 'rgba(234, 179, 8, 0.85)';
     ctx.fillRect(247, 0, 6, 512);

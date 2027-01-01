@@ -61,8 +61,8 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
   const skinMat = mat(SKIN[seed % SKIN.length], { roughness: 0.72 });
   const hairMat = mat('#171310', { roughness: 0.92 });
-  const clothMat = mat(CLOTH[seed % CLOTH.length], { roughness: 0.88 });
-  const coatMat = mat(COAT[seed % COAT.length], { roughness: 0.8 });
+  const clothMat = mat(CLOTH[seed % CLOTH.length], { roughness: 0.72, emissive: '#141414', emissiveIntensity: 0.35 });
+  const coatMat = mat(COAT[seed % COAT.length], { roughness: 0.62, emissive: '#0d0d0d', emissiveIntensity: 0.4 });
   const abayaMat = mat('#101216', { roughness: 0.9 });
   const turbanMat = mat(TURBAN[seed % TURBAN.length], { roughness: 0.86 });
   const leatherMat = mat('#4b3521', { roughness: 0.75 });
@@ -165,7 +165,7 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
   if (isCoat) {
     // white thobe strip visible between the open coat, and coat lapels
-    const inner = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.52, 0.03), clothMat);
+    const inner = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.5, 0.03), mat('#ffffff', { roughness: 0.6, emissive: '#2a2a2a', emissiveIntensity: 0.5 }));
     inner.position.set(0, 0.14, 0.15);
     chest.add(inner);
     for (const s of [-1, 1]) {
@@ -296,10 +296,10 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
   // ---------------- garments ----------------
   // thobe / maawis / abaya skirt hangs from the hips, so it swings with the pelvis
-  const skirtHeight = isAbaya ? 1.06 : 0.82;
+  const skirtHeight = isAbaya ? 1.0 : 0.58;
   const skirtGeo = new THREE.CylinderGeometry(
-    isAbaya ? 0.2 : 0.17,
-    isAbaya ? 0.3 : 0.24,
+    isAbaya ? 0.2 : 0.175,
+    isAbaya ? 0.29 : 0.205,
     skirtHeight,
     14,
     1,
