@@ -4,7 +4,7 @@ import {
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=63';
+} from './textures.js?v=64';
 
 const ROAD_WIDTHS = {
   motorway: 15,
@@ -873,7 +873,8 @@ export class SanaaWorld {
 
   /** Renders all 3,800 REAL Microsoft Global ML Buildings with Sana'ani facades + rooftop water tanks! */
   buildRealMicrosoftBuildings() {
-    this.facadeMats = createYemeniFacadeMaterials();
+    // three palettes only: one coherent Sana'ani identity across every block
+    this.facadeMats = createYemeniFacadeMaterials().slice(0, 3);
     const roofMat = new THREE.MeshStandardMaterial({ color: '#9c8a74', roughness: 0.95 });
     const tankMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.4, metalness: 0.2 });
 

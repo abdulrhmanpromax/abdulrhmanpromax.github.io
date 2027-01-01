@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { SanaaWorld } from './world.js?v=63';
-import { Player } from './player.js?v=63';
-import { Vehicle } from './vehicle.js?v=63';
-import { TrafficSystem } from './traffic.js?v=63';
-import { PedestrianSystem } from './characters.js?v=63';
-import { Minimap } from './minimap.js?v=63';
-import { GameAudio } from './audio.js?v=63';
-import { AssetLoader } from './assets.js?v=63';
+import { SanaaWorld } from './world.js?v=64';
+import { Player } from './player.js?v=64';
+import { Vehicle } from './vehicle.js?v=64';
+import { TrafficSystem } from './traffic.js?v=64';
+import { PedestrianSystem } from './characters.js?v=64';
+import { Minimap } from './minimap.js?v=64';
+import { GameAudio } from './audio.js?v=64';
+import { AssetLoader } from './assets.js?v=64';
 
 const TIME_PRESETS = {
   morning: {
