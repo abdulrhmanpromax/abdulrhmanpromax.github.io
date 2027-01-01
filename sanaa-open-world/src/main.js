@@ -66,6 +66,9 @@ function createSkyDome(scene) {
     uniforms: {
       uTopColor: { value: new THREE.Color('#2a75c7') },
       uHorizonColor: { value: new THREE.Color('#b8d8f5') },
+      uSunDir: { value: new THREE.Vector3(0.6, 0.6, 0.3) },
+      uSunColor: { value: new THREE.Color('#fff6e0') },
+      uHaze: { value: 0.55 },
     },
     vertexShader: `
       varying vec3 vPos;
@@ -77,11 +80,22 @@ function createSkyDome(scene) {
     fragmentShader: `
       uniform vec3 uTopColor;
       uniform vec3 uHorizonColor;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform float uHaze;
       varying vec3 vPos;
       void main() {
-        float h = normalize(vPos).y;
-        float t = pow(clamp(h, 0.0, 1.0), 0.55);
+        vec3 dir = normalize(vPos);
+        float h = clamp(dir.y, -0.1, 1.0);
+        float t = pow(clamp(h, 0.0, 1.0), 0.5);
         vec3 col = mix(uHorizonColor, uTopColor, t);
+        // dusty Sana'a haze sitting on the horizon
+        float haze = pow(1.0 - clamp(h * 2.2, 0.0, 1.0), 2.2) * uHaze;
+        col = mix(col, uHorizonColor * 1.06, haze);
+        // sun disc + broad glow
+        float sd = max(dot(dir, normalize(uSunDir)), 0.0);
+        col += uSunColor * pow(sd, 900.0) * 2.4;
+        col += uSunColor * pow(sd, 24.0) * 0.28;
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -115,7 +129,7 @@ async function start() {
   const worldData = await resp.json();
 
   fillEl.style.width = '68%';
-  statusEl.textContent = 'جاري بناء 3,800 مبنى وشوارع صنعاء والشخصيات...';
+  statusEl.textContent = 'جاري بناء مباني صنعاء وشوارعها وأهلها...';
 
   if (!hasWebGL()) throw new GraphicsError('webgl-missing');
   let renderer;
@@ -124,12 +138,14 @@ async function start() {
   } catch (err) {
     throw new GraphicsError('webgl-context', err);
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.6 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.02;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   document.getElementById('canvas-container').appendChild(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
@@ -143,28 +159,31 @@ async function start() {
   const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.3, 1850);
   const sky = createSkyDome(scene);
 
-  const hemiLight = new THREE.HemisphereLight('#e0f2fe', '#7c654d', 0.9);
+  const hemiLight = new THREE.HemisphereLight('#dbeafe', '#6b5844', 0.75);
   scene.add(hemiLight);
 
   const sunLight = new THREE.DirectionalLight('#fff8ea', 2.4);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(1024, 1024);
-  sunLight.shadow.camera.near = 10;
-  sunLight.shadow.camera.far = 750;
-  const d = 115;
+  sunLight.shadow.mapSize.set(isMobile ? 1536 : 2048, isMobile ? 1536 : 2048);
+  sunLight.shadow.camera.near = 1;
+  sunLight.shadow.camera.far = 420;
+  const d = 62;   // tight shadow frustum that follows the player: crisp, grounded shadows
   sunLight.shadow.camera.left = -d;
   sunLight.shadow.camera.right = d;
   sunLight.shadow.camera.top = d;
   sunLight.shadow.camera.bottom = -d;
-  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.bias = -0.00035;
+  sunLight.shadow.normalBias = 0.03;
   scene.add(sunLight);
   scene.add(sunLight.target);
 
   // Build World + 3,800 Real Buildings
   const world = new SanaaWorld(scene, worldData);
 
-  const aya = worldData.anchors[1] || worldData.anchors[0];
-  const nasr = worldData.anchors[0];
+  const findAnchor = (name) => worldData.anchors.find((a) => a.name === name) || worldData.anchors[0];
+  const aya = findAnchor('جولة آية');
+  const nasr = findAnchor('جولة النصر');
+  const sawan = findAnchor('حي سعوان');
 
   const player = new Player(scene, world, aya.x - 16, aya.z + 18);
 
@@ -189,11 +208,18 @@ async function start() {
   const audio = new GameAudio();
 
   // Dynamic Missions
+  const landmarkMissions = (world.landmarks || []).slice(0, 10).map((l) => ({
+    title: `${l.kind === 'mosque' ? 'صلاة في' : l.kind === 'market' ? 'تسوّق من' : l.kind === 'fuel' ? 'تعبئة من' : 'توصيل إلى'} ${l.name}`,
+    x: l.x, z: l.z,
+  }));
   const missions = [
     { title: 'توجه إلى جولة النصر', x: nasr.x - 16, z: nasr.z - 16 },
-    { title: 'توصيل إلى شارع النصر (الغرب)', x: worldData.anchors[2].x, z: worldData.anchors[2].z },
+    { title: 'توصيل إلى شارع النصر (الغرب)', x: findAnchor('شارع النصر - الغرب').x, z: findAnchor('شارع النصر - الغرب').z },
+    { title: 'توصيل إلى حي سعوان', x: sawan.x, z: sawan.z },
+    { title: 'جولة في حي شعوب', x: findAnchor('حي شعوب - الغوارس').x, z: findAnchor('حي شعوب - الغوارس').z },
     { title: 'العودة إلى جولة آية', x: aya.x - 16, z: aya.z + 18 },
-    ...worldData.pois.slice(0, 10).map((p) => ({ title: `زيارة ${p.n}`, x: p.x, z: p.z })),
+    ...landmarkMissions,
+    ...worldData.pois.slice(0, 8).map((p) => ({ title: `زيارة ${p.n}`, x: p.x, z: p.z })),
   ];
   let missionIdx = 0;
 
@@ -234,6 +260,9 @@ async function start() {
     sunLight.intensity = p.sunIntensity;
     hemiLight.intensity = p.ambIntensity;
     sunLight.userData.offset = new THREE.Vector3(...p.sunPos);
+    sky.skyMat.uniforms.uSunDir.value.copy(new THREE.Vector3(...p.sunPos).normalize());
+    sky.skyMat.uniforms.uSunColor.value.set(p.sunColor);
+    sky.skyMat.uniforms.uHaze.value = p.night ? 0.18 : 0.6;
     world.setNightMode(p.night);
     vehicles.forEach((v) => v.setHeadlights(p.night));
     document.getElementById('btn-time').textContent = p.icon;
@@ -360,7 +389,7 @@ async function start() {
 
   document.querySelectorAll('[data-tp]').forEach((btn) => {
     btn.onclick = () => {
-      const a = worldData.anchors[Number(btn.dataset.tp)];
+      const a = worldData.anchors.find((x) => x.name === btn.dataset.tp) || worldData.anchors[Number(btn.dataset.tp)];
       if (!a) return;
       if (player.inVehicle) {
         player.inVehicle.setPosition(a.x - 16, a.z + 16);
@@ -513,8 +542,11 @@ async function start() {
     }
 
     const offset = sunLight.userData.offset || new THREE.Vector3(260, 310, 140);
-    sunLight.position.copy(activePos).add(offset);
+    const sunOffset = offset.clone().setLength(180);
+    sunLight.position.copy(activePos).add(sunOffset);
     sunLight.target.position.copy(activePos);
+    sunLight.target.updateMatrixWorld();
+    if (sunLight.shadow.camera.updateProjectionMatrix) sunLight.shadow.camera.updateMatrixWorld();
 
     const m = missions[missionIdx];
     const mDist = Math.hypot(activePos.x - m.x, activePos.z - m.z);
@@ -531,7 +563,12 @@ async function start() {
       const dist = Math.hypot(activePos.x - a.x, activePos.z - a.z);
       if (dist < minD) { minD = dist; nearestAnchor = a; }
     }
-    areaLabel.textContent = nearestAnchor.name;
+    let label = nearestAnchor.name;
+    for (const l of world.landmarks || []) {
+      const dist = Math.hypot(activePos.x - l.x, activePos.z - l.z);
+      if (dist < 70 && dist < minD) { minD = dist; label = l.name; }
+    }
+    areaLabel.textContent = label;
 
     minimap.render(activePos, activeYaw, vehicles, m);
     renderer.render(scene, camera);

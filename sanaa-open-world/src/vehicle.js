@@ -60,6 +60,22 @@ export class Vehicle {
     this.accel = type === 'moto' ? 19 : type === 'taxi' ? 16 : 14;
     this.turnRate = type === 'moto' ? 2.5 : 1.9;
     this.radius = type === 'moto' ? 0.85 : 1.85;
+    // real-world wheelbase / track so the chassis sits on the road like the real vehicle
+    const dims = {
+      pickup: { wheelbase: 3.08, track: 1.6 },
+      jeep: { wheelbase: 2.75, track: 1.55 },
+      taxi: { wheelbase: 2.6, track: 1.52 },
+      camry: { wheelbase: 2.78, track: 1.57 },
+      dabab: { wheelbase: 2.4, track: 1.42 },
+      moto: { wheelbase: 1.35, track: 0.7 },
+    };
+    const d = dims[type] || dims.taxi;
+    this.wheelbase = d.wheelbase;
+    this.track = d.track;
+    this._pitch = 0;
+    this._roll = 0;
+    this._bodyY = 0;
+    this._offRoad = 0;
 
     if (type === 'pickup' || type === 'jeep') this.buildPickup();
     else if (type === 'taxi') this.buildTaxi();
@@ -101,6 +117,8 @@ export class Vehicle {
     }
     this.wheels = [];
     this.group.add(glb.scene);
+    this.body = glb.scene;
+    this.bodyBaseY = glb.scene.position.y;
   }
 
   _addLights(zFront, zRear, yPos, xSpan) {
@@ -201,6 +219,7 @@ export class Vehicle {
       w.position.set(wx, wy, wz);
       this.group.add(w);
       this.wheels.push(w);
+      if (wz > 0) (this.frontWheels = this.frontWheels || []).push(w);
     }
   }
 
@@ -252,6 +271,7 @@ export class Vehicle {
       w.position.set(wx, wy, wz);
       this.group.add(w);
       this.wheels.push(w);
+      if (wz > 0) (this.frontWheels = this.frontWheels || []).push(w);
     }
   }
 
@@ -364,15 +384,73 @@ export class Vehicle {
 
   setPosition(x, z, yaw = this.yaw) {
     this.yaw = yaw;
-    const y = this.world.getElevation(x, z);
-    this.group.position.set(x, y + 0.18, z);
+    const y = this.world.surfaceHeight(x, z);
+    this.group.position.set(x, y, z);
     this.group.rotation.set(0, yaw, 0);
+    this._bodyY = y;
+    this._pitch = 0;
+    this._roll = 0;
   }
 
   setHeadlights(on) {
     if (this.headlight) this.headlight.intensity = on ? 32 : 0;
   }
 
+  /** Dust kicked up when a car leaves the tarmac, exactly like a Sana'a side street. */
+  _ensureDust(scene) {
+    if (this.dust) return;
+    const count = 26;
+    const geo = new THREE.BufferGeometry();
+    const positions = new Float32Array(count * 3);
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const mat = new THREE.PointsMaterial({
+      color: '#c8b291', size: 0.7, transparent: true, opacity: 0, depthWrite: false, sizeAttenuation: true,
+    });
+    this.dust = new THREE.Points(geo, mat);
+    this.dust.frustumCulled = false;
+    (scene || this.group.parent || this.group).add(this.dust);
+    this.dustState = { life: new Float32Array(count), vel: new Float32Array(count * 3), idx: 0 };
+  }
+
+  _emitDust(dt, intensity) {
+    if (!this.dust) return;
+    const st = this.dustState;
+    const pos = this.dust.geometry.attributes.position;
+    if (intensity > 0.02 && Math.random() < intensity) {
+      const i = st.idx % (pos.count);
+      st.idx++;
+      pos.setXYZ(
+        i,
+        this.group.position.x + (Math.random() - 0.5) * 1.6,
+        this.group.position.y + 0.15,
+        this.group.position.z + (Math.random() - 0.5) * 1.6
+      );
+      st.vel[i * 3] = (Math.random() - 0.5) * 1.6;
+      st.vel[i * 3 + 1] = 0.5 + Math.random();
+      st.vel[i * 3 + 2] = (Math.random() - 0.5) * 1.6;
+      st.life[i] = 0.9;
+    }
+    let alive = 0;
+    for (let i = 0; i < pos.count; i++) {
+      if (st.life[i] > 0) {
+        st.life[i] -= dt;
+        pos.setXYZ(
+          i,
+          pos.getX(i) + st.vel[i * 3] * dt,
+          pos.getY(i) + st.vel[i * 3 + 1] * dt * 0.4,
+          pos.getZ(i) + st.vel[i * 3 + 2] * dt
+        );
+        alive++;
+      }
+    }
+    pos.needsUpdate = true;
+    this.dust.material.opacity = Math.min(0.5, alive / pos.count * 0.7);
+  }
+
+  /**
+   * Vehicle physics: the chassis is glued to the road surface through four wheel contact
+   * points, so it follows the real slope and camber of Sana'a's streets and never flies.
+   */
   update(dt, input, isControlled) {
     let throttle = 0;
     let steer = 0;
@@ -381,63 +459,122 @@ export class Vehicle {
     if (isControlled) {
       throttle = (input.forward ? 1 : 0) - (input.backward ? 1 : 0) + input.joyY;
       steer = (input.left ? 1 : 0) - (input.right ? 1 : 0) - input.joyX;
-      const boost = input.sprint ? 1.25 : 1.0;
+      steer = Math.max(-1, Math.min(1, steer));
+      const boost = input.sprint ? 1.2 : 1.0;
+      const offRoad = this._offRoad || 0;
+      const maxSpeed = this.maxSpeed * boost * (1 - 0.42 * offRoad);
 
       if (throttle > 0.05) {
-        this.speed += this.accel * throttle * boost * dt;
+        this.speed += this.accel * throttle * boost * (1 - 0.35 * offRoad) * dt;
       } else if (throttle < -0.05) {
         if (this.speed > 0.5) {
-          this.speed -= 28 * dt;
+          this.speed -= 26 * dt;
           braking = true;
         } else {
-          this.speed += this.accel * 0.55 * throttle * dt;
+          this.speed += this.accel * 0.5 * throttle * dt;
         }
       } else {
-        this.speed *= Math.pow(0.45, dt);
-        if (Math.abs(this.speed) < 0.08) this.speed = 0;
+        this.speed *= Math.pow(0.55, dt);
+        if (Math.abs(this.speed) < 0.06) this.speed = 0;
       }
 
       if (input.brake) {
-        this.speed *= Math.pow(0.05, dt);
+        this.speed *= Math.pow(0.03, dt);
         braking = true;
       }
 
-      this.speed = Math.max(-10, Math.min(this.maxSpeed * boost, this.speed));
+      this.speed = Math.max(-9, Math.min(maxSpeed, this.speed));
     } else {
-      this.speed *= Math.pow(0.15, dt);
+      this.speed *= Math.pow(0.1, dt);
       if (Math.abs(this.speed) < 0.05) this.speed = 0;
     }
 
-    if (this.brakeMat) this.brakeMat.emissiveIntensity = braking ? 2.6 : 0.4;
+    if (this.brakeMat) this.brakeMat.emissiveIntensity = braking ? 2.8 : 0.45;
 
-    if (Math.abs(this.speed) > 0.2) {
+    // steering: less lock at speed, and it does nothing when stopped
+    const speedAbs = Math.abs(this.speed);
+    if (speedAbs > 0.15) {
       const dir = this.speed >= 0 ? 1 : -1;
-      const speedFactor = Math.min(1, Math.abs(this.speed) / 6);
-      this.yaw += steer * this.turnRate * speedFactor * dir * dt;
+      const grip = Math.min(1, speedAbs / 7) * (1 - Math.min(0.45, speedAbs / (this.maxSpeed * 1.6)));
+      this.yaw += steer * this.turnRate * grip * dir * dt;
     }
 
-    this.group.position.x += Math.sin(this.yaw) * this.speed * dt;
-    this.group.position.z += Math.cos(this.yaw) * this.speed * dt;
+    const step = this.speed * dt;
+    this.group.position.x += Math.sin(this.yaw) * step;
+    this.group.position.z += Math.cos(this.yaw) * step;
 
+    // keep the car on the map and out of the buildings
     if (this.world.resolveCollision(this.group.position, this.radius)) {
-      this.speed *= -0.25;
+      this.speed *= -0.18;
     }
 
-    const groundY = this.world.getElevation(this.group.position.x, this.group.position.z);
-    this.group.position.y = groundY + 0.18;
+    // --- ground contact through four wheel points ---
+    const halfTrack = (this.track || 1.6) / 2;
+    const halfBase = (this.wheelbase || 2.6) / 2;
+    const sinY = Math.sin(this.yaw);
+    const cosY = Math.cos(this.yaw);
+    const right = { x: cosY, z: -sinY };
+    const forward = { x: sinY, z: cosY };
+    const px = this.group.position.x;
+    const pz = this.group.position.z;
 
-    const normal = this.world.getTerrainNormal(this.group.position.x, this.group.position.z);
-    const forward = new THREE.Vector3(Math.sin(this.yaw), 0, Math.cos(this.yaw));
-    const pitch = Math.asin(Math.max(-0.35, Math.min(0.35, -forward.dot(normal))));
-    const lean = this.type === 'moto' ? -steer * Math.min(0.28, Math.abs(this.speed) * 0.014) : 0;
+    const sample = (fz, rx) => this.world.surfaceHeight(
+      px + forward.x * fz + right.x * rx,
+      pz + forward.z * fz + right.z * rx
+    );
+    const fl = sample(halfBase, -halfTrack);
+    const fr = sample(halfBase, halfTrack);
+    const rl = sample(-halfBase, -halfTrack);
+    const rr = sample(-halfBase, halfTrack);
 
+    const front = (fl + fr) / 2;
+    const rear = (rl + rr) / 2;
+    const left = (fl + rl) / 2;
+    const rightSide = (fr + rr) / 2;
+    const targetY = (front + rear) / 2;
+
+    const targetPitch = Math.atan2(front - rear, this.wheelbase || 2.6);
+    const targetRoll = Math.atan2(rightSide - left, this.track || 1.6);
+    const lerp = Math.min(1, dt * 9);
+    this._pitch = (this._pitch ?? targetPitch) + (targetPitch - (this._pitch ?? targetPitch)) * lerp;
+    this._roll = (this._roll ?? targetRoll) + (targetRoll - (this._roll ?? targetRoll)) * lerp;
+    this._bodyY = (this._bodyY ?? targetY) + (targetY - (this._bodyY ?? targetY)) * Math.min(1, dt * 14);
+
+    this.group.position.y = this._bodyY;
+
+    // body roll from cornering, on top of the road camber
+    const cornerRoll = this.type === 'moto'
+      ? -steer * Math.min(0.35, speedAbs * 0.02)
+      : -steer * Math.min(0.09, speedAbs * 0.0045);
     this.group.rotation.order = 'YXZ';
     this.group.rotation.y = this.yaw;
-    this.group.rotation.x = pitch;
-    this.group.rotation.z = lean;
+    this.group.rotation.x = -this._pitch;
+    this.group.rotation.z = this._roll + cornerRoll;
+
+    // suspension squat / dive
+    if (this.body) {
+      const dive = braking ? 0.05 : (throttle > 0.2 ? -0.03 : 0);
+      this.body.position.y += ((this.bodyBaseY ?? this.body.position.y) + dive - this.body.position.y) * Math.min(1, dt * 6);
+    }
+
+    // how far off the tarmac are we?
+    const road = this.world.nearestRoad ? this.world.nearestRoad(px, pz) : null;
+    const offRoad = road ? Math.max(0, Math.min(1, (road.dist - (road.halfWidth + 0.8)) / 6)) : 0;
+    this._offRoad = offRoad;
+
+    if (speedAbs > 3 && offRoad > 0.25) {
+      this._ensureDust(this.group.parent);
+      this._emitDust(dt, offRoad * Math.min(1, speedAbs / 12));
+    } else if (this.dust) {
+      this._emitDust(dt, 0);
+    }
 
     for (const w of this.wheels) {
-      w.rotation.x += (this.speed * dt) / 0.38;
+      w.rotation.x += (this.speed * dt) / 0.36;
+    }
+    // front wheels visibly steer
+    if (this.frontWheels) {
+      for (const w of this.frontWheels) w.rotation.y = steer * 0.4;
     }
   }
 }

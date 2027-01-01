@@ -40,12 +40,19 @@ export class SanaaWorld {
     this.facadeMats = [];
     this.drivableRoads = [];
     this.mainRoadSamples = [];
+    this.roadSegments = [];          // every road segment with its width, for driving physics
+    this.roadGrid = new Map();       // spatial hash of road segments
+    this.roadCell = 40;
+    this.landmarks = [];
 
     this.buildTerrain();
     this.buildHorizonMountains();
     this.buildRoads();
+    this.buildRoadIndex();
+    this.buildSidewalks();
     this.buildRealMicrosoftBuildings();
     this.buildStreetLifeAndProps();
+    this.buildLandmarks();
     this.buildRoundaboutMonuments();
   }
 
@@ -149,6 +156,7 @@ export class SanaaWorld {
 
       const w = ROAD_WIDTHS[road.t] || 6;
       const halfW = w * 0.5;
+      this.roadSegments.push({ pts, halfWidth: halfW, type: road.t, name: road.n || '', offset: w >= 8.5 ? 0.24 : 0.15 });
       const isMain = w >= 8.5;
       const yOff = isMain ? 0.24 : 0.15;
 
@@ -237,6 +245,342 @@ export class SanaaWorld {
     addRoadMesh(subPos, subUv, subIdx, subTex);
   }
 
+  /** Spatial hash of the real road network: drives surface height and off-road physics. */
+  buildRoadIndex() {
+    const cell = this.roadCell;
+    const put = (key, item) => {
+      if (!this.roadGrid.has(key)) this.roadGrid.set(key, []);
+      this.roadGrid.get(key).push(item);
+    };
+    for (const road of this.roadSegments) {
+      const pts = road.pts;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x1, z1] = pts[i];
+        const [x2, z2] = pts[i + 1];
+        const len = Math.hypot(x2 - x1, z2 - z1);
+        if (len < 0.6) continue;
+        const seg = {
+          x1, z1, x2, z2, len,
+          dx: (x2 - x1) / len,
+          dz: (z2 - z1) / len,
+          halfWidth: road.halfWidth,
+          offset: road.offset,
+          name: road.name,
+          type: road.type,
+        };
+        // register in every cell the segment touches
+        const steps = Math.max(1, Math.ceil(len / cell));
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const cx = Math.floor((x1 + (x2 - x1) * t) / cell);
+          const cz = Math.floor((z1 + (z2 - z1) * t) / cell);
+          put(`${cx},${cz}`, seg);
+        }
+      }
+    }
+  }
+
+  /** Distance to the nearest road centre line, and that road's width. */
+  nearestRoad(x, z) {
+    const cell = this.roadCell;
+    const cx = Math.floor(x / cell);
+    const cz = Math.floor(z / cell);
+    let best = null;
+    let bestDist = Infinity;
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dz = -1; dz <= 1; dz++) {
+        const list = this.roadGrid.get(`${cx + dx},${cz + dz}`);
+        if (!list) continue;
+        for (const s of list) {
+          const vx = x - s.x1;
+          const vz = z - s.z1;
+          const t = Math.max(0, Math.min(s.len, vx * s.dx + vz * s.dz));
+          const px = s.x1 + s.dx * t;
+          const pz = s.z1 + s.dz * t;
+          const d = Math.hypot(x - px, z - pz);
+          if (d < bestDist) {
+            bestDist = d;
+            best = s;
+          }
+        }
+      }
+    }
+    if (!best) return { dist: 999, halfWidth: 0, name: '', type: '' };
+    return { dist: bestDist, halfWidth: best.halfWidth, name: best.name, type: best.type };
+  }
+
+  /** Ground height that takes the tarmac into account, so wheels sit on the road, not under it. */
+  surfaceHeight(x, z) {
+    const base = this.getElevation(x, z);
+    if (!this.roadGrid.size) return base;
+    const road = this.nearestRoad(x, z);
+    const edge = road.halfWidth + 0.35;
+    if (road.dist >= edge) return base;
+    const blend = Math.min(1, Math.max(0, (edge - road.dist) / 1.2));
+    return base + (road.offset || 0.2) * blend;
+  }
+
+  /** Raised pavements, kerbs and street furniture along the real streets. */
+  buildSidewalks() {
+    const kerbMat = new THREE.MeshStandardMaterial({ color: '#b9b2a4', roughness: 0.92 });
+    const kerbMatDark = new THREE.MeshStandardMaterial({ color: '#8f887c', roughness: 0.94 });
+    const dummy = new THREE.Object3D();
+    const strips = [];
+
+    for (const road of this.roadSegments) {
+      const width = road.halfWidth * 2;
+      if (width < 6) continue;
+      const pts = road.pts;
+      const pavWidth = width >= 12 ? 2.6 : 1.8;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x1, z1] = pts[i];
+        const [x2, z2] = pts[i + 1];
+        const dx = x2 - x1;
+        const dz = z2 - z1;
+        const len = Math.hypot(dx, dz);
+        if (len < 1.2 || len > 90) continue;
+        const nx = (-dz / len) * (road.halfWidth + pavWidth / 2 + 0.25);
+        const nz = (dx / len) * (road.halfWidth + pavWidth / 2 + 0.25);
+        const rotY = Math.atan2(dx, dz);
+        for (const side of [-1, 1]) {
+          const mx = (x1 + x2) / 2 + nx * side;
+          const mz = (z1 + z2) / 2 + nz * side;
+          strips.push({
+            x: mx, z: mz, len: len + 0.5, width: pavWidth, rotY,
+            y: this.getElevation(mx, mz) + (road.offset || 0.2) + 0.07,
+            dark: (i + (side > 0 ? 1 : 0)) % 5 === 0,
+          });
+        }
+      }
+    }
+
+    if (!strips.length) return;
+    const geo = new THREE.BoxGeometry(1, 0.14, 1);
+    const light = strips.filter((s) => !s.dark);
+    const dark = strips.filter((s) => s.dark);
+
+    const make = (list, material) => {
+      if (!list.length) return;
+      const inst = new THREE.InstancedMesh(geo, material, list.length);
+      inst.receiveShadow = true;
+      inst.castShadow = false;
+      list.forEach((s, idx) => {
+        dummy.position.set(s.x, s.y, s.z);
+        dummy.rotation.set(0, s.rotY, 0);
+        dummy.scale.set(s.width, 1, s.len);
+        dummy.updateMatrix();
+        inst.setMatrixAt(idx, dummy.matrix);
+      });
+      inst.instanceMatrix.needsUpdate = true;
+      this.scene.add(inst);
+    };
+    make(light, kerbMat);
+    make(dark, kerbMatDark);
+  }
+
+  /** Real Sana'a landmarks: mosques with domes and minarets, fuel stations, hospitals, market halls. */
+  buildLandmarks() {
+    const stone = new THREE.MeshStandardMaterial({ color: '#e6dcc8', roughness: 0.86 });
+    const trim = new THREE.MeshStandardMaterial({ color: '#f4efe3', roughness: 0.8 });
+    const domeMat = new THREE.MeshStandardMaterial({ color: '#d8cbb0', roughness: 0.55, metalness: 0.15 });
+    const greenDome = new THREE.MeshStandardMaterial({ color: '#2f6b4f', roughness: 0.5, metalness: 0.2 });
+    const gold = new THREE.MeshStandardMaterial({ color: '#d4a017', roughness: 0.3, metalness: 0.7 });
+    const glass = new THREE.MeshStandardMaterial({ color: '#2b3a45', roughness: 0.15, metalness: 0.6 });
+
+    const pois = this.data.pois || [];
+    const used = [];
+    const tooClose = (x, z) => used.some((u) => Math.hypot(u.x - x, u.z - z) < 140);
+
+    const isMosque = (p) => /mosque|place_of_worship|مسجد|جامع/.test(`${p.c} ${p.n}`);
+    const isFuel = (p) => /fuel|وقود|محطة/.test(`${p.c} ${p.n}`);
+    const isHospital = (p) => /hospital|clinic|مستشفى|مستوصف|صحي/.test(`${p.c} ${p.n}`);
+    const isMarket = (p) => /market|supermarket|سوق|بقال/.test(`${p.c} ${p.n}`);
+
+    const buildMosque = (x, z, name) => {
+      const y = this.getElevation(x, z);
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+
+      const hall = new THREE.Mesh(new THREE.BoxGeometry(16, 8, 12), stone);
+      hall.position.y = 4;
+      hall.castShadow = true;
+      hall.receiveShadow = true;
+      g.add(hall);
+
+      const band = new THREE.Mesh(new THREE.BoxGeometry(16.4, 0.7, 12.4), trim);
+      band.position.y = 7.4;
+      g.add(band);
+
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(4.2, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), greenDome);
+      dome.position.y = 8;
+      dome.castShadow = true;
+      g.add(dome);
+
+      const finial = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.6, 8), gold);
+      finial.position.y = 12.6;
+      g.add(finial);
+
+      const minaret = new THREE.Group();
+      minaret.position.set(9.4, 0, 4.4);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.35, 20, 12), stone);
+      shaft.position.y = 10;
+      shaft.castShadow = true;
+      minaret.add(shaft);
+      const balcony = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 0.5, 12), trim);
+      balcony.position.y = 17;
+      minaret.add(balcony);
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.95, 4.2, 10), stone);
+      top.position.y = 19.6;
+      minaret.add(top);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.85, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), greenDome);
+      cap.position.y = 21.6;
+      minaret.add(cap);
+      g.add(minaret);
+
+      // arched entrance
+      const door = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.2, 0.4), trim);
+      door.position.set(0, 2.1, 6.1);
+      g.add(door);
+      const arch = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.4, 14, 1, false, 0, Math.PI), trim);
+      arch.rotation.x = Math.PI / 2;
+      arch.rotation.z = Math.PI;
+      arch.position.set(0, 4.2, 6.1);
+      g.add(arch);
+
+      const sign = new THREE.Mesh(
+        new THREE.BoxGeometry(9, 1.6, 0.25),
+        new THREE.MeshStandardMaterial({
+          map: createShopSignTexture(name || 'مسجد', 3),
+          emissiveMap: createShopSignTexture(name || 'مسجد', 3),
+          emissive: '#ffffff',
+          emissiveIntensity: 0.4,
+          roughness: 0.5,
+        })
+      );
+      sign.position.set(0, 6.6, 6.3);
+      g.add(sign);
+
+      this.scene.add(g);
+      this._addCollider(x, z, 9, 7);
+      used.push({ x, z });
+      this.landmarks.push({ name, kind: 'mosque', x, z });
+    };
+
+    const buildFuelStation = (x, z, name) => {
+      const y = this.getElevation(x, z);
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      const canopyMat = new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.6 });
+      const redMat = new THREE.MeshStandardMaterial({ color: '#b91c1c', roughness: 0.6 });
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(14, 0.8, 9), canopyMat);
+      canopy.position.y = 5.6;
+      canopy.castShadow = true;
+      g.add(canopy);
+      const fascia = new THREE.Mesh(new THREE.BoxGeometry(14.4, 1.1, 9.4), redMat);
+      fascia.position.y = 5.0;
+      g.add(fascia);
+      for (const [px, pz] of [[-5, -3], [5, -3], [-5, 3], [5, 3]]) {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 5.2, 8), canopyMat);
+        col.position.set(px, 2.6, pz);
+        g.add(col);
+      }
+      for (const [px, pz] of [[-2.4, 0], [2.4, 0]]) {
+        const pump = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.9, 0.7), redMat);
+        pump.position.set(px, 0.95, pz);
+        g.add(pump);
+      }
+      this.scene.add(g);
+      this._addCollider(x, z, 7.4, 5);
+      used.push({ x, z });
+      this.landmarks.push({ name, kind: 'fuel', x, z });
+    };
+
+    const buildHospital = (x, z, name) => {
+      const y = this.getElevation(x, z);
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      const wall = new THREE.MeshStandardMaterial({ color: '#f4f4f5', roughness: 0.75 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(18, 14, 14), wall);
+      body.position.y = 7;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      g.add(body);
+      const band = new THREE.Mesh(new THREE.BoxGeometry(18.5, 1.1, 14.5), new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.6 }));
+      band.position.y = 9.5;
+      g.add(band);
+      const crossMat = new THREE.MeshStandardMaterial({ color: '#dc2626', emissive: '#ef4444', emissiveIntensity: 0.9 });
+      const cv = new THREE.Mesh(new THREE.BoxGeometry(1.6, 5, 0.4), crossMat);
+      cv.position.set(0, 12, 7.1);
+      g.add(cv);
+      const ch = new THREE.Mesh(new THREE.BoxGeometry(5, 1.6, 0.4), crossMat);
+      ch.position.set(0, 12, 7.1);
+      g.add(ch);
+      const sign = new THREE.Mesh(
+        new THREE.BoxGeometry(12, 1.7, 0.3),
+        new THREE.MeshStandardMaterial({
+          map: createShopSignTexture(name || 'مستشفى', 5),
+          emissiveMap: createShopSignTexture(name || 'مستشفى', 5),
+          emissive: '#ffffff',
+          emissiveIntensity: 0.35,
+        })
+      );
+      sign.position.set(0, 7.6, 7.2);
+      g.add(sign);
+      this.scene.add(g);
+      this._addCollider(x, z, 9.2, 7.2);
+      used.push({ x, z });
+      this.landmarks.push({ name, kind: 'hospital', x, z });
+    };
+
+    const buildMarketHall = (x, z, name) => {
+      const y = this.getElevation(x, z);
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      const wall = new THREE.MeshStandardMaterial({ color: '#dcc9a8', roughness: 0.85 });
+      const hall = new THREE.Mesh(new THREE.BoxGeometry(13, 6.5, 10), wall);
+      hall.position.y = 3.25;
+      hall.castShadow = true;
+      g.add(hall);
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.5, 10.6), new THREE.MeshStandardMaterial({ color: '#8b1e1e', roughness: 0.8 }));
+      roof.position.y = 6.6;
+      g.add(roof);
+      // market awnings out front
+      const canvasMat = new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.9, side: THREE.DoubleSide });
+      for (let i = -2; i <= 2; i++) {
+        const aw = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 3.4), canvasMat);
+        aw.position.set(i * 2.4, 2.9, 6.6);
+        aw.rotation.x = -0.18;
+        g.add(aw);
+        const leg1 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.9, 6), new THREE.MeshStandardMaterial({ color: '#57534e' }));
+        leg1.position.set(i * 2.4 - 1, 1.45, 7.9);
+        g.add(leg1);
+        const leg2 = leg1.clone();
+        leg2.position.x = i * 2.4 + 1;
+        g.add(leg2);
+        // crates of produce
+        const crate = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.5, 0.8), new THREE.MeshStandardMaterial({ color: '#a16207', roughness: 0.9 }));
+        crate.position.set(i * 2.4, 0.25, 6.2);
+        g.add(crate);
+      }
+      this.scene.add(g);
+      this._addCollider(x, z, 6.6, 5.1);
+      used.push({ x, z });
+      this.landmarks.push({ name, kind: 'market', x, z });
+    };
+
+    let mosques = 0, fuels = 0, hospitals = 0, markets = 0;
+    for (const poi of pois) {
+      if (!poi.n || tooClose(poi.x, poi.z)) continue;
+      const road = this.nearestRoad(poi.x, poi.z);
+      if (road.dist > 26) continue;   // keep landmarks on the street network, never inside blocks
+      if (isMosque(poi) && mosques < 14) { buildMosque(poi.x, poi.z, poi.n); mosques++; }
+      else if (isFuel(poi) && fuels < 8) { buildFuelStation(poi.x, poi.z, poi.n); fuels++; }
+      else if (isHospital(poi) && hospitals < 8) { buildHospital(poi.x, poi.z, poi.n); hospitals++; }
+      else if (isMarket(poi) && markets < 10) { buildMarketHall(poi.x, poi.z, poi.n); markets++; }
+    }
+    console.log(`[world] landmarks: ${mosques} mosques, ${fuels} fuel, ${hospitals} hospitals, ${markets} markets`);
+  }
+
   _addCollider(x, z, hw, hd) {
     const cx = Math.floor(x / this.cellSize);
     const cz = Math.floor(z / this.cellSize);
@@ -296,6 +640,35 @@ export class SanaaWorld {
       inst.instanceMatrix.needsUpdate = true;
       this.scene.add(inst);
     });
+
+    // Roof parapets + stone base course give every block the real Sana'ani silhouette
+    const parapetMat = new THREE.MeshStandardMaterial({ color: '#c9b393', roughness: 0.9 });
+    const baseMat = new THREE.MeshStandardMaterial({ color: '#7d6a56', roughness: 0.95 });
+    const all = [];
+    for (const b of buckets.flat()) all.push(b);
+    if (all.length) {
+      const parapet = new THREE.InstancedMesh(unitBox, parapetMat, all.length);
+      const base = new THREE.InstancedMesh(unitBox, baseMat, all.length);
+      parapet.castShadow = true;
+      parapet.receiveShadow = true;
+      base.receiveShadow = true;
+      all.forEach((b, idx) => {
+        const groundY = this.getElevation(b.x, b.z);
+        dummy.position.set(b.x, groundY + b.h + 0.55, b.z);
+        dummy.rotation.set(0, b.rotY, 0);
+        dummy.scale.set(b.w + 0.5, 0.85, b.d + 0.5);
+        dummy.updateMatrix();
+        parapet.setMatrixAt(idx, dummy.matrix);
+
+        dummy.position.set(b.x, groundY + 0.65, b.z);
+        dummy.scale.set(b.w + 0.35, 1.5, b.d + 0.35);
+        dummy.updateMatrix();
+        base.setMatrixAt(idx, dummy.matrix);
+      });
+      parapet.instanceMatrix.needsUpdate = true;
+      base.instanceMatrix.needsUpdate = true;
+      this.scene.add(parapet, base);
+    }
 
     // Iconic Yemeni rooftop water tanks (خزانات المياه فوق الأسطح)
     if (tankSpots.length) {

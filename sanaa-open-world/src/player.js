@@ -1,7 +1,10 @@
 import * as THREE from 'three';
 import { buildYemeniHuman } from './characters.js';
 
-/** Player controlled character: uses real rigged GLB with Idle/Walk/Run animations + Yemeni outfit fallback */
+/**
+ * The player: a Sana'ani character with a real articulated rig and a distance-driven
+ * walk/run cycle (no sliding feet), turning lean, and a seated pose on the motorcycle.
+ */
 export class Player {
   constructor(scene, world, spawnX, spawnZ) {
     this.scene = scene;
@@ -9,65 +12,35 @@ export class Player {
     this.group = new THREE.Group();
     this.yaw = 0;
     this.speed = 0;
-    this.walkCycle = 0;
     this.inVehicle = null;
     this.outfit = 'thobe_coat';
+    this.time = 0;
+    this.turnRate = 0;
+    this.velocity = new THREE.Vector3();
 
-    this.human = buildYemeniHuman(this.outfit, 0);
-    this.group.add(this.human.root);
-    this.mixer = null;
-    this.actions = {};
-    this.activeAction = null;
-    this.useGLB = false;
+    this.rig = buildYemeniHuman(this.outfit, 0);
+    this.group.add(this.rig.root);
 
     this.setPosition(spawnX, spawnZ);
     scene.add(this.group);
   }
 
-  /** Load real rigged animated 3D human (assets/models/player.glb) with Idle / Walk / Run clips */
-  async tryLoadCustomModel(assetLoader) {
-    const glb = await assetLoader.loadGLB('./assets/models/player.glb', { targetHeight: 1.78, rotateY: Math.PI });
-    if (!glb) return;
-    this.group.remove(this.human.root);
-    this.customModel = glb.scene;
-    this.group.add(this.customModel);
-    this.useGLB = true;
-
-    if (glb.animations && glb.animations.length) {
-      this.mixer = new THREE.AnimationMixer(this.customModel);
-      for (const clip of glb.animations) {
-        const name = clip.name.toLowerCase();
-        if (name.includes('idle')) this.actions.idle = this.mixer.clipAction(clip);
-        else if (name.includes('walk')) this.actions.walk = this.mixer.clipAction(clip);
-        else if (name.includes('run')) this.actions.run = this.mixer.clipAction(clip);
-      }
-      if (!this.actions.idle) this.actions.idle = this.mixer.clipAction(glb.animations[0]);
-      this._switchAction(this.actions.idle);
-    }
-  }
-
-  _switchAction(next) {
-    if (!next || this.activeAction === next) return;
-    next.reset().fadeIn(0.18).play();
-    if (this.activeAction) this.activeAction.fadeOut(0.18);
-    this.activeAction = next;
+  /** The old sci-fi rig from assets/models/player.glb is not used: the character is Sana'ani. */
+  async tryLoadCustomModel() {
+    return false;
   }
 
   setOutfit(outfitName) {
     this.outfit = outfitName;
-    if (this.customModel) {
-      this.group.remove(this.customModel);
-      this.useGLB = false;
-      this.mixer = null;
-    }
-    this.group.remove(this.human.root);
-    this.human = buildYemeniHuman(outfitName, outfitName === 'maawis' ? 0 : 1);
-    this.group.add(this.human.root);
+    this.group.remove(this.rig.root);
+    this.rig = buildYemeniHuman(outfitName, outfitName === 'maawis' ? 1 : 0);
+    this.group.add(this.rig.root);
   }
 
   setPosition(x, z) {
     const y = this.world.getElevation(x, z);
-    this.group.position.set(x, y + 0.18, z);
+    this.group.position.set(x, y, z);
+    this.velocity.set(0, 0, 0);
   }
 
   setVisible(v) {
@@ -75,31 +48,32 @@ export class Player {
   }
 
   update(dt, input, cameraYaw) {
+    this.time += dt;
+
     if (this.inVehicle) {
       const v = this.inVehicle;
-      if (v.type === 'moto' && !this.useGLB) {
+      this.group.position.copy(v.group.position);
+      this.group.rotation.copy(v.group.rotation);
+      if (v.type === 'moto') {
         this.group.visible = true;
-        this.group.position.copy(v.group.position);
-        this.group.position.y += 0.36;
-        this.group.rotation.copy(v.group.rotation);
-        this.human.poseMotoRider();
+        this.group.position.y += 0.06;
+        this.rig.poseMotoRider();
       } else {
         this.group.visible = false;
-        this.group.position.copy(v.group.position);
       }
       return;
     }
 
     this.group.visible = true;
-    this.group.rotation.x = 0;
-    this.group.rotation.z = 0;
 
     const moveZ = (input.forward ? 1 : 0) - (input.backward ? 1 : 0) + input.joyY;
     const moveX = (input.right ? 1 : 0) - (input.left ? 1 : 0) + input.joyX;
-
     const mag = Math.hypot(moveX, moveZ);
-    if (mag > 0.05) {
-      const targetSpeed = input.sprint ? 9.5 : 4.8;
+    const before = this.group.position.clone();
+
+    if (mag > 0.08) {
+      const sprint = input.sprint;
+      const targetSpeed = sprint ? 8.4 : 4.4;
       const nx = moveX / Math.max(1, mag);
       const nz = moveZ / Math.max(1, mag);
 
@@ -108,36 +82,42 @@ export class Player {
       const worldDirX = -sin * nz + cos * nx;
       const worldDirZ = -cos * nz - sin * nx;
 
-      this.group.position.x += worldDirX * targetSpeed * dt;
-      this.group.position.z += worldDirZ * targetSpeed * dt;
+      // accelerate toward the wanted speed instead of snapping to it
+      this.speed += (targetSpeed - this.speed) * Math.min(1, dt * (sprint ? 5 : 7));
+
+      this.group.position.x += worldDirX * this.speed * dt;
+      this.group.position.z += worldDirZ * this.speed * dt;
 
       const targetYaw = Math.atan2(worldDirX, worldDirZ);
       let diff = targetYaw - this.yaw;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      this.yaw += diff * Math.min(1, dt * 12);
-
-      if (this.mixer) {
-        this._switchAction(input.sprint ? (this.actions.run || this.actions.walk) : (this.actions.walk || this.actions.run));
-        this.mixer.update(dt);
-      } else {
-        this.walkCycle += dt * (input.sprint ? 12.5 : 7.8);
-        this.human.animateWalk(this.walkCycle, input.sprint ? 1.0 : 0.72);
-      }
-      this.speed = targetSpeed;
+      const step = diff * Math.min(1, dt * 10);
+      this.yaw += step;
+      this.turnRate = dt > 0 ? step / dt : 0;
     } else {
-      if (this.mixer) {
-        this._switchAction(this.actions.idle);
-        this.mixer.update(dt);
-      } else {
-        this.human.animateWalk(0, 0);
-      }
-      this.speed = 0;
+      this.speed += (0 - this.speed) * Math.min(1, dt * 12);
+      this.turnRate *= 0.85;
     }
 
-    this.world.resolveCollision(this.group.position, 0.55);
+    this.world.resolveCollision(this.group.position, 0.42);
     const groundY = this.world.getElevation(this.group.position.x, this.group.position.z);
-    this.group.position.y = groundY + 0.18;
+    this.group.position.y = groundY;
     this.group.rotation.y = this.yaw;
+
+    const travelled = Math.hypot(
+      this.group.position.x - before.x,
+      this.group.position.z - before.z
+    );
+
+    // lean the whole body into a hard turn
+    const leanZ = Math.max(-0.16, Math.min(0.16, -this.turnRate * 0.02 * Math.min(1, this.speed / 4)));
+    this.rig.root.rotation.z = leanZ;
+
+    if (this.speed > 0.35) {
+      this.rig.step(dt, travelled, this.speed, this.turnRate);
+    } else {
+      this.rig.idle(this.time, 0);
+    }
   }
 }

@@ -65,12 +65,12 @@ export class TrafficSystem {
       const side = i % 2 === 0 ? 1 : -1;
       const px = s.x + perpX * side * (s.halfW + 1.9);
       const pz = s.z + perpZ * side * (s.halfW + 1.9);
-      const py = this.world.getElevation(px, pz);
+      const py = this.world.surfaceHeight ? this.world.surfaceHeight(px, pz) : this.world.getElevation(px, pz);
 
       const group = new THREE.Group();
       group.add(templates[(i + 1) % templates.length].clone(true));
       group.add(makeShadow());
-      group.position.set(px, py + 0.18, pz);
+      group.position.set(px, py, pz);
       group.rotation.y = Math.atan2(s.dirX, s.dirZ) + (side > 0 ? 0 : Math.PI);
       this.scene.add(group);
       this.parked.push(group);
@@ -106,9 +106,13 @@ export class TrafficSystem {
       const nz = (dx / len) * 2.5 * laneSign;
       const x = x0 + dx * a.t + nx;
       const z = z0 + dz * a.t + nz;
-      const y = this.world.getElevation(x, z);
+      a.frame = (a.frame || 0) + 1;
+      if (a.frame % 6 === 1 || a.cachedY === undefined) {
+        a.cachedY = this.world.surfaceHeight ? this.world.surfaceHeight(x, z) : this.world.getElevation(x, z);
+      }
+      const y = a.cachedY;
 
-      a.group.position.set(x, y + 0.20, z);
+      a.group.position.set(x, y, z);
       a.group.rotation.y = Math.atan2(dx * a.dir, dz * a.dir);
     }
   }
