@@ -46,8 +46,10 @@ export class SanaaWorld {
     this.roadCell = 40;
     this.landmarks = [];
 
+    this.skylineTexture = options.skylineTexture || null;
     this.buildTerrain();
-    this.buildHorizonMountains();
+    if (this.skylineTexture) this.buildSkylineBackdrop();
+    else this.buildHorizonMountains();
     this.buildRoads();
     this.buildRoadIndex();
     if (this.quality !== 'low') this.buildSidewalks();
@@ -120,6 +122,32 @@ export class SanaaWorld {
     );
     mesh.receiveShadow = true;
     this.scene.add(mesh);
+  }
+
+  /** Real Sana'a skyline (free-licensed photograph) wrapped around the horizon. */
+  buildSkylineBackdrop() {
+    const radius = Math.max(this.width, this.height) * 0.78;
+    const height = 340;
+    const geo = new THREE.CylinderGeometry(radius, radius, height, 72, 1, true);
+    const tex = this.skylineTexture.clone();
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.repeat.set(4, 1);
+    tex.needsUpdate = true;
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex,
+      side: THREE.BackSide,
+      transparent: true,
+      opacity: 0.98,
+      depthWrite: false,
+      fog: false,
+      toneMapped: false,
+    });
+    const ring = new THREE.Mesh(geo, mat);
+    ring.position.y = height * 0.42;
+    ring.renderOrder = -1;
+    this.scene.add(ring);
+    this.skylineRing = ring;
   }
 
   buildHorizonMountains() {

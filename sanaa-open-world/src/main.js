@@ -186,7 +186,17 @@ async function start() {
   scene.add(sunLight.target);
 
   // Build World + 3,800 Real Buildings
-  const world = new SanaaWorld(scene, worldData, { quality: lowQuality ? 'low' : 'high' });
+  // real Sana'a photograph wrapped around the horizon, so the city sits in the actual valley
+  let skylineTexture = null;
+  try {
+    skylineTexture = await new THREE.TextureLoader().loadAsync('./assets/photos/tex/skyline.jpg');
+    skylineTexture.colorSpace = THREE.SRGBColorSpace;
+  } catch { skylineTexture = null; }
+
+  const world = new SanaaWorld(scene, worldData, {
+    quality: lowQuality ? 'low' : 'high',
+    skylineTexture,
+  });
 
   const findAnchor = (name) => worldData.anchors.find((a) => a.name === name) || worldData.anchors[0];
   const aya = findAnchor('جولة آية');
@@ -393,7 +403,8 @@ async function start() {
   attributionEl.setAttribute('dir', 'auto');
   attributionEl.innerHTML = String(worldData.meta.attribution || '')
     .replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch])
-    .replace(/[A-Za-z][A-Za-z0-9 .,:;()\-_/@&+'"]*/g, (run) => `<bdi dir="ltr">${run}</bdi>`);
+    .replace(/[A-Za-z][A-Za-z0-9 .,:;()\-_/@&+'"]*/g, (run) => `<bdi dir="ltr">${run}</bdi>`)
+    + ' · صور صنعاء: مساهمو ويكيميديا كومنز (CC BY / CC BY-SA)';
 
   document.querySelectorAll('[data-tp]').forEach((btn) => {
     btn.onclick = () => {
