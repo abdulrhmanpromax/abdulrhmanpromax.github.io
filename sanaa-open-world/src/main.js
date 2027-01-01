@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { SanaaWorld } from './world.js?v=68';
-import { Player } from './player.js?v=68';
-import { Vehicle } from './vehicle.js?v=68';
-import { TrafficSystem } from './traffic.js?v=68';
-import { PedestrianSystem } from './characters.js?v=68';
-import { Minimap } from './minimap.js?v=68';
-import { GameAudio } from './audio.js?v=68';
-import { AssetLoader } from './assets.js?v=68';
-import { Weather } from './weather.js?v=68';
+import { SanaaWorld } from './world.js?v=69';
+import { Player } from './player.js?v=69';
+import { Vehicle } from './vehicle.js?v=69';
+import { TrafficSystem } from './traffic.js?v=69';
+import { PedestrianSystem } from './characters.js?v=69';
+import { Minimap } from './minimap.js?v=69';
+import { GameAudio } from './audio.js?v=69';
+import { AssetLoader } from './assets.js?v=69';
+import { Weather } from './weather.js?v=69';
 
 const TIME_PRESETS = {
   morning: {
@@ -205,7 +205,7 @@ async function start() {
   const nasr = findAnchor('جولة النصر');
   const sawan = findAnchor('حي سعوان');
 
-  const player = new Player(scene, world, aya.x - 16, aya.z + 18);
+  const player = new Player(scene, world, aya.x - 30, aya.z + 34);
 
   // 5 Real Sculpted GLB Vehicles ready to drive!
   const vehicles = [

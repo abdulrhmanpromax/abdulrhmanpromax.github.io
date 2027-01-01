@@ -8,7 +8,7 @@ import * as THREE from 'three';
  */
 
 const SKIN = ['#c68b59', '#b57b4c', '#d19a6a', '#a86f42', '#8d5a34'];
-const COAT = ['#1e293b', '#3b322c', '#293545', '#423830', '#2f2a24'];
+const COAT = ['#3a4a5e', '#57483a', '#44546a', '#5d5044', '#4a443c'];
 const TURBAN = ['#991b1b', '#b45309', '#f1f5f9', '#7f1d1d', '#1f2937'];
 const CLOTH = ['#f7f4ec', '#efe9dc', '#e6dfd0', '#f2efe6'];
 
@@ -296,7 +296,7 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
   // ---------------- garments ----------------
   // thobe / maawis / abaya skirt hangs from the hips, so it swings with the pelvis
-  const skirtHeight = isAbaya ? 1.0 : 0.58;
+  const skirtHeight = isAbaya ? 1.0 : (isCoat ? 0.8 : 0.66);
   const skirtGeo = new THREE.CylinderGeometry(
     isAbaya ? 0.2 : 0.175,
     isAbaya ? 0.29 : 0.205,
@@ -316,11 +316,11 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
   if (isCoat) {
     // knee-length coat over the thobe
-    const coatGeo = new THREE.CylinderGeometry(0.21, 0.26, 0.62, 14, 1, true);
+    const coatGeo = new THREE.CylinderGeometry(0.205, 0.235, 0.44, 14, 1, true);
     const coatSkirt = new THREE.Mesh(coatGeo, new THREE.MeshStandardMaterial({
       color: coatMat.color, roughness: 0.82, side: THREE.DoubleSide,
     }));
-    coatSkirt.position.y = -0.3;
+    coatSkirt.position.y = -0.22;
     coatSkirt.castShadow = true;
     pelvis.add(coatSkirt);
     coatSkirtMesh = coatSkirt;
