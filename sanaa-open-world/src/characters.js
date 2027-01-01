@@ -94,10 +94,10 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
   neck.add(head);
 
   const shoulderL = new THREE.Group();
-  shoulderL.position.set(-0.185 * build, 0.1, 0);
+  shoulderL.position.set(-0.205 * build, 0.1, 0);
   chest.add(shoulderL);
   const shoulderR = new THREE.Group();
-  shoulderR.position.set(0.185 * build, 0.1, 0);
+  shoulderR.position.set(0.205 * build, 0.1, 0);
   chest.add(shoulderR);
 
   const elbowL = new THREE.Group();
@@ -415,8 +415,8 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
     // arms swing opposite to the legs, elbows carry the natural bend
     shoulderL.rotation.x = armAmp * swingR - lean * 0.7;
     shoulderR.rotation.x = armAmp * swingL - lean * 0.7;
-    shoulderL.rotation.z = 0.08 + 0.05 * norm;
-    shoulderR.rotation.z = -0.08 - 0.05 * norm;
+    shoulderL.rotation.z = 0.17 + 0.05 * norm;
+    shoulderR.rotation.z = -0.17 - 0.05 * norm;
     const elbowBase = isRun ? 1.35 : 0.22 + 0.28 * norm;
     elbowL.rotation.x = -(elbowBase + 0.35 * Math.max(0, swingR) * (isRun ? 1 : 0.6));
     elbowR.rotation.x = -(elbowBase + 0.35 * Math.max(0, swingL) * (isRun ? 1 : 0.6));
@@ -464,8 +464,8 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
     head.rotation.x = 0;
     shoulderL.rotation.x = 0.02 + breathe * 0.8;
     shoulderR.rotation.x = 0.02 + breathe * 0.8;
-    shoulderL.rotation.z = 0.1;
-    shoulderR.rotation.z = -0.1;
+    shoulderL.rotation.z = 0.2;
+    shoulderR.rotation.z = -0.2;
     elbowL.rotation.x = -0.16 - breathe;
     elbowR.rotation.x = -0.16 - breathe;
     hipL.rotation.x = 0;
