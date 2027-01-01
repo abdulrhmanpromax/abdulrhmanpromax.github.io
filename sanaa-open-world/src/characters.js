@@ -50,7 +50,9 @@ function jointBall(radius, material) {
  * outfit: 'thobe_coat' | 'maawis' | 'thobe_shawl' | 'abaya'
  * seed: varies skin tone, cloth colour, height and build
  */
-export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0) {
+export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
+  const detail = opts.detail || 'high';
+  const cast = detail !== 'low';
   const root = new THREE.Group();
 
   const isAbaya = outfit === 'abaya';
@@ -191,11 +193,13 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0) {
     head.add(jaw);
 
     const nose = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.05, 6), skinMat);
+    if (detail === 'high') {
     nose.rotation.x = Math.PI / 2;
     nose.position.set(0, -0.012, 0.104);
     head.add(nose);
 
     for (const s of [-1, 1]) {
+      if (detail !== 'high') break;
       const eye = new THREE.Mesh(sphere(0.014, 8), mat('#f8fafc', { roughness: 0.3 }));
       eye.position.set(s * 0.038, 0.012, 0.092);
       head.add(eye);
@@ -211,14 +215,17 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0) {
       head.add(ear);
     }
 
+    }
     // trimmed beard
     const beard = new THREE.Mesh(sphere(0.09, 12), hairMat);
     beard.scale.set(0.92, 0.72, 0.9);
     beard.position.set(0, -0.052, 0.018);
     head.add(beard);
-    const moustache = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.012, 0.014), hairMat);
-    moustache.position.set(0, -0.022, 0.1);
-    head.add(moustache);
+    if (detail === 'high') {
+      const moustache = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.012, 0.014), hairMat);
+      moustache.position.set(0, -0.022, 0.1);
+      head.add(moustache);
+    }
 
     // Yemeni ma'sada (عصابة): wound turban over a small skull cap
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.111, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), turbanMat);
@@ -347,6 +354,9 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0) {
     }
   }
 
+  if (!cast) {
+    root.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+  }
   root.scale.setScalar(heightScale);
 
   // ---------------- animation ----------------
@@ -504,7 +514,7 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0) {
  * with distance-driven gait phases so nobody moon-walks.
  */
 export class PedestrianSystem {
-  constructor(scene, world, count = 54) {
+  constructor(scene, world, count = 18) {
     this.world = world;
     this.npcs = [];
     this.time = 0;
@@ -517,7 +527,7 @@ export class PedestrianSystem {
     for (let i = 0; i < count; i++) {
       const road = roads[(i * 7 + 3) % roads.length];
       const outfit = outfits[i % outfits.length];
-      const rig = buildYemeniHuman(outfit, i * 3 + 1);
+      const rig = buildYemeniHuman(outfit, i * 3 + 1, { detail: 'low' });
       scene.add(rig.root);
 
       this.npcs.push({

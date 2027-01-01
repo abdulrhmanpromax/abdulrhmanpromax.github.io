@@ -221,7 +221,7 @@ async function start() {
   vehicles.forEach((v) => v.tryLoadCustomModel(assetLoader));
 
   const traffic = new TrafficSystem(scene, world, assetLoader, 30);
-  const pedestrians = new PedestrianSystem(scene, world, 56);
+  const pedestrians = new PedestrianSystem(scene, world, lowQuality ? 8 : 18);
   const minimap = new Minimap(document.getElementById('minimap'), worldData);
   const audio = new GameAudio();
 

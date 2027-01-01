@@ -794,10 +794,10 @@ export class SanaaWorld {
       if (!poi.n || tooClose(poi.x, poi.z)) continue;
       const road = this.nearestRoad(poi.x, poi.z);
       if (road.dist > 26) continue;   // keep landmarks on the street network, never inside blocks
-      if (isMosque(poi) && mosques < 14) { buildMosque(poi.x, poi.z, poi.n); mosques++; }
-      else if (isFuel(poi) && fuels < 8) { buildFuelStation(poi.x, poi.z, poi.n); fuels++; }
-      else if (isHospital(poi) && hospitals < 8) { buildHospital(poi.x, poi.z, poi.n); hospitals++; }
-      else if (isMarket(poi) && markets < 10) { buildMarketHall(poi.x, poi.z, poi.n); markets++; }
+      if (isMosque(poi) && mosques < 6) { buildMosque(poi.x, poi.z, poi.n); mosques++; }
+      else if (isFuel(poi) && fuels < 3) { buildFuelStation(poi.x, poi.z, poi.n); fuels++; }
+      else if (isHospital(poi) && hospitals < 4) { buildHospital(poi.x, poi.z, poi.n); hospitals++; }
+      else if (isMarket(poi) && markets < 6) { buildMarketHall(poi.x, poi.z, poi.n); markets++; }
     }
     console.log(`[world] landmarks: ${mosques} mosques, ${fuels} fuel, ${hospitals} hospitals, ${markets} markets`);
   }
