@@ -67,7 +67,7 @@ else:
 html_files = []
 for f in sorted(REPO.rglob("*.html")):
     rel = f.relative_to(REPO)
-    if rel.parts[0] in {".git", "drone", "masareefak", "rafiqak", "space-drone-mobile"}:
+    if rel.parts[0] in {".git", "drone", "masareefak", "rafiqak", "space-drone-mobile", "haram-3d", "sanaa-open-world"}:
         continue
     html_files.append(f)
 

@@ -860,7 +860,7 @@
       "واجهة عربية RTL ودعم اللمس على الجوال ولوحة المفاتيح على الكمبيوتر",
       "كود مفتوح المصدر برخصة MIT (مشروع شخصي مستقل غير رسمي)"
     ],
-    "installNote": "يمكنك تشغيل المشروع محلياً من الكود المصدري على GitHub (Three.js + Vite).",
+    "installNote": "افتح الرابط المباشر للتجول ثلاثي الأبعاد داخل المتصفح، أو شغّل الكود المصدري محلياً عبر GitHub.",
     "en": {
       "name": "Al-Masjid an-Nabawi 3D",
       "shortName": "Prophet's Mosque 3D",
@@ -878,12 +878,12 @@
         "Arabic RTL UI with mobile touch controls and desktop keyboard support",
         "MIT open-source codebase (independent, unofficial personal project)"
       ],
-      "installNote": "Clone and run locally from GitHub using Three.js and Vite."
+      "installNote": "Open the live link to explore in 3D right in your browser, or run locally from GitHub."
     },
     "image": "icons/haram-3d.svg",
     "screenshots": [],
     "androidUrl": "",
-    "liveUrl": "",
+    "liveUrl": "https://abdulrhmanpromax.github.io/haram-3d/",
     "githubUrl": "https://github.com/abdulrhmanpromax/haram-3d",
     "repoVisibility": "public"
   },
@@ -912,7 +912,7 @@
       "ملف خريطة مضغوط بحجم 219 KB فقط بدون خادم أو بث خرائط",
       "قيادة مركبات أو مشي مع حركة مرور وتضاريس حقيقية"
     ],
-    "installNote": "المشروع مفتوح المصدر على GitHub (رخصة MIT) ويمكن تشغيله كملفات ثابتة محلياً.",
+    "installNote": "افتح الرابط المباشر لتجربة القيادة في شوارع صنعاء داخل المتصفح، أو شغّل الكود المصدري محلياً.",
     "en": {
       "name": "Sanaa Open World",
       "shortName": "Sanaa 3D",
@@ -930,12 +930,12 @@
         "Compact 219 KB static world.json with zero backend or map tiles",
         "Drive or walk with ambient traffic and real elevation terrain"
       ],
-      "installNote": "Open-source on GitHub (MIT) — runs locally as a static folder."
+      "installNote": "Open the live link to drive around Sanaa in your browser, or run locally from GitHub."
     },
     "image": "icons/sanaa-open-world.svg",
     "screenshots": [],
     "androidUrl": "",
-    "liveUrl": "",
+    "liveUrl": "https://abdulrhmanpromax.github.io/sanaa-open-world/",
     "githubUrl": "https://github.com/abdulrhmanpromax/sanaa-open-world",
     "repoVisibility": "public"
   }
