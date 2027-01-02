@@ -1917,3 +1917,32 @@ body {
   .shot-frame img { height: 260px; }
   .shot-frame.is-landscape img { height: 185px; }
 }
+
+/* Image credits (licensed photos used as cover art) */
+.sc-credit {
+  display: block;
+  margin-top: 14px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+  text-decoration: none;
+  opacity: .85;
+}
+a.sc-credit {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+a.sc-credit:hover { opacity: 1; }
+.shot-credit {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  opacity: .9;
+}
+.shot-credit a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}

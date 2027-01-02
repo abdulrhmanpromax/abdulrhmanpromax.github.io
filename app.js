@@ -315,6 +315,22 @@
     { id: "rafiqak", shot: "screenshots/rafiqak-web.webp", mode: "landscape" },
   ];
 
+  function setShowcaseCredit(p) {
+    const el = document.getElementById("sc-credit");
+    if (!el) return;
+    const cr = p && p.imageCredit;
+    if (!cr) {
+      el.hidden = true;
+      el.removeAttribute("href");
+      el.textContent = "";
+      return;
+    }
+    el.textContent = (currentLang === "en" ? cr.en : cr.ar) || cr.ar || "";
+    if (cr.url) el.href = cr.url;
+    else el.removeAttribute("href");
+    el.hidden = false;
+  }
+
   function selectShowcase(id, instant = false) {
     if (!showcaseTabs || !scIcon || !scTitle || !scTagline || !scDesc || !scActions || !scScreen || !deviceFrame) return;
     const cfg = SHOWCASE_IDS.find((x) => x.id === id) || SHOWCASE_IDS[0];
@@ -344,6 +360,8 @@
     }
     btns.push(`<a class="btn-get btn-get-ghost" href="${esc(rootPrefix)}apps/${esc(p.id)}/">${esc(t("btnDetails"))}</a>`);
     scActions.innerHTML = btns.join("");
+
+    setShowcaseCredit(p);
 
     if (instant) {
       deviceFrame.className = `device-frame ${cfg.mode === "phone" ? "is-phone" : "is-landscape"}`;
@@ -495,7 +513,7 @@
     const shots = p.screenshots && p.screenshots.length ? p.screenshots : [];
     const secondaryTitle = currentLang === "ar" ? p.enName : raw.name;
     const previewHtml = shots.length
-      ? `<div class="screenshots-block"><h3>${esc(t("previewTitle"))}</h3><div class="screenshots-strip">${shots.map((s) => `<button type="button" class="shot-frame ${s.type === "landscape" ? "is-landscape" : ""}" data-zoom="${esc(asset(s.src))}" data-zoom-alt="${esc(s.alt || p.name)}"><img src="${esc(asset(s.src))}" alt="${esc(s.alt || p.name)}" /></button>`).join("")}</div></div>`
+      ? `<div class="screenshots-block"><h3>${esc(t("previewTitle"))}</h3><div class="screenshots-strip">${shots.map((s) => `<button type="button" class="shot-frame ${s.type === "landscape" ? "is-landscape" : ""}" data-zoom="${esc(asset(s.src))}" data-zoom-alt="${esc(s.alt || p.name)}"><img src="${esc(asset(s.src))}" alt="${esc(s.alt || p.name)}" /></button>`).join("")}</div>${p.imageCredit ? `<p class="shot-credit">${esc((currentLang === "en" ? p.imageCredit.en : p.imageCredit.ar) || p.imageCredit.ar || "")}${p.imageCredit.url ? ` · <a href="${esc(p.imageCredit.url)}" target="_blank" rel="noopener noreferrer">${currentLang === "en" ? "Source" : "المصدر"}</a>` : ""}</p>` : ""}</div>`
       : "";
 
     sheetBody.innerHTML = `

@@ -881,6 +881,11 @@
       "installNote": "Open the live link to explore in 3D right in your browser, or run locally from GitHub."
     },
     "image": "screenshots/taybah-cover.jpg",
+    "imageCredit": {
+      "ar": "صورة الغلاف: أحمد سعدون — رخصة CC BY 2.0",
+      "en": "Cover photo: Ahmed Sadoon — CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Umbrellas_at_Prophet%27s_Mosque_in_Medina.jpg"
+    },
     "screenshots": [
       {
         "src": "screenshots/taybah-cover.jpg",
