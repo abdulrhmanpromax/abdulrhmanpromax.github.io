@@ -103,7 +103,6 @@ export class Vehicle {
       jeep: { file: 'jeep.glb', len: 4.8 },
       camry: { file: 'camry.glb', len: 4.7 },
       dabab: { file: 'dabab.glb', len: 3.7 },
-      moto: { file: 'moto.glb', len: 2.1 },
     };
     const spec = specs[this.type];
     if (!spec) return;

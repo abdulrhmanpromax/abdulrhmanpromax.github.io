@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { SanaaWorld } from './world.js?v=75';
-import { addShopfronts } from './cityblocks.js?v=75';
-import { Player } from './player.js?v=75';
-import { Vehicle } from './vehicle.js?v=75';
-import { TrafficSystem } from './traffic.js?v=75';
-import { PedestrianSystem } from './characters.js?v=75';
-import { Minimap } from './minimap.js?v=75';
-import { GameAudio } from './audio.js?v=75';
-import { AssetLoader } from './assets.js?v=75';
-import { Weather } from './weather.js?v=75';
+import { SanaaWorld } from './world.js?v=76';
+import { addShopfronts } from './cityblocks.js?v=76';
+import { Player } from './player.js?v=76';
+import { Vehicle } from './vehicle.js?v=76';
+import { TrafficSystem } from './traffic.js?v=76';
+import { PedestrianSystem } from './characters.js?v=76';
+import { Minimap } from './minimap.js?v=76';
+import { GameAudio } from './audio.js?v=76';
+import { AssetLoader } from './assets.js?v=76';
+import { Weather } from './weather.js?v=76';
 
 const TIME_PRESETS = {
   morning: {
@@ -227,7 +227,31 @@ async function start() {
   const nasr = findAnchor('جولة النصر');
   const sawan = findAnchor('حي سعوان');
 
-  const player = new Player(scene, world, aya.x - 30, aya.z + 34);
+  // Keep the first thing a player sees clear: nudge the spawn off roadside trees and lamp posts
+  const propXZ = [];
+  scene.traverse((o) => {
+    if (!o.isInstancedMesh) return;
+    const gt = o.geometry && o.geometry.type;
+    if (gt !== 'CylinderGeometry' && gt !== 'IcosahedronGeometry') return;
+    const im = o.instanceMatrix.array;
+    for (let i = 0; i < o.count; i += 1) propXZ.push([im[i * 16 + 12], im[i * 16 + 14]]);
+  });
+  const clearOfProps = (x, z) => propXZ.every(([px, pz]) => (px - x) * (px - x) + (pz - z) * (pz - z) > 10);
+  let spawnX = aya.x - 30;
+  let spawnZ = aya.z + 34;
+  if (!clearOfProps(spawnX, spawnZ)) {
+    search: for (let r = 2; r <= 14; r += 2) {
+      for (let a = 0; a < 12; a += 1) {
+        const t = (a / 12) * Math.PI * 2;
+        const x = spawnX + Math.cos(t) * r;
+        const z = spawnZ + Math.sin(t) * r;
+        if (clearOfProps(x, z)) { spawnX = x; spawnZ = z; break search; }
+      }
+    }
+    console.log(`[spawn] moved to a clear spot: ${spawnX.toFixed(1)}, ${spawnZ.toFixed(1)}`);
+  }
+
+  const player = new Player(scene, world, spawnX, spawnZ);
 
   // 5 Real Sculpted GLB Vehicles ready to drive!
   const vehicles = [

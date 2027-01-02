@@ -8,7 +8,7 @@ import {
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=75';
+} from './textures.js?v=76';
 
 const ROAD_WIDTHS = {
   motorway: 15,
