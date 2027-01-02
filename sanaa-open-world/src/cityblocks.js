@@ -11,7 +11,7 @@ import { createYemeniFacadeMaterials } from './textures.js';
  * continuous street wall instead of scattered crates.
  */
 
-const WALL_TILE_W = 10.0;     // one facade tile = 10 m of wall
+const WALL_TILE_W = 7.0;      // one facade tile = 7 m of wall (5 arched windows)
 const FLOOR_H = 3.15;         // one texture floor = 3.15 m
 const FLOORS_PER_TILE = 4;
 
@@ -86,7 +86,11 @@ export function buildPolygonCity(world, data, opts = {}) {
     for (const [x, z] of pts) groundY = Math.min(groundY, world.getElevation(x, z));
     const topY = groundY + h;
     const floors = Math.max(1, Math.round(h / FLOOR_H));
-    const vTop = floors / FLOORS_PER_TILE;
+    // always show at least one whole tile, so the qamariya windows and the white gypsum
+    // ornament are on every wall — a 2-storey house was showing only the plain stone base
+    // one texture floor per real floor, starting above the plain stone base strip
+    const vBase = 0.2;
+    const vTop = vBase + Math.max(1.1, floors / FLOORS_PER_TILE);
 
     const b = buckets[style];
     const wallBase = b.pos.length / 3;
@@ -105,13 +109,14 @@ export function buildPolygonCity(world, data, opts = {}) {
       const y1 = topY;
       const base = b.pos.length / 3;
       b.pos.push(x1, y0, z1, x2, y0, z2, x2, y1, z2, x1, y1, z1);
-      b.uv.push(u0, 0, u1, 0, u1, vTop, u0, vTop);
+      // skip the plain stone/shop base band of the texture: windows start at street level
+      b.uv.push(u0, vBase, u1, vBase, u1, vTop, u0, vTop);
       b.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
 
       // stone plinth along the same edge
       const pb = plinth.pos.length / 3;
       const inX = (x1 + x2) / 2;
-      plinth.pos.push(x1, groundY - 1.2, z1, x2, groundY - 1.2, z2, x2, groundY + 0.9, z2, x1, groundY + 0.9, z1);
+      plinth.pos.push(x1, groundY - 1.2, z1, x2, groundY - 1.2, z2, x2, groundY + 0.45, z2, x1, groundY + 0.45, z1);
       plinth.uv.push(0, 0, 1, 0, 1, 1, 0, 1);
       plinth.idx.push(pb, pb + 1, pb + 2, pb, pb + 2, pb + 3);
       void inX;
@@ -206,4 +211,99 @@ export function buildPolygonCity(world, data, opts = {}) {
   world.buildingStats = { built, skippedRoad, total: list.length };
   console.log(`[city] ${built} real footprint buildings (${skippedRoad} skipped on the tarmac of ${list.length})`);
   return world.buildingStats;
+}
+
+/**
+ * Real Sana'a photographs on the shopfronts along the main streets.
+ * Only buildings whose wall actually faces a main road get one, so the photos read as
+ * shop windows on the street you are driving down, not as billboards in a field.
+ */
+export async function addShopfronts(world, list, urls) {
+  const loader = new THREE.TextureLoader();
+  const textures = [];
+  for (const u of urls) {
+    try {
+      const t = await loader.loadAsync(u);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      textures.push(t);
+    } catch { /* keep going with the ones that loaded */ }
+  }
+  if (!textures.length) return;
+
+  const buckets = textures.map(() => ({ pos: [], uv: [], idx: [] }));
+  let count = 0;
+
+  for (let i = 0; i < list.length; i++) {
+    const flat = list[i][0];
+    if (!flat || flat.length < 6) continue;
+    const pts = decode(flat);
+    const [cx, cz] = centroid(pts);
+    const road = world.nearestRoad(cx, cz);
+    if (road.dist > 26 || road.halfWidth < 4) continue;
+
+    // the edge that looks at the street
+    let best = -1;
+    let bestD = Infinity;
+    for (let e = 0; e < pts.length; e++) {
+      const [x1, z1] = pts[e];
+      const [x2, z2] = pts[(e + 1) % pts.length];
+      const d = distToSeg(cx + (road.dist > 0 ? 0 : 0), cz, x1, z1, x2, z2);
+      const mid = [(x1 + x2) / 2, (z1 + z2) / 2];
+      const dm = Math.hypot(mid[0] - cx, mid[1] - cz);
+      if (dm < bestD && Math.hypot(x2 - x1, z2 - z1) > 3) { bestD = dm; best = e; void d; }
+    }
+    if (best < 0) continue;
+
+    const [x1, z1] = pts[best];
+    const [x2, z2] = pts[(best + 1) % pts.length];
+    const len = Math.hypot(x2 - x1, z2 - z1);
+    if (len < 3.5) continue;
+    const ux = (x2 - x1) / len;
+    const uz = (z2 - z1) / len;
+    const mx = (x1 + x2) / 2;
+    const mz = (z1 + z2) / 2;
+    if (world.nearestRoad(mx, mz).dist > road.halfWidth + 14) continue;
+
+    // outward normal (away from the footprint centre)
+    let nx = -uz;
+    let nz = ux;
+    if ((mx - cx) * nx + (mz - cz) * nz < 0) { nx = -nx; nz = -nz; }
+
+    const w = Math.min(len - 0.6, 7.5);
+    const h = 2.9;
+    const y0 = world.getElevation(mx, mz) + 0.05;
+    const ox = mx + nx * 0.09;
+    const oz = mz + nz * 0.09;
+    const hx = (ux * w) / 2;
+    const hz = (uz * w) / 2;
+
+    const b = buckets[i % buckets.length];
+    const base = b.pos.length / 3;
+    b.pos.push(
+      ox - hx, y0, oz - hz,
+      ox + hx, y0, oz + hz,
+      ox + hx, y0 + h, oz + hz,
+      ox - hx, y0 + h, oz - hz
+    );
+    b.uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+    b.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    count++;
+  }
+
+  buckets.forEach((b, i) => {
+    if (!b.idx.length) return;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
+    g.setIndex(b.idx);
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
+      map: textures[i], roughness: 0.9, side: THREE.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: -3,
+    }));
+    m.name = 'shopfronts';
+    world.scene.add(m);
+  });
+  console.log(`[city] ${count} real-photo shopfronts on the main streets`);
 }

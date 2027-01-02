@@ -1,13 +1,14 @@
 import * as THREE from 'three';
-import { SanaaWorld } from './world.js?v=72';
-import { Player } from './player.js?v=72';
-import { Vehicle } from './vehicle.js?v=72';
-import { TrafficSystem } from './traffic.js?v=72';
-import { PedestrianSystem } from './characters.js?v=72';
-import { Minimap } from './minimap.js?v=72';
-import { GameAudio } from './audio.js?v=72';
-import { AssetLoader } from './assets.js?v=72';
-import { Weather } from './weather.js?v=72';
+import { SanaaWorld } from './world.js?v=73';
+import { addShopfronts } from './cityblocks.js?v=73';
+import { Player } from './player.js?v=73';
+import { Vehicle } from './vehicle.js?v=73';
+import { TrafficSystem } from './traffic.js?v=73';
+import { PedestrianSystem } from './characters.js?v=73';
+import { Minimap } from './minimap.js?v=73';
+import { GameAudio } from './audio.js?v=73';
+import { AssetLoader } from './assets.js?v=73';
+import { Weather } from './weather.js?v=73';
 
 const TIME_PRESETS = {
   morning: {
@@ -212,6 +213,15 @@ async function start() {
     polyBuildings,
     mountainGrid,
   });
+
+  if (polyBuildings) {
+    addShopfronts(world, polyBuildings.b || [], [
+      './assets/photos/shop/shop00.jpg', './assets/photos/shop/shop01.jpg',
+      './assets/photos/shop/shop02.jpg', './assets/photos/shop/shop03.jpg',
+      './assets/photos/shop/shop04.jpg', './assets/photos/shop/shop06.jpg',
+      './assets/photos/shop/shop07.jpg',
+    ]).catch(() => {});
+  }
 
   const findAnchor = (name) => worldData.anchors.find((a) => a.name === name) || worldData.anchors[0];
   const aya = findAnchor('جولة آية');

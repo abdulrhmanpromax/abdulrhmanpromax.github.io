@@ -321,9 +321,14 @@ export function createYemeniFacadeMaterials() {
     const map = new THREE.CanvasTexture(c);
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 8;
+    // walls are longer than one tile: without repeat the last column smears into a blank wall
+    map.wrapS = THREE.RepeatWrapping;
+    map.wrapT = THREE.RepeatWrapping;
 
     const emissiveMap = new THREE.CanvasTexture(emC);
     emissiveMap.colorSpace = THREE.SRGBColorSpace;
+    emissiveMap.wrapS = THREE.RepeatWrapping;
+    emissiveMap.wrapT = THREE.RepeatWrapping;
 
     return new THREE.MeshStandardMaterial({
       map,
