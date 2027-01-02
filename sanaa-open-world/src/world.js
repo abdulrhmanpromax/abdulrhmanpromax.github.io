@@ -8,7 +8,7 @@ import {
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=73';
+} from './textures.js?v=74';
 
 const ROAD_WIDTHS = {
   motorway: 15,
@@ -1117,22 +1117,7 @@ export class SanaaWorld {
       this.scene.add(trunkInst, crownInst);
     }
 
-    // Red/Maroon Yemeni Market Shop Awnings (مظلات المحلات اليمنية)
-    if (awningPositions.length) {
-      const awningMat = new THREE.MeshStandardMaterial({ color: '#8b1e1e', roughness: 0.85, side: THREE.DoubleSide });
-      const awningInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.1, 3.1), awningMat, awningPositions.length);
-      awningInst.castShadow = true;
-      awningPositions.forEach((ap, idx) => {
-        const y = this.getElevation(ap.x, ap.z);
-        dummy.position.set(ap.x, y + 3.6, ap.z);
-        dummy.rotation.set(0, ap.rotY, ap.side * 0.28);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        awningInst.setMatrixAt(idx, dummy.matrix);
-      });
-      awningInst.instanceMatrix.needsUpdate = true;
-      this.scene.add(awningInst);
-    }
+    // (awnings now come from the shopfront pass, bolted to the real walls)
 
     // Large Roadside Billboards (لوحات إعلانية على الشارع العام مثل محاكي اليمن)
     const boardMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.6 });

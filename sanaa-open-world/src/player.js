@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildYemeniHuman } from './characters.js?v=73';
+import { buildYemeniHuman } from './characters.js?v=74';
 
 /**
  * The player: a Sana'ani character with a real articulated rig and a distance-driven

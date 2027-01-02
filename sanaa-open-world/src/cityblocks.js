@@ -232,27 +232,33 @@ export async function addShopfronts(world, list, urls) {
   if (!textures.length) return;
 
   const buckets = textures.map(() => ({ pos: [], uv: [], idx: [] }));
+  const awn = { pos: [], uv: [], idx: [] };
   let count = 0;
 
   for (let i = 0; i < list.length; i++) {
     const flat = list[i][0];
     if (!flat || flat.length < 6) continue;
     const pts = decode(flat);
+    if (pts.length < 3) continue;
+    if (polygonArea(pts) < (world.quality === 'low' ? 70 : 26)) continue;   // this house was not built
     const [cx, cz] = centroid(pts);
     const road = world.nearestRoad(cx, cz);
     if (road.dist > 26 || road.halfWidth < 4) continue;
+    // same rule the walls use: a house that sits on the tarmac is not in the scene
+    if (road.dist < road.halfWidth + 0.4) continue;
+    if (Math.abs(cx) > world.halfW + 40 || Math.abs(cz) > world.halfH + 40) continue;
 
-    // the edge that looks at the street
+    // the edge that actually faces the street: shortest distance from its midpoint to the road
     let best = -1;
     let bestD = Infinity;
     for (let e = 0; e < pts.length; e++) {
       const [x1, z1] = pts[e];
       const [x2, z2] = pts[(e + 1) % pts.length];
-      const d = distToSeg(cx + (road.dist > 0 ? 0 : 0), cz, x1, z1, x2, z2);
-      const mid = [(x1 + x2) / 2, (z1 + z2) / 2];
-      const dm = Math.hypot(mid[0] - cx, mid[1] - cz);
-      if (dm < bestD && Math.hypot(x2 - x1, z2 - z1) > 3) { bestD = dm; best = e; void d; }
+      if (Math.hypot(x2 - x1, z2 - z1) < 3.5) continue;
+      const d = world.nearestRoad((x1 + x2) / 2, (z1 + z2) / 2).dist;
+      if (d < bestD) { bestD = d; best = e; }
     }
+    if (bestD > 12) continue;
     if (best < 0) continue;
 
     const [x1, z1] = pts[best];
@@ -273,8 +279,8 @@ export async function addShopfronts(world, list, urls) {
     const w = Math.min(len - 0.6, 7.5);
     const h = 2.9;
     const y0 = world.getElevation(mx, mz) + 0.05;
-    const ox = mx + nx * 0.09;
-    const oz = mz + nz * 0.09;
+    const ox = mx + nx * 0.32;   // clear of the stone plinth so the photo is never buried in the wall
+    const oz = mz + nz * 0.32;
     const hx = (ux * w) / 2;
     const hz = (uz * w) / 2;
 
@@ -289,6 +295,17 @@ export async function addShopfronts(world, list, urls) {
     b.uv.push(0, 0, 1, 0, 1, 1, 0, 1);
     b.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
     count++;
+
+    // a canvas awning over the shop, bolted to the same wall (no more awnings floating in the road)
+    const ay = y0 + h + 0.15;
+    const depth = 1.15;
+    const ab = awn.pos.length / 3;
+    const ax0 = ox - hx, az0 = oz - hz, ax1 = ox + hx, az1 = oz + hz;
+    const bx0 = ax0 + nx * depth, bz0 = az0 + nz * depth;
+    const bx1 = ax1 + nx * depth, bz1 = az1 + nz * depth;
+    awn.pos.push(ax0, ay, az0, ax1, ay, az1, bx1, ay + 0.42, bz1, bx0, ay + 0.42, bz0);
+    awn.uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+    awn.idx.push(ab, ab + 1, ab + 2, ab, ab + 2, ab + 3);
   }
 
   buckets.forEach((b, i) => {
@@ -305,5 +322,17 @@ export async function addShopfronts(world, list, urls) {
     m.name = 'shopfronts';
     world.scene.add(m);
   });
-  console.log(`[city] ${count} real-photo shopfronts on the main streets`);
+  if (awn.idx.length) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(awn.pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(awn.uv, 2));
+    g.setIndex(awn.idx);
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
+      color: '#8b1e1e', roughness: 0.88, side: THREE.DoubleSide,
+    }));
+    m.name = 'shop-awnings';
+    world.scene.add(m);
+  }
+  console.log(`[city] ${count} real-photo shopfronts + awnings on the main streets`);
 }
