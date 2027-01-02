@@ -220,19 +220,23 @@
   });
 
   /* ---------- offline ---------- */
-  var CACHE = 'quran-v4';
   var TOTAL = 114;
   function setNote(t) { elNote.textContent = t; }
   function readyNote() { store('q.ready', '1'); setNote('متاح بدون إنترنت ✓ · النص من مشروع تنزيل بخط عثماني حفص'); }
   function cacheState() {
     if (!('caches' in window)) return Promise.resolve(null);
-    return caches.open(CACHE).then(function (c) {
-      return Promise.all([c.match('offline-ready.txt'), c.keys()]).then(function (r) {
-        if (r[0]) return { ready: true, done: TOTAL };
-        var done = 0;
-        for (var i = 0; i < r[1].length; i++) { if (/\/data\/s\/\d+\.json$/.test(r[1][i].url)) done++; }
-        return { ready: false, done: done };
-      });
+    return caches.keys().then(function (names) {
+      var best = { ready: false, done: 0 };
+      return Promise.all(names.map(function (n) {
+        return caches.open(n).then(function (c) {
+          return Promise.all([c.match('offline-ready.txt'), c.keys()]).then(function (r) {
+            var done = 0;
+            for (var i = 0; i < r[1].length; i++) { if (/\/data\/s\/\d+\.json$/.test(r[1][i].url)) done++; }
+            if (r[0]) best.ready = true;
+            if (done > best.done) best.done = done;
+          });
+        }).catch(function () {});
+      })).then(function () { return best; });
     }).catch(function () { return null; });
   }
   var tries = 0;

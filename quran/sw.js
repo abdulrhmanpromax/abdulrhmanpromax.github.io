@@ -1,5 +1,5 @@
 /* Quran reader — offline cache. Bump VERSION to ship changes. */
-var VERSION = 'quran-v3';
+var VERSION = 'quran-v4';
 var MARK = 'offline-ready.txt';
 var TOTAL = 114;
 var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
