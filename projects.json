@@ -1003,7 +1003,7 @@
     "name": "أسرار الاشتراكات الرقمية — كتاب 2027",
     "enName": "Foon Store Digital Subscriptions Playbook",
     "shortName": "أسرار الاشتراكات الرقمية",
-    "tagline": "دليل عملي من 31 صفحة وسبعة أبواب لبناء متجر اشتراكات رقمي",
+    "tagline": "دليل عملي من 84 صفحة وتسعة أبواب لبناء متجر اشتراكات رقمي",
     "category": "web",
     "tags": [
       "كتاب",
@@ -1011,34 +1011,34 @@
       "اشتراكات"
     ],
     "platform": "PDF / كتاب رقمي",
-    "version": "الإصدار الأول 2027",
-    "apkSize": "3.2 MB",
+    "version": "الإصدار الثاني 2027",
+    "apkSize": "4.8 MB",
     "apkFileName": "foon-store-subscriptions-book-2027.pdf",
     "needsAccount": "لا يحتاج حساباً — تحميل مباشر",
-    "description": "كتاب رقمي من 31 صفحة وسبعة أبواب يشرح بناء متجر اشتراكات رقمي من الصفر: التجارة الرقمية والتأسيس، تفعيل الاشتراكات والبرامج، الموردون ومواقع الجملة، دعم الحسابات والتوثيق، الحماية وفك الحظر، الألعاب والأرقام والأدوات، والتسويق ومضاعفة المبيعات — بأرقام وأسعار من السوق نفسه ونماذج جاهزة للنسخ.",
+    "description": "كتاب رقمي من 84 صفحة وتسعة أبواب يشرح بناء متجر اشتراكات رقمي من الصفر: التجارة الرقمية والتأسيس، تفعيل الاشتراكات والبرامج، الموردون ومواقع الجملة، دعم الحسابات والتوثيق، الحماية وفك الحظر، الألعاب والأرقام والأدوات، التسويق ومضاعفة المبيعات، خدمة العملاء والأتمتة، القانون والضرائب والأخلاقيات — بمصادر مفحوصة ومحدّثة في يناير 2027 ونماذج جاهزة للنسخ.",
     "features": [
-      "سبعة أبواب من التأسيس إلى مضاعفة المبيعات",
-      "أرقام وأسعار ومصادر من السوق نفسه، لا كلام نظري",
+      "تسعة أبواب من التأسيس إلى مضاعفة المبيعات",
+      "أرقام وأسعار ومصادر مفحوصة ومحدّثة في يناير 2027",
       "نماذج جاهزة للنسخ: قالب وصف منتج، رسائل تسليم، وصيغ مخاطبة المشاهير",
-      "خطوات قابلة للتنفيذ في نفس اليوم وخطة واضحة لأول أسبوع"
+      "الإصدار الثاني يضيف بابي خدمة العملاء والأتمتة، والقانون والضرائب والأخلاقيات"
     ],
     "installNote": "اضغط «تحميل» لتنزيل الكتاب بصيغة PDF مباشرة.",
     "en": {
       "name": "Foon Store Digital Subscriptions Playbook 2027",
       "shortName": "Digital Subscriptions Playbook",
-      "tagline": "A 31-page, seven-chapter practical guide to building a digital subscriptions store",
+      "tagline": "An 84-page, nine-chapter practical guide to building a digital subscriptions store",
       "tags": [
         "Book",
         "Digital Commerce",
         "Subscriptions"
       ],
       "needsAccount": "No account required — direct download",
-      "description": "A 31-page digital book in seven chapters on building a digital subscriptions store from scratch: digital commerce foundations, activating subscriptions and software, suppliers and wholesale sources, account support and verification, protection and unblocking, games, numbers and tools, and marketing that multiplies sales — with real market numbers and ready-to-copy templates.",
+      "description": "An 84-page digital book in nine chapters on building a digital subscriptions store from scratch: digital commerce foundations, activating subscriptions and software, suppliers and wholesale sources, account support and verification, protection and unblocking, games, numbers and tools, marketing that multiplies sales, customer service and automation, and law, taxes and ethics — with verified sources updated in January 2027 and ready-to-copy templates.",
       "features": [
-        "Seven chapters from setup to multiplying sales",
-        "Real market numbers, prices and sources instead of theory",
+        "Nine chapters from setup to multiplying sales",
+        "Verified market numbers and sources updated January 2027",
         "Ready-to-copy templates: product description, delivery messages, influencer outreach",
-        "Same-day executable steps and a clear first-week plan"
+        "The second edition adds customer service & automation and law, taxes & ethics"
       ],
       "installNote": "Tap Download to get the PDF directly."
     },
