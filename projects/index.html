@@ -476,5 +476,13 @@
     }
   })();
   </script>
+  <script>
+    /* A project card opens its live site directly (no intermediate page). */
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-stop]')) return;
+      var el = e.target.closest('[data-live]');
+      if (el && el.dataset.live) window.open(el.dataset.live, '_blank', 'noopener');
+    });
+  </script>
 </body>
 </html>
