@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>القرآن الكريم — قراءة سريعة بدون إنترنت</title>
+<meta name="description" content="المصحف كامل بخط عثماني حفص في صفحة واحدة خفيفة: افتح واقرأ مباشرة، بلا إعلانات ولا حساب، ويُحفظ على جهازك فيعمل بدون إنترنت بعد أول زيارة." />
+<link rel="canonical" href="https://abdulrhmanpromax.github.io/quran/" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#0d0d0f" />
+<meta name="color-scheme" content="dark light" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.png" type="image/png" />
+<link rel="apple-touch-icon" href="icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="القرآن" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="preload" href="fonts/uthmanic-hafs.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="preload" href="data/index.json" as="fetch" crossorigin />
+<link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"القرآن الكريم — قراءة بدون إنترنت","url":"https://abdulrhmanpromax.github.io/quran/","description":"قارئ قرآن كامل بخط عثماني حفص يعمل بدون إنترنت بعد أول زيارة.","inLanguage":"ar","applicationCategory":"ReferenceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern browser with JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"عبدالرحمن الذرحاني","url":"https://abdulrhmanpromax.github.io/"}}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./" id="brand"><span class="brand-dot" aria-hidden="true"></span><span>القرآن</span></a>
+  <div class="tools">
+    <button class="tb" id="btn-font-dec" type="button" aria-label="تصغير الخط">أ−</button>
+    <button class="tb" id="btn-font-inc" type="button" aria-label="تكبير الخط">أ+</button>
+    <button class="tb" id="btn-theme" type="button" aria-label="تبديل المظهر">مظهر</button>
+    <button class="tb tb-strong" id="btn-index" type="button" aria-label="فهرس السور">فهرس السور</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="shead">
+    <h1 id="surah-title">سورة الفاتحة</h1>
+    <p class="smeta" id="surah-meta">مكية · ٧ آيات</p>
+    <p class="bism" id="bismillah" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  </div>
+  <div class="ayahs" id="ayahs" aria-live="polite"></div>
+  <nav class="snav" aria-label="التنقل بين السور">
+    <a class="sn" id="prev-surah" href="#/" hidden></a>
+    <a class="sn sn-next" id="next-surah" href="#/" hidden></a>
+  </nav>
+  <p class="note" id="note">النص بخط عثماني حفص (مجمع الملك فهد لطباعة المصحف الشريف).</p>
+</main>
+<div class="ov" id="overlay" hidden>
+  <div class="ov-top">
+    <input id="q" type="search" placeholder="ابحث عن سورة…" aria-label="ابحث عن سورة" autocomplete="off" />
+    <button class="tb" id="btn-close" type="button" aria-label="إغلاق الفهرس">إغلاق</button>
+  </div>
+  <button class="resume" id="resume" type="button" hidden></button>
+  <div class="slist" id="slist"></div>
+</div>
+<div class="chip" id="chip" hidden>
+  <span class="chip-ref" id="chip-ref"></span>
+  <button class="chip-btn" id="chip-copy" type="button">نسخ</button>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
