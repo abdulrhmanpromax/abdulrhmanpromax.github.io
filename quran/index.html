@@ -17,25 +17,29 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="preload" href="fonts/uthmanic-hafs.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="preload" href="data/index.json" as="fetch" crossorigin />
+<script>try{var p=localStorage.getItem("q.theme")||"auto";var d=p==="auto"?((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"ivory"):p;document.documentElement.setAttribute("data-theme",d);var f=parseFloat(localStorage.getItem("q.fs"));if(f)document.documentElement.style.setProperty("--qfs",f+"rem");}catch(e){}</script>
 <link rel="stylesheet" href="styles.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"القرآن الكريم — قراءة بدون إنترنت","url":"https://abdulrhmanpromax.github.io/quran/","description":"قارئ قرآن كامل بخط عثماني حفص يعمل بدون إنترنت بعد أول زيارة.","inLanguage":"ar","applicationCategory":"ReferenceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern browser with JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"عبدالرحمن الذرحاني","url":"https://abdulrhmanpromax.github.io/"}}
 </script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+
 <header class="bar">
   <a class="brand" href="./" id="brand"><span class="brand-dot" aria-hidden="true"></span><span>القرآن</span></a>
   <div class="tools">
-    <button class="tb" id="btn-font-dec" type="button" aria-label="تصغير الخط">أ−</button>
-    <button class="tb" id="btn-font-inc" type="button" aria-label="تكبير الخط">أ+</button>
-    <button class="tb" id="btn-theme" type="button" aria-label="تبديل المظهر">مظهر</button>
+    <button class="tb" id="btn-settings" type="button" aria-label="الإعدادات">إعدادات</button>
     <button class="tb tb-strong" id="btn-index" type="button" aria-label="فهرس السور">فهرس السور</button>
   </div>
 </header>
+
 <main class="wrap">
   <div class="shead">
+    <p class="skicker" id="surah-kicker">السورة ١</p>
     <h1 id="surah-title">سورة الفاتحة</h1>
     <p class="smeta" id="surah-meta">مكية · ٧ آيات</p>
+    <div class="orn" aria-hidden="true">۞</div>
     <p class="bism" id="bismillah" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
   </div>
   <div class="ayahs" id="ayahs" aria-live="polite"></div>
@@ -43,8 +47,9 @@
     <a class="sn" id="prev-surah" href="#/" hidden></a>
     <a class="sn sn-next" id="next-surah" href="#/" hidden></a>
   </nav>
-  <p class="note" id="note">النص بخط عثماني حفص (مجمع الملك فهد لطباعة المصحف الشريف).</p>
+  <p class="note" id="note">النص القرآني من مشروع تنزيل (tanzil.net) بخط عثماني حفص من مجمع الملك فهد لطباعة المصحف الشريف.</p>
 </main>
+
 <div class="ov" id="overlay" hidden>
   <div class="ov-top">
     <input id="q" type="search" placeholder="ابحث عن سورة…" aria-label="ابحث عن سورة" autocomplete="off" />
@@ -53,10 +58,36 @@
   <button class="resume" id="resume" type="button" hidden></button>
   <div class="slist" id="slist"></div>
 </div>
+
+<div class="sheet-wrap" id="settings" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="sheet-head">
+      <h2 id="settings-title">الإعدادات</h2>
+      <button class="tb" id="btn-settings-close" type="button" aria-label="إغلاق">إغلاق</button>
+    </div>
+    <p class="sheet-label">المظهر</p>
+    <div class="seg" id="theme-seg">
+      <button type="button" data-theme-pref="auto">تلقائي</button>
+      <button type="button" data-theme-pref="dark">داكن</button>
+      <button type="button" data-theme-pref="ivory">فاتح</button>
+    </div>
+    <p class="sheet-hint" id="theme-hint">تلقائي يتبع إعداد الوضع الليلي في جهازك.</p>
+    <p class="sheet-label">حجم خط المصحف</p>
+    <div class="size-row">
+      <button class="tb" id="btn-font-dec" type="button" aria-label="تصغير الخط">أ−</button>
+      <span class="size-val" id="size-val">١٠٠٪</span>
+      <button class="tb" id="btn-font-inc" type="button" aria-label="تكبير الخط">أ+</button>
+    </div>
+    <p class="sample" id="sample">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <p class="sheet-hint">يُحفظ اختيارك على جهازك.</p>
+  </div>
+</div>
+
 <div class="chip" id="chip" hidden>
   <span class="chip-ref" id="chip-ref"></span>
   <button class="chip-btn" id="chip-copy" type="button">نسخ</button>
 </div>
+
 <script src="app.js" defer></script>
 </body>
 </html>

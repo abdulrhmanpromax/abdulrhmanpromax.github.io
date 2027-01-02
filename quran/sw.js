@@ -1,8 +1,10 @@
 /* Quran reader — offline cache. Bump VERSION to ship changes. */
-var VERSION = 'quran-v1';
+var VERSION = 'quran-v3';
+var MARK = 'offline-ready.txt';
+var TOTAL = 114;
 var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './data/index.json', './icon.png', './fonts/uthmanic-hafs.ttf',
-  './fonts/rubik-arabic.woff2', './fonts/rubik-latin.woff2'];
+  './fonts/rubik-arabic.woff2', './fonts/rubik-latin.woff2', './fonts/amiri-quran.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
@@ -16,41 +18,53 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }).then(function () { prefetchAll(); }));
 });
 
-function prefetchAll() {
-  var TOTAL = 114, done = 0, queue = [];
-  for (var i = 1; i <= TOTAL; i++) queue.push('data/s/' + i + '.json');
-  var c;
-  caches.open(VERSION).then(function (cache) {
-    c = cache;
-    var workers = [];
-    var running = 0, idx = 0;
-    function next() {
-      if (idx >= queue.length) return Promise.resolve();
-      var url = queue[idx++];
-      running++;
-      return c.match(url).then(function (hit) {
-        if (hit) { done++; return; }
-        return fetch(url, { cache: 'no-cache' }).then(function (r) {
-          if (r && r.ok) return c.put(url, r.clone());
-        }).catch(function () {}).then(function () { done++; });
-      }).then(function () {
-        running--;
-        if (done % 20 === 0) broadcast({ type: 'progress', done: done, total: TOTAL });
-        return next();
-      });
-    }
-    for (var k = 0; k < 4; k++) workers.push(next());
-    Promise.all(workers).then(function () {
-      broadcast({ type: 'progress', done: TOTAL, total: TOTAL });
-      broadcast({ type: 'ready' });
-    });
-  });
-}
-
 function broadcast(msg) {
   self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
     list.forEach(function (client) { client.postMessage(msg); });
   });
+}
+
+var prefetching = false;
+
+async function prefetchAll() {
+  if (prefetching) return;
+  prefetching = true;
+  var cache = await caches.open(VERSION);
+  var queue = [];
+  for (var i = 1; i <= TOTAL; i++) queue.push('data/s/' + i + '.json');
+  var next = 0, ok = 0, fails = [];
+
+  async function worker() {
+    while (next < queue.length) {
+      var url = queue[next++];
+      try {
+        if (await cache.match(url)) { ok++; continue; }
+        var res = await fetch(url, { cache: 'no-cache' });
+        if (!res || !res.ok) throw new Error('bad response');
+        await cache.put(url, res.clone());
+        ok++;
+      } catch (err) { fails.push(url); }
+      if (ok % 20 === 0) broadcast({ type: 'progress', done: ok, total: TOTAL });
+    }
+  }
+
+  await Promise.all([worker(), worker(), worker(), worker()]);
+
+  for (var j = 0; j < fails.length; j++) {
+    try {
+      var r = await fetch(fails[j], { cache: 'no-cache' });
+      if (r && r.ok) { await cache.put(fails[j], r.clone()); ok++; }
+    } catch (e2) {}
+  }
+
+  prefetching = false;
+  if (ok >= TOTAL) {
+    await cache.put(MARK, new Response('1', { headers: { 'content-type': 'text/plain' } }));
+    broadcast({ type: 'progress', done: TOTAL, total: TOTAL });
+    broadcast({ type: 'ready' });
+  } else {
+    setTimeout(prefetchAll, 15000);
+  }
 }
 
 self.addEventListener('fetch', function (e) {
