@@ -461,10 +461,10 @@
       : `<img class="app-icon" src="${esc(asset(p.icon))}" alt="${esc(p.name)}" loading="lazy" width="62" height="62" />`;
 
     return `
-      <article class="app-row interactive-surface" ${preferWeb ? "" : `id="${esc(p.id)}"`} data-open="${esc(p.id)}">
-        <a href="${detailUrl}" class="app-icon-link" data-stop aria-label="${esc(p.name)}">${iconEl}</a>
+      <article class="app-row interactive-surface" ${preferWeb ? "" : `id="${esc(p.id)}"`} ${hasWeb ? `data-live="${esc(p.liveUrl)}"` : `data-open="${esc(p.id)}"`}>
+        <a href="${hasWeb ? esc(p.liveUrl) : detailUrl}" ${hasWeb ? 'target="_blank" rel="noopener noreferrer"' : ""} class="app-icon-link" data-stop aria-label="${esc(p.name)}">${iconEl}</a>
         <div class="app-info">
-          <h3><a href="${detailUrl}" class="app-title-link" data-stop>${esc(p.shortName || p.name)}</a></h3>
+          <h3><a href="${hasWeb ? esc(p.liveUrl) : detailUrl}" ${hasWeb ? 'target="_blank" rel="noopener noreferrer"' : ""} class="app-title-link" data-stop>${esc(p.shortName || p.name)}</a></h3>
           <p class="app-sub">${esc(p.tagline)}</p>
           <div class="app-tags">
             <span class="tag">${esc((p.tags && p.tags[0]) || p.platform)}</span>
@@ -614,6 +614,8 @@
       lightbox.showModal();
       return;
     }
+    const liveEl = e.target.closest("[data-live]");
+    if (liveEl && liveEl.dataset.live) { window.open(liveEl.dataset.live, "_blank", "noopener"); return; }
     const openEl = e.target.closest("[data-open]");
     if (openEl) openSheet(openEl.dataset.open);
   });
