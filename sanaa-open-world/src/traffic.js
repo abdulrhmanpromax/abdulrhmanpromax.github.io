@@ -97,6 +97,8 @@ export class TrafficSystem {
       const side = i % 2 === 0 ? 1 : -1;
       const px = s.x + perpX * side * (s.halfW + 1.9);
       const pz = s.z + perpZ * side * (s.halfW + 1.9);
+      // never park on top of the player: the camera would start inside a car
+      if (Math.hypot(px - fx, pz - fz) < 16) continue;
       const py = this.world.surfaceHeight ? this.world.surfaceHeight(px, pz) : this.world.getElevation(px, pz);
 
       const group = new THREE.Group();
