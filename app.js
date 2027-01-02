@@ -304,6 +304,8 @@
 
   // Interactive Showcase (Strictly non-commercial projects)
   const SHOWCASE_IDS = [
+    { id: "haram-3d", shot: "screenshots/taybah-cover.jpg", mode: "landscape" },
+    { id: "sanaa-open-world", shot: "screenshots/sanaa-city-cover.jpg", mode: "landscape" },
     { id: "masareefak-ai", shot: "screenshots/masareefak-mob.webp", mode: "phone" },
     { id: "yawmiyat-alqudwat", shot: "screenshots/yawmiyat-mob.webp", mode: "phone" },
     { id: "noirflow", shot: "images/noirflow.webp", mode: "landscape" },
