@@ -94,10 +94,10 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
   neck.add(head);
 
   const shoulderL = new THREE.Group();
-  shoulderL.position.set(-0.205 * build, 0.1, 0);
+  shoulderL.position.set(-0.225 * build, 0.1, 0);
   chest.add(shoulderL);
   const shoulderR = new THREE.Group();
-  shoulderR.position.set(0.205 * build, 0.1, 0);
+  shoulderR.position.set(0.225 * build, 0.1, 0);
   chest.add(shoulderR);
 
   const elbowL = new THREE.Group();
@@ -150,7 +150,7 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
   abdomen.castShadow = true;
   spine.add(abdomen);
 
-  const ribcage = new THREE.Mesh(new THREE.CylinderGeometry(0.205 * build, 0.17 * build, 0.28, 12), torsoMat);
+  const ribcage = new THREE.Mesh(new THREE.CylinderGeometry(0.225 * build, 0.175 * build, 0.28, 12), torsoMat);
   ribcage.position.y = 0.12;
   ribcage.scale.z = 0.74;
   ribcage.castShadow = true;
@@ -181,7 +181,7 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
   neckMesh.position.y = 0.03;
   neck.add(neckMesh);
 
-  const skull = new THREE.Mesh(sphere(0.108, 14), isAbaya ? abayaMat : skinMat);
+  const skull = new THREE.Mesh(sphere(0.118, 14), isAbaya ? abayaMat : skinMat);
   skull.scale.set(0.94, 1.08, 1);
   skull.castShadow = true;
   head.add(skull);

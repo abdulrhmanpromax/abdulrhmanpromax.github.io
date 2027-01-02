@@ -5,7 +5,7 @@ import {
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=70';
+} from './textures.js?v=71';
 
 const ROAD_WIDTHS = {
   motorway: 15,
@@ -359,7 +359,7 @@ export class SanaaWorld {
 
     for (const road of this.roadSegments) {
       const width = road.halfWidth * 2;
-      if (width < 8.5) continue;   // pavements on the avenues, not every alley
+      if (width < 5.5) continue;   // every real street gets its pavement
       const pts = road.pts;
       const pavWidth = width >= 12 ? 2.6 : 1.8;
       for (let i = 0; i < pts.length - 1; i++) {

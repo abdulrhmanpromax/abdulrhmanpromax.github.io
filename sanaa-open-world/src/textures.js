@@ -79,12 +79,34 @@ export function createTerrainTexture() {
   ctx.fillStyle = '#bca78a';
   ctx.fillRect(0, 0, 512, 512);
 
-  for (let i = 0; i < 16000; i++) {
+  // gravel, patches of packed earth and faint vehicle tracks
+  for (let i = 0; i < 24000; i++) {
     const x = Math.random() * 512;
     const y = Math.random() * 512;
     const s = 1 + Math.random() * 4;
-    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(138, 118, 92, 0.28)' : 'rgba(218, 202, 175, 0.28)';
+    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(128, 108, 84, 0.30)' : 'rgba(224, 210, 184, 0.30)';
     ctx.fillRect(x, y, s, s);
+  }
+  for (let i = 0; i < 26; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const r = 12 + Math.random() * 46;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${Math.random() > 0.5 ? '160,140,112' : '205,188,160'},0.16)`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(120,102,80,0.12)';
+  ctx.lineWidth = 6;
+  for (let t = 0; t < 5; t++) {
+    ctx.beginPath();
+    const y0 = Math.random() * 512;
+    ctx.moveTo(0, y0);
+    ctx.bezierCurveTo(170, y0 + 40, 340, y0 - 30, 512, y0 + 10);
+    ctx.stroke();
   }
 
   const tex = new THREE.CanvasTexture(c);

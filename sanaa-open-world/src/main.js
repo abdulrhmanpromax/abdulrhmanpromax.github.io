@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { SanaaWorld } from './world.js?v=70';
-import { Player } from './player.js?v=70';
-import { Vehicle } from './vehicle.js?v=70';
-import { TrafficSystem } from './traffic.js?v=70';
-import { PedestrianSystem } from './characters.js?v=70';
-import { Minimap } from './minimap.js?v=70';
-import { GameAudio } from './audio.js?v=70';
-import { AssetLoader } from './assets.js?v=70';
-import { Weather } from './weather.js?v=70';
+import { SanaaWorld } from './world.js?v=71';
+import { Player } from './player.js?v=71';
+import { Vehicle } from './vehicle.js?v=71';
+import { TrafficSystem } from './traffic.js?v=71';
+import { PedestrianSystem } from './characters.js?v=71';
+import { Minimap } from './minimap.js?v=71';
+import { GameAudio } from './audio.js?v=71';
+import { AssetLoader } from './assets.js?v=71';
+import { Weather } from './weather.js?v=71';
 
 const TIME_PRESETS = {
   morning: {
@@ -590,12 +590,12 @@ async function start() {
     } else {
       audio.updateEngine(false, 0);
       const narrow = window.innerWidth / Math.max(1, window.innerHeight) < 1.1;
-      const camDist = 5.0 * (narrow ? 1.45 : 1);
+      const camDist = 3.7 * (narrow ? 1.35 : 1);
       const camX = activePos.x + Math.sin(cameraYaw) * Math.cos(cameraPitch) * camDist;
       const camZ = activePos.z + Math.cos(cameraYaw) * Math.cos(cameraPitch) * camDist;
-      const camY = Math.max(world.getElevation(camX, camZ) + 1.0, activePos.y + 1.7 + Math.sin(cameraPitch) * camDist);
+      const camY = Math.max(world.getElevation(camX, camZ) + 1.0, activePos.y + 1.45 + Math.sin(cameraPitch) * camDist);
       camera.position.lerp(new THREE.Vector3(camX, camY, camZ), Math.min(1, dt * 10));
-      camera.lookAt(activePos.x, activePos.y + 1.35, activePos.z);
+      camera.lookAt(activePos.x, activePos.y + 1.15, activePos.z);
 
       const nearV = getNearestVehicle();
       if (nearV) {
