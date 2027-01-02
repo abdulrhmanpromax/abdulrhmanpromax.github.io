@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { SanaaWorld } from './world.js?v=74';
-import { addShopfronts } from './cityblocks.js?v=74';
-import { Player } from './player.js?v=74';
-import { Vehicle } from './vehicle.js?v=74';
-import { TrafficSystem } from './traffic.js?v=74';
-import { PedestrianSystem } from './characters.js?v=74';
-import { Minimap } from './minimap.js?v=74';
-import { GameAudio } from './audio.js?v=74';
-import { AssetLoader } from './assets.js?v=74';
-import { Weather } from './weather.js?v=74';
+import { SanaaWorld } from './world.js?v=75';
+import { addShopfronts } from './cityblocks.js?v=75';
+import { Player } from './player.js?v=75';
+import { Vehicle } from './vehicle.js?v=75';
+import { TrafficSystem } from './traffic.js?v=75';
+import { PedestrianSystem } from './characters.js?v=75';
+import { Minimap } from './minimap.js?v=75';
+import { GameAudio } from './audio.js?v=75';
+import { AssetLoader } from './assets.js?v=75';
+import { Weather } from './weather.js?v=75';
 
 const TIME_PRESETS = {
   morning: {
@@ -218,8 +218,7 @@ async function start() {
     addShopfronts(world, polyBuildings.b || [], [
       './assets/photos/shop/shop00.jpg', './assets/photos/shop/shop01.jpg',
       './assets/photos/shop/shop02.jpg', './assets/photos/shop/shop03.jpg',
-      './assets/photos/shop/shop04.jpg', './assets/photos/shop/shop06.jpg',
-      './assets/photos/shop/shop07.jpg',
+      './assets/photos/shop/shop04.jpg', './assets/photos/shop/shop05.jpg',
     ]).catch(() => {});
   }
 
