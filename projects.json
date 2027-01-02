@@ -991,7 +991,7 @@
         "Motion",
         "Reels"
       ],
-      "needsAccount": "No account required — direct checkout",
+      "needsAccount": "No account required — instant delivery",
       "description": "An independent store for creative skill packs aimed at content creators and store owners: structured motion and Reels production kits, each with a real preview video and a full activation guide. Flat price of 9.99 SAR per skill, direct payment via Apple Pay, Visa, Mastercard, PayPal and Google Pay, with instant delivery.",
       "features": [
         "Motion Pro 60: a 16-file production studio in Ultra-HD at 60fps with script, audio guide and render guide",
@@ -1018,7 +1018,7 @@
     "id": "book",
     "icon": "icons/book.png",
     "name": "أسرار الاشتراكات الرقمية — كتاب 2027",
-    "enName": "Foon Store Digital Subscriptions Playbook",
+    "enName": "Digital Subscriptions Playbook",
     "shortName": "أسرار الاشتراكات الرقمية",
     "tagline": "دليل عملي من 84 صفحة وتسعة أبواب لبناء متجر اشتراكات رقمي",
     "category": "web",
@@ -1030,7 +1030,7 @@
     "platform": "PDF / كتاب رقمي",
     "version": "الإصدار الثاني 2027",
     "apkSize": "4.8 MB",
-    "apkFileName": "foon-store-subscriptions-book-2027.pdf",
+    "apkFileName": "subscriptions-book-2027.pdf",
     "needsAccount": "لا يحتاج حساباً — تحميل مباشر",
     "description": "كتاب رقمي من 84 صفحة وتسعة أبواب يشرح بناء متجر اشتراكات رقمي من الصفر: التجارة الرقمية والتأسيس، تفعيل الاشتراكات والبرامج، الموردون ومواقع الجملة، دعم الحسابات والتوثيق، الحماية وفك الحظر، الألعاب والأرقام والأدوات، التسويق ومضاعفة المبيعات، خدمة العملاء والأتمتة، القانون والضرائب والأخلاقيات — بمصادر مفحوصة ومحدّثة في يناير 2027 ونماذج جاهزة للنسخ.",
     "features": [
@@ -1041,7 +1041,7 @@
     ],
     "installNote": "اضغط «تحميل» لتنزيل الكتاب بصيغة PDF مباشرة.",
     "en": {
-      "name": "Foon Store Digital Subscriptions Playbook 2027",
+      "name": "Digital Subscriptions Playbook 2027",
       "shortName": "Digital Subscriptions Playbook",
       "tagline": "An 84-page, nine-chapter practical guide to building a digital subscriptions store",
       "tags": [
@@ -1107,7 +1107,7 @@
         "Brand",
         "Digital Store"
       ],
-      "needsAccount": "No account required — direct checkout",
+      "needsAccount": "No account required — instant delivery",
       "description": "A streetwear label rooted in Yemeni heritage, built around the ibex and selling limited pieces through a digital store on the Tamm platform. The first piece is a semi-oversize white tee with the ibex print at 149 SAR, with size selection, payment and shipping handled inside the store.",
       "features": [
         "Identity built on Yemeni heritage: an ibex head with red detailing",
