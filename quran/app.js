@@ -146,7 +146,7 @@
     elProgress.style.width = (p * 100).toFixed(1) + '%';
   }
   window.addEventListener('scroll', function () { savePos(); updateProgress(); }, { passive: true });
-  window.addEventListener('resize', updateProgress);
+  window.addEventListener('resize', function () { updateProgress(); fitPage(); });
 
   /* ---------- routing ---------- */
   function go(n, a) {
@@ -165,7 +165,8 @@
   }
   window.addEventListener('hashchange', route);
 
-  var rendering = 0;
+  var pagew = null, rendering = 0;
+  fetch('data/pagew.json').then(function (r) { return r.json(); }).then(function (d) { pagew = d; fitPage(); }).catch(function () {});
   function render(n, a) {
     if (!index.length) return;
     n = Math.min(114, Math.max(1, n || 1));
@@ -228,43 +229,54 @@
   function surahData(s) {
     return fetch('data/s/' + s + '.json', { cache: 'force-cache' }).then(function (r) { return r.json(); });
   }
+  function fitPage() {
+    var wrap = elAyahs.querySelector('.mushaf');
+    if (!wrap) return;
+    var avail = wrap.clientWidth - 6;
+    if (avail <= 0) return;
+    var els = wrap.querySelectorAll('.pl'), i, fs = 0;
+    var w100 = pagew && pagew[curPage];
+    if (w100 > 0) {
+      fs = avail * 100 / w100;
+    } else {
+      var max = 0;
+      for (i = 0; i < els.length; i++) max = Math.max(max, els[i].getBoundingClientRect().width);
+      var base = parseFloat(getComputedStyle(wrap).fontSize) || 20;
+      if (max > 0) fs = base * avail / max;
+      if (!fs) return;
+    }
+    if (fs > 34) fs = 34;
+    wrap.style.fontSize = fs.toFixed(2) + 'px';
+    for (i = 0; i < els.length; i++) {
+      els[i].parentNode.classList.toggle('c', els[i].getBoundingClientRect().width < avail * 0.55);
+    }
+  }
+
   function renderPage(n) {
     if (!pages.length) return;
     n = Math.min(604, Math.max(1, n || 1));
-    var st = pages[n - 1], en = n < pages.length ? pages[n] : { s: 114, a: 9999 };
-    var segs = [];
-    if (st.s === en.s) segs.push({ s: st.s, from: st.a, to: en.a });
-    else {
-      segs.push({ s: st.s, from: st.a, to: Infinity });
-      for (var s = st.s + 1; s < en.s; s++) segs.push({ s: s, from: 1, to: Infinity });
-      segs.push({ s: en.s, from: 1, to: en.a });
-    }
-    var need = [];
-    segs.forEach(function (x) { if (need.indexOf(x.s) < 0) need.push(x.s); });
+    var st = pages[n - 1];
     var token = ++rendering;
-    Promise.all(need.map(surahData)).then(function (arr) {
+    fetch('data/pages/' + ('00' + n).slice(-3) + '.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       if (token !== rendering) return;
-      var data = {};
-      need.forEach(function (s, i) { data[s] = arr[i]; });
       var out = [];
-      segs.forEach(function (seg) {
-        var d = data[seg.s], from = seg.from, to = Math.min(seg.to, d.ayahs.length + 1);
-        if (from === 1) out.push('<div class="sh"><b>سورة ' + nameOf(seg.s) + '</b><span>' + index[seg.s - 1].type + ' · ' + toAr(index[seg.s - 1].count) + ' آيات</span></div>');
-        if (from === 1 && seg.s !== 1 && seg.s !== 9) out.push('<p class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>');
-        var buf = [];
-        for (var i = from; i < to; i++) {
-          buf.push('<span class="ay" id="a' + i + '" data-a="' + i + '" data-s="' + seg.s + '">' + d.ayahs[i - 1] +
-            '<span class="num" aria-hidden="true">' + toAr(i) + '</span></span> ');
-        }
-        out.push('<div class="ayahs">' + buf.join('') + '</div>');
+      d.lines.forEach(function (ln) {
+        if (ln.t === 'h') out.push('<div class="sh"><b>' + ln.x + '</b></div>');
+        else if (ln.t === 'b') out.push('<div class="pline pline-b"><span class="pl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span></div>');
+        else out.push('<div class="pline"><span class="pl">' + ln.x + '</span></div>');
       });
       curPage = n; cur = st.s;
       elKicker.textContent = 'صفحة ' + toAr(n) + ' من ' + toAr(604);
-      elTitle.textContent = 'الجزء ' + toAr(juzOf(st.s, st.a)) + ' · ' + 'سورة ' + nameOf(st.s);
+      elTitle.textContent = 'الجزء ' + toAr(juzOf(st.s, st.a)) + ' · سورة ' + nameOf(st.s);
       elMeta.textContent = 'مصحف المدينة · ' + toAr(604) + ' صفحة';
       elBism.hidden = true;
       document.title = 'صفحة ' + n + ' — القرآن الكريم';
-      elAyahs.innerHTML = '<div class="page-wrap"><div class="phead"><span>الجزء ' + toAr(juzOf(st.s, st.a)) + '</span><span>صفحة ' + toAr(n) + '</span></div>' + out.join('') + '<div class="pfoot">' + toAr(n) + '</div></div>';
+      elAyahs.innerHTML = '<div class="page-wrap"><div class="phead"><span>الجزء ' + toAr(juzOf(st.s, st.a)) + '</span><span>صفحة ' + toAr(n) + '</span></div><div class="mushaf">' + out.join('') + '</div><div class="pfoot">' + toAr(n) + '</div></div>';
+      fitPage();
+      requestAnimationFrame(fitPage);
+      setTimeout(fitPage, 350);
+      setTimeout(fitPage, 1200);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPage(); });
       elChip.hidden = true;
       elPrev.hidden = n <= 1; elNext.hidden = n >= 604;
       elPrev.innerHTML = '<span>الصفحة السابقة</span>' + toAr(n - 1);
@@ -274,7 +286,7 @@
       window.scrollTo(0, 0);
       store('q.pos', JSON.stringify({ p: n, n: st.s, a: st.a }));
       updateProgress();
-      [n - 1, n + 1].forEach(function (k) { if (k >= 1 && k <= 604) { var q = pages[k - 1]; if (q) surahData(q.s).catch(function () {}); } });
+      [n - 1, n + 1].forEach(function (k) { if (k >= 1 && k <= 604) fetch('data/pages/' + ('00' + k).slice(-3) + '.json', { cache: 'force-cache' }).catch(function () {}); });
     }).catch(function () { elAyahs.textContent = 'تعذّر تحميل الصفحة.'; });
   }
 
@@ -361,7 +373,7 @@
   });
 
   /* ---------- offline ---------- */
-  var TOTAL = 114;
+  var TOTAL = 114, TOTAL_ALL = 114 + 604;
   function setNote(t) { elNote.textContent = t; }
   function readyNote() { store('q.ready', '1'); setNote('متاح بدون إنترنت ✓ · النص من مشروع تنزيل بخط عثماني حفص'); }
   function cacheState() {
@@ -384,8 +396,8 @@
   function pollCache() {
     cacheState().then(function (st) {
       if (!st) return;
-      if (st.ready || st.done >= TOTAL) { readyNote(); return; }
-      setNote('يُحفظ على جهازك للعمل بدون إنترنت… ' + toAr(st.done) + ' من ' + toAr(TOTAL));
+      if (st.ready || st.done >= TOTAL_ALL) { readyNote(); return; }
+      setNote('يُحفظ على جهازك للعمل بدون إنترنت… ' + toAr(st.done) + ' من ' + toAr(TOTAL_ALL));
       if (tries++ < 40) setTimeout(pollCache, 4000);
     });
   }
@@ -398,7 +410,7 @@
       else if (d.type === 'ready') readyNote();
     });
   } else if (read('q.ready', '') !== '1') {
-    setNote('النص القرآني من مشروع تنزيل (tanzil.net) بخط عثماني حفص من مجمع الملك فهد لطباعة المصحف الشريف.');
+    setNote('النص القرآني من مشروع تنزيل (tanzil.net) · توزيع الأسطر من Quran.com · الخط عثماني حفص من مجمع الملك فهد لطباعة المصحف الشريف.');
   }
 
   /* ---------- boot ---------- */

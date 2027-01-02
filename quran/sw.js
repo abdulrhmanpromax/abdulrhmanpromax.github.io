@@ -1,9 +1,9 @@
 /* Quran reader — offline cache. Bump VERSION to ship changes. */
-var VERSION = 'quran-v5';
+var VERSION = 'quran-v7';
 var MARK = 'offline-ready.txt';
 var TOTAL = 114;
 var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
-  './data/index.json', './data/pages.json', './data/juz.json', './icon.png', './fonts/uthmanic-hafs.ttf',
+  './data/index.json', './data/pages.json', './data/juz.json', './data/pagew.json', './icon.png', './fonts/uthmanic-hafs.ttf',
   './fonts/rubik-arabic.woff2', './fonts/rubik-latin.woff2', './fonts/amiri-quran.woff2'];
 
 self.addEventListener('install', function (e) {
@@ -32,6 +32,7 @@ async function prefetchAll() {
   var cache = await caches.open(VERSION);
   var queue = [];
   for (var i = 1; i <= TOTAL; i++) queue.push('data/s/' + i + '.json');
+  for (var q = 1; q <= 604; q++) queue.push('data/pages/' + ('00' + q).slice(-3) + '.json');
   var next = 0, ok = 0, fails = [];
 
   async function worker() {
@@ -58,9 +59,9 @@ async function prefetchAll() {
   }
 
   prefetching = false;
-  if (ok >= TOTAL) {
+  if (ok >= TOTAL + 604) {
     await cache.put(MARK, new Response('1', { headers: { 'content-type': 'text/plain' } }));
-    broadcast({ type: 'progress', done: TOTAL, total: TOTAL });
+    broadcast({ type: 'progress', done: TOTAL + 604, total: TOTAL + 604 });
     broadcast({ type: 'ready' });
   } else {
     setTimeout(prefetchAll, 15000);
