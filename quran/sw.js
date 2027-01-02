@@ -1,9 +1,9 @@
 /* Quran reader — offline cache. Bump VERSION to ship changes. */
-var VERSION = 'quran-v4';
+var VERSION = 'quran-v5';
 var MARK = 'offline-ready.txt';
 var TOTAL = 114;
 var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
-  './data/index.json', './icon.png', './fonts/uthmanic-hafs.ttf',
+  './data/index.json', './data/pages.json', './data/juz.json', './icon.png', './fonts/uthmanic-hafs.ttf',
   './fonts/rubik-arabic.woff2', './fonts/rubik-latin.woff2', './fonts/amiri-quran.woff2'];
 
 self.addEventListener('install', function (e) {
