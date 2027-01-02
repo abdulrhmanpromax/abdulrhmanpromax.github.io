@@ -1,5 +1,5 @@
 /* Quran reader — offline cache. Bump VERSION to ship changes. */
-var VERSION = 'quran-v7';
+var VERSION = 'quran-v8';
 var MARK = 'offline-ready.txt';
 var TOTAL = 114;
 var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
@@ -7,8 +7,15 @@ var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webma
   './fonts/rubik-arabic.woff2', './fonts/rubik-latin.woff2', './fonts/amiri-quran.woff2'];
 
 self.addEventListener('install', function (e) {
+  /* Fetch each shell file from the network, bypassing the HTTP cache, so a new
+     version never caches the previous deploy's app.js or styles.css. */
   e.waitUntil(caches.open(VERSION).then(function (c) {
-    return c.addAll(SHELL);
+    return Promise.all(SHELL.map(function (u) {
+      return fetch(new Request(u, { cache: 'reload' })).then(function (res) {
+        if (!res || !res.ok) throw new Error('shell ' + u);
+        return c.put(u, res);
+      });
+    }));
   }).then(function () { return self.skipWaiting(); }));
 });
 
@@ -45,7 +52,7 @@ async function prefetchAll() {
         await cache.put(url, res.clone());
         ok++;
       } catch (err) { fails.push(url); }
-      if (ok % 20 === 0) broadcast({ type: 'progress', done: ok, total: TOTAL });
+      if (ok % 20 === 0) broadcast({ type: 'progress', done: ok, total: TOTAL + 604 });
     }
   }
 
