@@ -1118,7 +1118,7 @@ def build_about_page(lang="ar"):
         <ul class="sheet-features">
           <li>{'<strong>Android Development:</strong> Native Kotlin &amp; Jetpack Compose apps (Quran Karim, Zhakkir, Masarifak Pro) and compact offline web wrappers.' if is_en else '<strong>تطوير تطبيقات Android:</strong> تطبيقات أصلية بـ Kotlin وJetpack Compose (القرآن الكريم، ذكّر، مصاريفك برو)، وتطبيقات ويب خفيفة.'}</li>
           <li>{'<strong>Browser Extensions:</strong> Privacy-first, zero-telemetry Manifest V3 extensions (NoirFlow, ClipFlow, MediaFlow).' if is_en else '<strong>إضافات المتصفحات:</strong> إضافات مفتوحة المصدر بدون تتبع وفق معيار Manifest V3 (NoirFlow، ClipFlow، MediaFlow).'}</li>
-          <li>{'<strong>3D &amp; WebGL Experiments:</strong> Interactive browser worlds using Three.js and open map data (Al-Masjid an-Nabawi 3D, Sanaa Open World, Space Drone VR).' if is_en else '<strong>تجارب 3D و WebGL:</strong> عوالم تفاعلية في المتصفح باستخدام Three.js وبيانات الخرائط المفتوحة (المسجد النبوي 3D، صنعاء عالم مفتوح، درون الفضاء VR).'}</li>
+          <li>{'<strong>3D &amp; WebGL Experiments:</strong> Interactive browser worlds using Three.js and open map data (Taybah — Al-Masjid an-Nabawi 3D, Sanaa City, Space Drone VR).' if is_en else '<strong>تجارب 3D و WebGL:</strong> عوالم تفاعلية في المتصفح باستخدام Three.js وبيانات الخرائط المفتوحة (طيبة — المسجد النبوي 3D، صنعاء سيتي، درون الفضاء VR).'}</li>
           <li>{'<strong>Offline-First Utilities:</strong> Tools designed to work without accounts or remote servers whenever possible.' if is_en else '<strong>أدوات تعمل دون إنترنت:</strong> تطبيقات مصممة للعمل محلياً دون حسابات أو خوادم خارجية قدر الإمكان.'}</li>
         </ul>
       </div>

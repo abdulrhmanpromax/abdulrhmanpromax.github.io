@@ -26,8 +26,8 @@
 - [NoirFlow — الوضع الليلي الذكي (NoirFlow)](https://abdulrhmanpromax.github.io/apps/noirflow/): إضافة متصفح مفتوحة المصدر للوضع الليلي التكيفي بدون وميض
 - [ClipFlow — مدير الحافظة الذكي (ClipFlow)](https://abdulrhmanpromax.github.io/apps/clipflow/): مدير حافظة ومقتطفات محلي 100% مع بحث عربي ودرع خصوصية
 - [MediaFlow — أداة حفظ الوسائط (MediaFlow)](https://abdulrhmanpromax.github.io/apps/mediaflow/): إضافة مجانية بدون تتبع لعدة متصفحات من مستودع واحد
-- [المسجد النبوي 3D (Al-Masjid an-Nabawi 3D)](https://abdulrhmanpromax.github.io/apps/haram-3d/): تجربة تجوّل ثلاثية الأبعاد للمسجد النبوي في المتصفح بصوت مكاني
-- [صنعاء — عالم مفتوح 3D (Sanaa Open World)](https://abdulrhmanpromax.github.io/apps/sanaa-open-world/): لعبة قيادة عالم مفتوح على خريطة حقيقية لمدينة صنعاء في المتصفح
+- [طيبة — Taybah](https://abdulrhmanpromax.github.io/apps/haram-3d/): تجربة تجوّل ثلاثية الأبعاد للمسجد النبوي في المتصفح بصوت مكاني
+- [صنعاء سيتي — Sanaa City](https://abdulrhmanpromax.github.io/apps/sanaa-open-world/): لعبة قيادة عالم مفتوح على خريطة حقيقية لمدينة صنعاء في المتصفح
 
 ## Directory Pages
 - [App Library](https://abdulrhmanpromax.github.io/apps/)

@@ -837,11 +837,11 @@
   },
   {
     "id": "haram-3d",
-    "icon": "icons/haram-3d.svg",
-    "name": "المسجد النبوي 3D",
-    "enName": "Al-Masjid an-Nabawi 3D",
-    "shortName": "المسجد النبوي 3D",
-    "tagline": "تجربة تجوّل ثلاثية الأبعاد للمسجد النبوي في المتصفح بصوت مكاني",
+    "icon": "icons/taybah.png",
+    "name": "طيبة",
+    "enName": "Taybah",
+    "shortName": "طيبة",
+    "tagline": "جولة هادئة داخل المسجد النبوي الشريف في المتصفح — صوت مكاني وأذان المدينة",
     "category": "web",
     "tags": [
       "3D",
@@ -862,8 +862,8 @@
     ],
     "installNote": "افتح الرابط المباشر للتجول ثلاثي الأبعاد داخل المتصفح، أو شغّل الكود المصدري محلياً عبر GitHub.",
     "en": {
-      "name": "Al-Masjid an-Nabawi 3D",
-      "shortName": "Prophet's Mosque 3D",
+      "name": "Taybah",
+      "shortName": "Taybah",
       "tagline": "First-person 3D browser visit with spatial audio & Madinah Adhan",
       "tags": [
         "3D",
@@ -880,8 +880,14 @@
       ],
       "installNote": "Open the live link to explore in 3D right in your browser, or run locally from GitHub."
     },
-    "image": "icons/haram-3d.svg",
-    "screenshots": [],
+    "image": "screenshots/taybah-cover.jpg",
+    "screenshots": [
+      {
+        "src": "screenshots/taybah-cover.jpg",
+        "type": "landscape",
+        "alt": "طيبة — مظلات المسجد النبوي الشريف"
+      }
+    ],
     "androidUrl": "",
     "liveUrl": "https://abdulrhmanpromax.github.io/haram-3d/",
     "githubUrl": "https://github.com/abdulrhmanpromax/haram-3d",
@@ -889,10 +895,10 @@
   },
   {
     "id": "sanaa-open-world",
-    "icon": "icons/sanaa-open-world.svg",
-    "name": "صنعاء — عالم مفتوح 3D",
-    "enName": "Sanaa Open World",
-    "shortName": "صنعاء 3D",
+    "icon": "icons/sanaa-city.png",
+    "name": "صنعاء سيتي",
+    "enName": "Sanaa City",
+    "shortName": "صنعاء سيتي",
     "tagline": "لعبة قيادة عالم مفتوح على خريطة حقيقية لمدينة صنعاء في المتصفح",
     "category": "web",
     "tags": [
@@ -914,8 +920,8 @@
     ],
     "installNote": "افتح الرابط المباشر لتجربة القيادة في شوارع صنعاء داخل المتصفح، أو شغّل الكود المصدري محلياً.",
     "en": {
-      "name": "Sanaa Open World",
-      "shortName": "Sanaa 3D",
+      "name": "Sanaa City",
+      "shortName": "Sanaa City",
       "tagline": "3D browser driving game built on real Sanaa OpenStreetMap data",
       "tags": [
         "3D & Games",
@@ -932,8 +938,14 @@
       ],
       "installNote": "Open the live link to drive around Sanaa in your browser, or run locally from GitHub."
     },
-    "image": "icons/sanaa-open-world.svg",
-    "screenshots": [],
+    "image": "screenshots/sanaa-city-cover.jpg",
+    "screenshots": [
+      {
+        "src": "screenshots/sanaa-city-cover.jpg",
+        "type": "landscape",
+        "alt": "صنعاء سيتي — أفق صنعاء القديمة"
+      }
+    ],
     "androidUrl": "",
     "liveUrl": "https://abdulrhmanpromax.github.io/sanaa-open-world/",
     "githubUrl": "https://github.com/abdulrhmanpromax/sanaa-open-world",
