@@ -750,6 +750,8 @@
     "version": "1.0.0",
     "apkSize": "",
     "apkFileName": "",
+    "downloadUrl": "downloads/clipflow-chromium.zip",
+    "downloadSize": "77 KB",
     "needsAccount": "لا يحتاج حساب — جميع المقتطفات تُحفظ محلياً فقط",
     "description": "إضافة متصفح مفتوحة المصدر (رخصة MIT) لحفظ النصوص المنسوخة والمقتطفات محلياً 100% دون خوادم خارجية. تتميز بمنع التكرار، نافذة لصق فوري، درع خصوصية لإخفاء كلمات المرور ومفاتيح API، وبحث عربي ذكي.",
     "features": [
@@ -802,6 +804,8 @@
     "version": "1.0",
     "apkSize": "",
     "apkFileName": "",
+    "downloadUrl": "downloads/mediaflow-chrome.zip",
+    "downloadSize": "120 KB",
     "needsAccount": "لا يحتاج حساب — بدون أي تتبع أو خوادم",
     "description": "إضافة متصفح مفتوحة المصدر (رخصة MIT) وخالية من التتبع مبنية من مستودع موحّد (Monorepo) لدعم Chrome وEdge وFirefox وSafari، مع ملفات توافق مستقلة لكل متصفح.",
     "features": [

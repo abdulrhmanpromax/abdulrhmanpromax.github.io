@@ -51,6 +51,7 @@
       },
       btnDownload: "تحميل",
       btnDownloadApk: "تحميل APK",
+      btnDownloadZip: "تحميل ZIP",
       btnOpen: "فتح",
       btnWebsite: "الموقع",
       btnOpenWebsite: "فتح الرابط",
@@ -81,6 +82,7 @@
       },
       btnDownload: "Get",
       btnDownloadApk: "Download APK",
+      btnDownloadZip: "Download ZIP",
       btnOpen: "Open",
       btnWebsite: "Site",
       btnOpenWebsite: "Open Link",
@@ -420,9 +422,10 @@
   function renderRow(raw, preferWeb = false) {
     const p = loc(raw);
     const hasApk = Boolean(p.androidUrl);
+    const hasZip = Boolean(p.downloadUrl);
     const hasWeb = Boolean(p.liveUrl);
     const hasGh = p.repoVisibility === "public" && Boolean(p.githubUrl);
-    const sizeText = p.apkSize ? p.apkSize : (hasWeb ? t("sizeWeb") : (hasGh ? "GitHub" : ""));
+    const sizeText = p.apkSize ? p.apkSize : (p.downloadSize ? p.downloadSize : (hasWeb ? t("sizeWeb") : (hasGh ? "GitHub" : "")));
 
     let actionHtml = "";
     if (hasApk && hasWeb) {
@@ -441,6 +444,10 @@
       }
     } else if (hasApk) {
       actionHtml = `<a class="btn-get" href="${esc(p.androidUrl)}" download data-stop>${esc(t("btnDownload"))}</a>`;
+    } else if (hasZip) {
+      actionHtml = hasGh
+        ? `<div class="btn-stack"><a class="btn-get btn-get-sm" href="${esc(asset(p.downloadUrl))}" download data-stop>${esc(t("btnDownloadZip"))}</a><a class="btn-get btn-get-sm btn-get-ghost" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer" data-stop>GitHub</a></div>`
+        : `<a class="btn-get" href="${esc(asset(p.downloadUrl))}" download data-stop>${esc(t("btnDownloadZip"))}</a>`;
     } else if (hasWeb) {
       actionHtml = `<a class="btn-get" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop>${esc(t("btnOpen"))}</a>`;
     } else if (hasGh) {
@@ -500,6 +507,9 @@
     const btns = [];
     if (p.androidUrl) {
       btns.push(`<a class="btn-get btn-get-solid" href="${esc(p.androidUrl)}" download>${esc(t("btnDownloadApk"))}${p.apkSize ? ` (${esc(p.apkSize)})` : ""}</a>`);
+    }
+    if (p.downloadUrl) {
+      btns.push(`<a class="btn-get btn-get-solid" href="${esc(asset(p.downloadUrl))}" download>${esc(t("btnDownloadZip"))}${p.downloadSize ? ` (${esc(p.downloadSize)})` : ""}</a>`);
     }
     if (p.liveUrl) {
       btns.push(`<a class="btn-get ${p.androidUrl ? "btn-get-ghost" : "btn-get-solid"}" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("btnOpenWebsite"))}</a>`);
