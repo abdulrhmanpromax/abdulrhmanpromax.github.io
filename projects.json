@@ -1033,9 +1033,7 @@
     ],
     "platform": "PDF / كتاب رقمي",
     "version": "الإصدار الثاني 2027",
-    "apkSize": "4.8 MB",
-    "apkFileName": "subscriptions-book-2027.pdf",
-    "needsAccount": "لا يحتاج حساباً — تحميل مباشر",
+    "needsAccount": "الشراء عبر المتجر — 9.99 ر.س",
     "description": "كتاب رقمي من 84 صفحة وتسعة أبواب يشرح بناء متجر اشتراكات رقمي من الصفر: التجارة الرقمية والتأسيس، تفعيل الاشتراكات والبرامج، الموردون ومواقع الجملة، دعم الحسابات والتوثيق، الحماية وفك الحظر، الألعاب والأرقام والأدوات، التسويق ومضاعفة المبيعات، خدمة العملاء والأتمتة، القانون والضرائب والأخلاقيات — بمصادر مفحوصة ومحدّثة في يناير 2027 ونماذج جاهزة للنسخ.",
     "features": [
       "تسعة أبواب من التأسيس إلى مضاعفة المبيعات",
@@ -1043,7 +1041,7 @@
       "نماذج جاهزة للنسخ: قالب وصف منتج، رسائل تسليم، وصيغ مخاطبة المشاهير",
       "الإصدار الثاني يضيف بابي خدمة العملاء والأتمتة، والقانون والضرائب والأخلاقيات"
     ],
-    "installNote": "اضغط «تحميل» لتنزيل الكتاب بصيغة PDF مباشرة.",
+    "installNote": "اضغط «شراء 9.99 ر.س» للانتقال إلى صفحة الشراء، ويوصلك الكتاب بعد الدفع.",
     "en": {
       "name": "Digital Subscriptions Playbook 2027",
       "shortName": "Digital Subscriptions Playbook",
@@ -1053,7 +1051,7 @@
         "Digital Commerce",
         "Subscriptions"
       ],
-      "needsAccount": "No account required — direct download",
+      "needsAccount": "Purchased through the store — SAR 9.99",
       "description": "An 84-page digital book in nine chapters on building a digital subscriptions store from scratch: digital commerce foundations, activating subscriptions and software, suppliers and wholesale sources, account support and verification, protection and unblocking, games, numbers and tools, marketing that multiplies sales, customer service and automation, and law, taxes and ethics — with verified sources updated in January 2027 and ready-to-copy templates.",
       "features": [
         "Nine chapters from setup to multiplying sales",
@@ -1061,7 +1059,7 @@
         "Ready-to-copy templates: product description, delivery messages, influencer outreach",
         "The second edition adds customer service & automation and law, taxes & ethics"
       ],
-      "installNote": "Tap Download to get the PDF directly."
+      "installNote": "Tap “Buy — SAR 9.99” to open the store page; the book is delivered after payment."
     },
     "image": "images/book-cover.jpg",
     "screenshots": [
