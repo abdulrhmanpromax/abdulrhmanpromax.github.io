@@ -392,3 +392,75 @@ export function createMaawisTexture(baseColor = '#7c2d12', stripeColor = '#eab30
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
+
+/** Plain weathered asphalt for the merged road network (no baked lane lines). */
+export function createRoadTexture() {
+  const c = makeCanvas(512, 512);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#33363b';
+  ctx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 26000; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const v = 38 + Math.floor(Math.random() * 34);
+    ctx.fillStyle = `rgb(${v},${v},${v + 2})`;
+    ctx.fillRect(x, y, 1 + Math.random() * 2, 1 + Math.random() * 2);
+  }
+  // tar seams and patches
+  for (let i = 0; i < 12; i++) {
+    ctx.strokeStyle = `rgba(20,21,24,${0.25 + Math.random() * 0.25})`;
+    ctx.lineWidth = 1 + Math.random() * 3;
+    ctx.beginPath();
+    const y0 = Math.random() * 512;
+    ctx.moveTo(0, y0);
+    ctx.bezierCurveTo(170, y0 + 30, 340, y0 - 24, 512, y0 + 8);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 10; i++) {
+    const x = Math.random() * 512, y = Math.random() * 512;
+    const w = 30 + Math.random() * 90, h = 20 + Math.random() * 60;
+    ctx.fillStyle = `rgba(${Math.random() > 0.5 ? '24,26,30' : '58,60,64'},0.20)`;
+    ctx.fillRect(x, y, w, h);
+  }
+  // pale dust film, the way Sana'a roads look after a dry week
+  ctx.fillStyle = 'rgba(196,178,146,0.10)';
+  ctx.fillRect(0, 0, 512, 512);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/** Lane markings for a whole carriageway: white edge lines, double yellow centre, dashed lanes. */
+export function createMarkingTexture() {
+  const W = 256, H = 256;
+  const c = makeCanvas(W, H);
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+
+  // worn white edge lines
+  ctx.fillStyle = 'rgba(240,242,238,0.72)';
+  ctx.fillRect(5, 0, 5, H);
+  ctx.fillRect(W - 10, 0, 5, H);
+
+  // double solid yellow centre line
+  ctx.fillStyle = 'rgba(226,178,38,0.9)';
+  ctx.fillRect(W / 2 - 9, 0, 5, H);
+  ctx.fillRect(W / 2 + 4, 0, 5, H);
+
+  // dashed white lane dividers
+  ctx.fillStyle = 'rgba(238,241,245,0.6)';
+  for (let y = 0; y < H; y += 128) {
+    ctx.fillRect(W / 4, y + 10, 4, 72);
+    ctx.fillRect((W * 3) / 4, y + 10, 4, 72);
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}

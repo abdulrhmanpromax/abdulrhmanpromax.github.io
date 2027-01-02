@@ -2,12 +2,31 @@ import * as THREE from 'three';
 
 /** Living Yemeni Traffic (30 moving real GLB cars) + 42 Parked real GLB cars beside shops */
 export class TrafficSystem {
-  constructor(scene, world, assetLoader, count = 30) {
+  constructor(scene, world, assetLoader, count = 30, focus = null) {
     this.scene = scene;
     this.world = world;
+    this.focus = focus;                 // () => THREE.Vector3 of the player, so cars spawn where he is
     this.agents = [];
     this.parked = [];
     this._initAsync(assetLoader, count);
+  }
+
+  _focusXZ() {
+    try {
+      const p = this.focus && this.focus();
+      if (p) return [p.x, p.z];
+    } catch { /* before the player exists */ }
+    return [0, 0];
+  }
+
+  /** Distance from a polyline to a point (sampled: good enough to sort streets). */
+  _roadDist(road, x, z) {
+    let best = Infinity;
+    for (let i = 0; i < road.length; i += 3) {
+      const d = Math.hypot(road[i][0] - x, road[i][1] - z);
+      if (d < best) best = d;
+    }
+    return best;
   }
 
   async _initAsync(assetLoader, count) {
@@ -39,9 +58,17 @@ export class TrafficSystem {
       return sh;
     };
 
+    // Half the traffic stays on the streets around the player, the rest spreads over the city,
+    // so a car is always in sight instead of every car being parked in one far corner.
+    const [fx, fz] = this._focusXZ();
+    const near = [...roads].sort((a, b) => this._roadDist(a, fx, fz) - this._roadDist(b, fx, fz)).slice(0, Math.max(8, Math.floor(roads.length * 0.12)));
+    const far = roads.filter((r) => !near.includes(r));
+
     // Moving real GLB traffic on real Sana'a streets
     for (let i = 0; i < count; i++) {
-      const road = roads[(i * 7) % roads.length];
+      const useNear = i % 2 === 0 || !far.length;
+      const pool = useNear ? near : far;
+      const road = pool[(i * 7) % pool.length];
       const group = new THREE.Group();
       group.add(templates[i % templates.length].clone(true));
       group.add(makeShadow());
@@ -49,17 +76,22 @@ export class TrafficSystem {
       this.agents.push({
         group,
         road,
-        segIdx: i % (road.length - 1),
+        segIdx: Math.floor(Math.random() * Math.max(1, road.length - 1)),
         t: Math.random(),
         dir: i % 2 === 0 ? 1 : -1,
         speed: 7.5 + (i % 5) * 2.2,
       });
     }
 
-    // Parked real GLB cars along commercial avenues
-    const samples = this.world.mainRoadSamples;
-    for (let i = 0; i < Math.min(42, Math.floor(samples.length / 4)); i++) {
-      const s = samples[i * 4];
+    // Parked real GLB cars along commercial avenues, concentrated where the player starts
+    const allSamples = this.world.mainRoadSamples;
+    const byDist = [...allSamples].sort((a, b) => Math.hypot(a.x - fx, a.z - fz) - Math.hypot(b.x - fx, b.z - fz));
+    const samples = [];
+    const stepNear = Math.max(1, Math.floor(byDist.length * 0.15 / 22));
+    for (let i = 0; i < 22 && i * stepNear < byDist.length; i++) samples.push(byDist[i * stepNear]);
+    for (let i = 0; i < 20 && i * 9 < allSamples.length; i++) samples.push(allSamples[(i * 37) % allSamples.length]);
+    for (let i = 0; i < samples.length; i++) {
+      const s = samples[i];
       const perpX = -s.dirZ;
       const perpZ = s.dirX;
       const side = i % 2 === 0 ? 1 : -1;
@@ -75,6 +107,7 @@ export class TrafficSystem {
       this.scene.add(group);
       this.parked.push(group);
     }
+    console.log(`[traffic] ${this.agents.length} moving cars, ${this.parked.length} parked`);
   }
 
   update(dt) {

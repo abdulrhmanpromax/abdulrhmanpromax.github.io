@@ -1,11 +1,14 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { buildRoadNetwork, buildPavements } from './roadnet.js';
+import { buildPolygonCity } from './cityblocks.js';
+import { buildRealMountains } from './horizon.js';
 import {
   createAsphaltTexture,
   createTerrainTexture,
   createYemeniFacadeMaterials,
   createShopSignTexture,
-} from './textures.js?v=71';
+} from './textures.js?v=72';
 
 const ROAD_WIDTHS = {
   motorway: 15,
@@ -48,12 +51,15 @@ export class SanaaWorld {
     this.landmarks = [];
 
     this.skylineTexture = options.skylineTexture || null;
+    this.polyBuildings = options.polyBuildings || null;
+    this.mountainGrid = options.mountainGrid || null;
     this.buildTerrain();
-    if (this.skylineTexture) this.buildSkylineBackdrop();
+    if (this.mountainGrid) buildRealMountains(this, this.mountainGrid);
+    else if (this.skylineTexture) this.buildSkylineBackdrop();
     else this.buildHorizonMountains();
     this.buildRoads();
     this.buildRoadIndex();
-    if (this.quality !== 'low') this.buildSidewalks();
+    if (this.quality !== 'low') buildPavements(this);
     this.buildRealMicrosoftBuildings();
     this.buildStreetLifeAndProps();
     this.buildLandmarks();
@@ -172,8 +178,8 @@ export class SanaaWorld {
   }
 
   buildRoads() {
-    const mainTex = createAsphaltTexture(true);
-    const subTex = createAsphaltTexture(false);
+    const mainTex = null;
+    const subTex = null;
 
     const mainPos = [], mainUv = [], mainIdx = [];
     let mainV = 0;
@@ -186,9 +192,9 @@ export class SanaaWorld {
 
       const w = ROAD_WIDTHS[road.t] || 6;
       const halfW = w * 0.5;
-      this.roadSegments.push({ pts, halfWidth: halfW, type: road.t, name: road.n || '', offset: w >= 8.5 ? 0.24 : 0.15 });
+      this.roadSegments.push({ pts, halfWidth: halfW, type: road.t, name: road.n || '', offset: 0.11 });
       const isMain = w >= 8.5;
-      const yOff = isMain ? 0.24 : 0.15;
+      const yOff = 0.11;
 
       if (isMain) this.drivableRoads.push(pts);
 
@@ -250,29 +256,7 @@ export class SanaaWorld {
       else subV = vOffset;
     }
 
-    const addRoadMesh = (posArr, uvArr, idxArr, map) => {
-      if (!idxArr.length) return;
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3));
-      g.setAttribute('uv', new THREE.Float32BufferAttribute(uvArr, 2));
-      g.setIndex(idxArr);
-      g.computeVertexNormals();
-      const material = new THREE.MeshStandardMaterial({
-        map,
-        roughness: 0.86,
-        metalness: 0.05,
-        polygonOffset: true,
-        polygonOffsetFactor: -1,
-      });
-      this.roadMaterials = this.roadMaterials || [];
-      this.roadMaterials.push(material);
-      const m = new THREE.Mesh(g, material);
-      m.receiveShadow = true;
-      this.scene.add(m);
-    };
-
-    addRoadMesh(mainPos, mainUv, mainIdx, mainTex);
-    addRoadMesh(subPos, subUv, subIdx, subTex);
+    buildRoadNetwork(this);
   }
 
   /** Spatial hash of the real road network: drives surface height and off-road physics. */
@@ -928,6 +912,7 @@ export class SanaaWorld {
 
   /** Renders all 3,800 REAL Microsoft Global ML Buildings with Sana'ani facades + rooftop water tanks! */
   buildRealMicrosoftBuildings() {
+    if (this.polyBuildings) return buildPolygonCity(this, this.polyBuildings);
     // three palettes only: one coherent Sana'ani identity across every block
     this.facadeMats = createYemeniFacadeMaterials().slice(0, 3);
     const roofMat = new THREE.MeshStandardMaterial({ color: '#9c8a74', roughness: 0.95 });
@@ -1058,8 +1043,8 @@ export class SanaaWorld {
         // Colorful Yemeni shopfront awnings along commercial streets!
         const side = i % 8 === 2 ? 1 : -1;
         awningPositions.push({
-          x: s.x + perpX * side * (s.halfW + 4.8),
-          z: s.z + perpZ * side * (s.halfW + 4.8),
+          x: s.x + perpX * side * (s.halfW + 5.6),
+          z: s.z + perpZ * side * (s.halfW + 5.6),
           rotY,
           side,
         });
@@ -1135,11 +1120,11 @@ export class SanaaWorld {
     // Red/Maroon Yemeni Market Shop Awnings (مظلات المحلات اليمنية)
     if (awningPositions.length) {
       const awningMat = new THREE.MeshStandardMaterial({ color: '#8b1e1e', roughness: 0.85, side: THREE.DoubleSide });
-      const awningInst = new THREE.InstancedMesh(new THREE.BoxGeometry(2.8, 0.14, 5.2), awningMat, awningPositions.length);
+      const awningInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.1, 3.1), awningMat, awningPositions.length);
       awningInst.castShadow = true;
       awningPositions.forEach((ap, idx) => {
         const y = this.getElevation(ap.x, ap.z);
-        dummy.position.set(ap.x, y + 3.2, ap.z);
+        dummy.position.set(ap.x, y + 3.6, ap.z);
         dummy.rotation.set(0, ap.rotY, ap.side * 0.28);
         dummy.scale.set(1, 1, 1);
         dummy.updateMatrix();

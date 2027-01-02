@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { SanaaWorld } from './world.js?v=71';
-import { Player } from './player.js?v=71';
-import { Vehicle } from './vehicle.js?v=71';
-import { TrafficSystem } from './traffic.js?v=71';
-import { PedestrianSystem } from './characters.js?v=71';
-import { Minimap } from './minimap.js?v=71';
-import { GameAudio } from './audio.js?v=71';
-import { AssetLoader } from './assets.js?v=71';
-import { Weather } from './weather.js?v=71';
+import { SanaaWorld } from './world.js?v=72';
+import { Player } from './player.js?v=72';
+import { Vehicle } from './vehicle.js?v=72';
+import { TrafficSystem } from './traffic.js?v=72';
+import { PedestrianSystem } from './characters.js?v=72';
+import { Minimap } from './minimap.js?v=72';
+import { GameAudio } from './audio.js?v=72';
+import { AssetLoader } from './assets.js?v=72';
+import { Weather } from './weather.js?v=72';
 
 const TIME_PRESETS = {
   morning: {
@@ -132,6 +132,16 @@ async function start() {
   fillEl.style.width = '68%';
   statusEl.textContent = 'جاري بناء مباني صنعاء وشوارعها وأهلها...';
 
+  // real building footprints (Microsoft ML) + the real terrain ring around the city
+  let polyBuildings = null;
+  let mountainGrid = null;
+  try {
+    polyBuildings = await (await fetch('./data/buildings.json')).json();
+  } catch { polyBuildings = null; }
+  try {
+    mountainGrid = await (await fetch('./data/mountains.json')).json();
+  } catch { mountainGrid = null; }
+
   if (!hasWebGL()) throw new GraphicsError('webgl-missing');
   let renderer;
   try {
@@ -147,8 +157,9 @@ async function start() {
     glRenderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
   } catch { glRenderer = ''; }
   const liteParam = /(?:\?|&)lite=1/.test(location.search);
+  const hqParam = /(?:\?|&)hq=1/.test(location.search);   // dev: force the full-detail path on slow/software GPUs
   const softwareGL = /swiftshader|llvmpipe|software|softpipe/i.test(glRenderer);
-  const lowQuality = softwareGL || liteParam || (navigator.hardwareConcurrency || 8) <= 3;
+  const lowQuality = hqParam ? false : (softwareGL || liteParam || (navigator.hardwareConcurrency || 8) <= 3);
   renderer.setPixelRatio(lowQuality ? 1 : Math.min(window.devicePixelRatio, isMobile ? 1.6 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = !lowQuality;
@@ -198,6 +209,8 @@ async function start() {
   const world = new SanaaWorld(scene, worldData, {
     quality: lowQuality ? 'low' : 'high',
     skylineTexture,
+    polyBuildings,
+    mountainGrid,
   });
 
   const findAnchor = (name) => worldData.anchors.find((a) => a.name === name) || worldData.anchors[0];
@@ -222,7 +235,7 @@ async function start() {
   player.tryLoadCustomModel(assetLoader);
   vehicles.forEach((v) => v.tryLoadCustomModel(assetLoader));
 
-  const traffic = new TrafficSystem(scene, world, assetLoader, 30);
+  const traffic = new TrafficSystem(scene, world, assetLoader, 30, () => player.group.position);
   const pedestrians = new PedestrianSystem(scene, world, lowQuality ? 8 : 18);
   const weather = new Weather(scene, world);
   const minimap = new Minimap(document.getElementById('minimap'), worldData);
@@ -263,7 +276,7 @@ async function start() {
   }
   setMission(0);
 
-  let baseFogDensity = 0.00045;
+  let baseFogDensity = 0.0003;
   let baseFogColor = new THREE.Color('#c9dff0');
   let baseSunIntensity = 2.4;
   let baseAmbIntensity = 0.9;
@@ -286,8 +299,8 @@ async function start() {
       scene.background = new THREE.Color('#070d1d');
       sky.skyMesh.visible = true;
     }
-    scene.fog = new THREE.FogExp2(p.fog, p.night ? 0.0014 : 0.00045);
-    baseFogDensity = p.night ? 0.0014 : 0.00045;
+    scene.fog = new THREE.FogExp2(p.fog, p.night ? 0.0012 : 0.0003);
+    baseFogDensity = p.night ? 0.0012 : 0.0003;
     baseFogColor = new THREE.Color(p.fog);
     baseSunIntensity = p.sunIntensity;
     baseAmbIntensity = p.ambIntensity;
@@ -686,7 +699,7 @@ async function start() {
     }
   }
 
-  window.__sanaa = { player, world, scene, camera, renderer, pedestrians, vehicles };
+  window.__sanaa = { player, world, scene, camera, renderer, pedestrians, vehicles, traffic };
   animate();
 }
 

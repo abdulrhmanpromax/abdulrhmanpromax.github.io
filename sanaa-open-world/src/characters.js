@@ -74,85 +74,85 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
   // ---------------- skeleton ----------------
   const pelvis = new THREE.Group();       // hip joint height
-  pelvis.position.y = 0.92;
+  pelvis.position.y = 0.95;
   root.add(pelvis);
 
   const spine = new THREE.Group();        // waist
-  spine.position.y = 0.06;
+  spine.position.y = 0.05;
   pelvis.add(spine);
 
   const chest = new THREE.Group();        // rib cage
-  chest.position.y = 0.26;
+  chest.position.y = 0.29;
   spine.add(chest);
 
   const neck = new THREE.Group();
-  neck.position.y = 0.13;
+  neck.position.y = 0.14;
   chest.add(neck);
 
   const head = new THREE.Group();
-  head.position.y = 0.1;
+  head.position.y = 0.105;
   neck.add(head);
 
   const shoulderL = new THREE.Group();
-  shoulderL.position.set(-0.225 * build, 0.1, 0);
+  shoulderL.position.set(-0.205 * build, 0.1, 0);
   chest.add(shoulderL);
   const shoulderR = new THREE.Group();
-  shoulderR.position.set(0.225 * build, 0.1, 0);
+  shoulderR.position.set(0.205 * build, 0.1, 0);
   chest.add(shoulderR);
 
   const elbowL = new THREE.Group();
-  elbowL.position.y = -0.285;
+  elbowL.position.y = -0.3;
   shoulderL.add(elbowL);
   const elbowR = new THREE.Group();
-  elbowR.position.y = -0.285;
+  elbowR.position.y = -0.3;
   shoulderR.add(elbowR);
 
   const wristL = new THREE.Group();
-  wristL.position.y = -0.26;
+  wristL.position.y = -0.27;
   elbowL.add(wristL);
   const wristR = new THREE.Group();
-  wristR.position.y = -0.26;
+  wristR.position.y = -0.27;
   elbowR.add(wristR);
 
   const hipL = new THREE.Group();
-  hipL.position.set(-0.098 * build, -0.03, 0);
+  hipL.position.set(-0.098 * build, -0.04, 0);
   pelvis.add(hipL);
   const hipR = new THREE.Group();
-  hipR.position.set(0.098 * build, -0.03, 0);
+  hipR.position.set(0.098 * build, -0.04, 0);
   pelvis.add(hipR);
 
   const kneeL = new THREE.Group();
-  kneeL.position.y = -0.44;
+  kneeL.position.y = -0.465;
   hipL.add(kneeL);
   const kneeR = new THREE.Group();
-  kneeR.position.y = -0.44;
+  kneeR.position.y = -0.465;
   hipR.add(kneeR);
 
   const ankleL = new THREE.Group();
-  ankleL.position.y = -0.42;
+  ankleL.position.y = -0.445;
   kneeL.add(ankleL);
   const ankleR = new THREE.Group();
-  ankleR.position.y = -0.42;
+  ankleR.position.y = -0.445;
   kneeR.add(ankleR);
 
   // ---------------- body volumes ----------------
   const torsoMat = isAbaya ? abayaMat : isCoat ? coatMat : clothMat;
 
   // pelvis block
-  const hips = new THREE.Mesh(new THREE.CylinderGeometry(0.155 * build, 0.145 * build, 0.2, 12), torsoMat);
+  const hips = new THREE.Mesh(new THREE.CylinderGeometry(0.145 * build, 0.135 * build, 0.2, 12), torsoMat);
   hips.position.y = -0.02;
   hips.castShadow = true;
   pelvis.add(hips);
 
   // waist → chest, tapering up to real shoulder width
-  const abdomen = new THREE.Mesh(new THREE.CylinderGeometry(0.165 * build, 0.15 * build, 0.3, 12), torsoMat);
+  const abdomen = new THREE.Mesh(new THREE.CylinderGeometry(0.15 * build, 0.14 * build, 0.3, 12), torsoMat);
   abdomen.position.y = 0.12;
   abdomen.castShadow = true;
   spine.add(abdomen);
 
-  const ribcage = new THREE.Mesh(new THREE.CylinderGeometry(0.225 * build, 0.175 * build, 0.28, 12), torsoMat);
+  const ribcage = new THREE.Mesh(new THREE.CylinderGeometry(0.205 * build, 0.165 * build, 0.3, 12), torsoMat);
   ribcage.position.y = 0.12;
-  ribcage.scale.z = 0.74;
+  ribcage.scale.z = 0.68;
   ribcage.castShadow = true;
   chest.add(ribcage);
 
@@ -181,8 +181,8 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
   neckMesh.position.y = 0.03;
   neck.add(neckMesh);
 
-  const skull = new THREE.Mesh(sphere(0.118, 14), isAbaya ? abayaMat : skinMat);
-  skull.scale.set(0.94, 1.08, 1);
+  const skull = new THREE.Mesh(sphere(0.108, 16), isAbaya ? abayaMat : skinMat);
+  skull.scale.set(0.9, 1.12, 0.98);
   skull.castShadow = true;
   head.add(skull);
 
@@ -228,10 +228,10 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
     }
 
     // Yemeni ma'sada (عصابة): wound turban over a small skull cap
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.111, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), turbanMat);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.101, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), turbanMat);
     cap.position.y = 0.012;
     head.add(cap);
-    const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.106, 0.032, 8, 18), turbanMat);
+    const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.098, 0.028, 8, 20), turbanMat);
     wrap.rotation.x = Math.PI / 2.05;
     wrap.position.y = 0.042;
     head.add(wrap);
@@ -258,29 +258,29 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
   const forearmMat = isMaawis ? skinMat : sleeveMat;
 
   for (const [group, elbow, wrist] of [[shoulderL, elbowL, wristL], [shoulderR, elbowR, wristR]]) {
-    const upper = limbMesh(0.052 * build, 0.045 * build, 0.285, sleeveMat);
+    const upper = limbMesh(0.056 * build, 0.047 * build, 0.3, sleeveMat);
     group.add(upper);
-    group.add(jointBall(0.048 * build, sleeveMat));
+    group.add(jointBall(0.045 * build, sleeveMat));
 
-    const fore = limbMesh(0.043 * build, 0.034 * build, 0.26, forearmMat);
+    const fore = limbMesh(0.045 * build, 0.034 * build, 0.27, forearmMat);
     elbow.add(fore);
-    elbow.add(jointBall(0.042 * build, forearmMat));
+    elbow.add(jointBall(0.038 * build, forearmMat));
 
-    const hand = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.11, 0.032), isAbaya ? abayaMat : skinMat);
-    hand.position.y = -0.052;
+    const hand = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.1, 0.03), isAbaya ? abayaMat : skinMat);
+    hand.position.y = -0.05;
     hand.castShadow = true;
     wrist.add(hand);
   }
 
   // ---------------- legs ----------------
-  const trouserMat = isMaawis ? mat('#e7e5e4', { roughness: 0.9 }) : skinMat;
+  const trouserMat = isMaawis ? mat('#e7e5e4', { roughness: 0.9 }) : clothMat;
 
   for (const [hip, knee, ankle] of [[hipL, kneeL, ankleL], [hipR, kneeR, ankleR]]) {
-    const thigh = limbMesh(0.075 * build, 0.062 * build, 0.44, trouserMat);
+    const thigh = limbMesh(0.082 * build, 0.066 * build, 0.465, trouserMat);
     hip.add(thigh);
     hip.add(jointBall(0.072 * build, trouserMat));
 
-    const shin = limbMesh(0.058 * build, 0.042 * build, 0.42, trouserMat);
+    const shin = limbMesh(0.06 * build, 0.042 * build, 0.445, trouserMat);
     knee.add(shin);
     knee.add(jointBall(0.055 * build, trouserMat));
 
@@ -296,10 +296,10 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
   // ---------------- garments ----------------
   // thobe / maawis / abaya skirt hangs from the hips, so it swings with the pelvis
-  const skirtHeight = isAbaya ? 1.0 : (isCoat ? 0.8 : 0.66);
+  const skirtHeight = isAbaya ? 0.92 : (isCoat ? 0.62 : 0.5);
   const skirtGeo = new THREE.CylinderGeometry(
-    isAbaya ? 0.2 : 0.175,
-    isAbaya ? 0.29 : 0.205,
+    isAbaya ? 0.175 : 0.145,
+    isAbaya ? 0.26 : 0.175,
     skirtHeight,
     14,
     1,
@@ -316,11 +316,11 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
   if (isCoat) {
     // knee-length coat over the thobe
-    const coatGeo = new THREE.CylinderGeometry(0.205, 0.235, 0.44, 14, 1, true);
+    const coatGeo = new THREE.CylinderGeometry(0.185, 0.2, 0.4, 16, 1, true);
     const coatSkirt = new THREE.Mesh(coatGeo, new THREE.MeshStandardMaterial({
       color: coatMat.color, roughness: 0.82, side: THREE.DoubleSide,
     }));
-    coatSkirt.position.y = -0.22;
+    coatSkirt.position.y = -0.2;
     coatSkirt.castShadow = true;
     pelvis.add(coatSkirt);
     coatSkirtMesh = coatSkirt;
@@ -415,8 +415,8 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
     // arms swing opposite to the legs, elbows carry the natural bend
     shoulderL.rotation.x = armAmp * swingR - lean * 0.7;
     shoulderR.rotation.x = armAmp * swingL - lean * 0.7;
-    shoulderL.rotation.z = 0.17 + 0.05 * norm;
-    shoulderR.rotation.z = -0.17 - 0.05 * norm;
+    shoulderL.rotation.z = 0.1 + 0.03 * norm;
+    shoulderR.rotation.z = -0.1 - 0.03 * norm;
     const elbowBase = isRun ? 1.35 : 0.22 + 0.28 * norm;
     elbowL.rotation.x = -(elbowBase + 0.35 * Math.max(0, swingR) * (isRun ? 1 : 0.6));
     elbowR.rotation.x = -(elbowBase + 0.35 * Math.max(0, swingL) * (isRun ? 1 : 0.6));
@@ -425,7 +425,7 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
 
     // pelvis: vertical bob at twice the stride frequency, lateral roll, yaw twist
     const bob = (isRun ? 0.055 : 0.022) * Math.cos(2 * p);
-    pelvis.position.y = 0.92 + bob * (0.35 + 0.65 * norm);
+    pelvis.position.y = 0.95 + bob * (0.35 + 0.65 * norm);
     pelvis.rotation.z = 0.035 * swingL * norm;
     pelvis.rotation.y = 0.1 * swingL * norm;
 
@@ -454,7 +454,7 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
   rig.idle = function idle(t, seedOffset = 0) {
     const breathe = Math.sin(t * 1.6 + seedOffset) * 0.012;
     const shift = Math.sin(t * 0.55 + seedOffset) * 0.02;
-    pelvis.position.y = 0.92 + breathe;
+    pelvis.position.y = 0.95 + breathe;
     pelvis.rotation.z = shift * 0.6;
     pelvis.rotation.y = shift * 0.4;
     chest.rotation.x = breathe * 1.4;
@@ -464,8 +464,8 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
     head.rotation.x = 0;
     shoulderL.rotation.x = 0.02 + breathe * 0.8;
     shoulderR.rotation.x = 0.02 + breathe * 0.8;
-    shoulderL.rotation.z = 0.2;
-    shoulderR.rotation.z = -0.2;
+    shoulderL.rotation.z = 0.11;
+    shoulderR.rotation.z = -0.11;
     elbowL.rotation.x = -0.16 - breathe;
     elbowR.rotation.x = -0.16 - breathe;
     hipL.rotation.x = 0;
@@ -502,7 +502,7 @@ export function buildYemeniHuman(outfit = 'thobe_coat', seed = 0, opts = {}) {
     elbowR.rotation.x = -0.5;
     spine.rotation.x = 0.22;
     chest.rotation.x = 0.05;
-    pelvis.position.y = 0.92;
+    pelvis.position.y = 0.95;
     pelvis.rotation.set(0, 0, 0);
   };
 
